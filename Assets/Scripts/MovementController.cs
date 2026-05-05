@@ -3,18 +3,33 @@ using UnityEngine.InputSystem;
 
 public class MovementController : MonoBehaviour
 {
-    [SerializeField] private float translateSpeed = 8.0f;
-    [SerializeField] private float rotationSpeed = 80.0f;
+    [Header("Movement")] [SerializeField] private float thrustForce = 10.0f;
+    [Header("Movement")] [SerializeField] private float maxSpeed = 8.0f;
+
+    [Header("Rotation")] [SerializeField] private float rotationTorque = 0.5f;
+
+    private Rigidbody2D body;
+
+    private Vector3 inputMovement;
+
+    private void Start()
+    {
+        body = GetComponent<Rigidbody2D>();
+    }
 
     private void Update()
     {
-        Vector3 dirInput = InputSystem.actions["Move"].ReadValue<Vector2>();
+        inputMovement = InputSystem.actions["Move"].ReadValue<Vector2>();
+    }
 
-        float angRotateRad = -dirInput.x * rotationSpeed * Time.deltaTime;
-        transform.Rotate(0.0f, 0.0f, angRotateRad, Space.Self);
+    private void FixedUpdate()
+    {
+        float inputRotation = -inputMovement.x;
+        body.AddTorque(inputRotation * rotationTorque, ForceMode2D.Force);
 
-        Vector3 movement = transform.up * dirInput.y * translateSpeed * Time.deltaTime;
+        float inputThrust = inputMovement.y;
+        body.AddForce(transform.up * inputThrust * thrustForce, ForceMode2D.Force);
 
-        transform.Translate(movement, Space.World);
+        if (body.linearVelocity.magnitude > maxSpeed) body.linearVelocity = body.linearVelocity.normalized * maxSpeed;
     }
 }
