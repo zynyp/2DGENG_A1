@@ -27,7 +27,7 @@ public class ControllerPlayer : MonoBehaviour
             Vector2 input = ctx.ReadValue<Vector2>();
 
             inputThrust = Mathf.Max(input.y, 0.0f);
-            inputTurn   = input.x;
+            inputTurn   = -input.x;
         };
 
         mapInput.Player.Move.canceled += (ctx) =>
