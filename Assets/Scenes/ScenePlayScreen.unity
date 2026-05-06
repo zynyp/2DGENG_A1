@@ -169,7 +169,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0.1
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0.2
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -415,6 +415,7 @@ MonoBehaviour:
   durationFollowSecs: 0.2
   distToFollow: 1.8
   distToSeparate: 0.6
+  targetOffset: 0.3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
