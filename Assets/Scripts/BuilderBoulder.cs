@@ -3,11 +3,11 @@ using UnityEngine;
 
 public class BuilderBoulder : MonoBehaviour
 {
-    [SerializeField] private uint nMinSides = 6;
-    [SerializeField] private uint nMaxSides = 10;
+    [SerializeField] private uint nMinSides = 8;
+    [SerializeField] private uint nMaxSides = 24;
 
-    [SerializeField] private float minSize = 0.8f;
-    [SerializeField] private float maxSize = 4.0f;
+    [SerializeField] private float minSize = 0.6f;
+    [SerializeField] private float maxSize = 2.4f;
 
     private Mesh mesh;
     private new PolygonCollider2D collider;
@@ -23,9 +23,8 @@ public class BuilderBoulder : MonoBehaviour
         filter.mesh = mesh;
 
         int nSides = (int)Random.Range(nMinSides, nMaxSides);
-        float size = Random.Range(minSize, maxSize);
 
-        List<Vector2> points = GeneratePoints(nSides, size);
+        List<Vector2> points = GeneratePoints(nSides);
 
         FormMesh(points);
         FormCollider(points);
@@ -62,15 +61,18 @@ public class BuilderBoulder : MonoBehaviour
         collider.SetPath(0, points.ToArray());
     }
 
-    private List<Vector2> GeneratePoints(int nSides, float size)
+    private List<Vector2> GeneratePoints(int nSides)
     {
         List<float> valuesX = new(nSides);
         List<float> valuesY = new(nSides);
 
         for (int i = 0; i < nSides; i++)
         {
-            valuesX.Add((Random.value - 0.5f) * size);
-            valuesY.Add((Random.value - 0.5f) * size);
+            float mag = Mathf.Lerp(minSize, maxSize, Random.value);
+            valuesX.Add((Random.value - 0.5f) * mag);
+
+            mag = Mathf.Lerp(minSize, maxSize, Random.value);
+            valuesY.Add((Random.value - 0.5f) * mag);
         }
 
         valuesX.Sort();
