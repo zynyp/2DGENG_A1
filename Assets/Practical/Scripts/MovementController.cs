@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class MovementController : MonoBehaviour
 {
@@ -10,16 +9,27 @@ public class MovementController : MonoBehaviour
 
     private Rigidbody2D body;
 
-    private Vector3 inputMovement;
+    private InputMap mapInput;
+    private Vector2 inputMovement;
 
-    private void Start()
+    private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+
+        mapInput = new InputMap();
+
+        mapInput.Player.Move.performed += (ctx) => inputMovement = ctx.ReadValue<Vector2>();
+        mapInput.Player.Move.canceled  += (ctx) => inputMovement = Vector2.zero;
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        inputMovement = InputSystem.actions["Move"].ReadValue<Vector2>();
+        mapInput.Enable();
+    }
+
+    private void OnDisable()
+    {
+        mapInput.Disable();
     }
 
     private void FixedUpdate()

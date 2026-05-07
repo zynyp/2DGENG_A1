@@ -153,7 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControllerPlayer
   forceThrust: 10
   torqueTurn: 0.5
-  maxMagVel: 8
+  maxMagVel: 3
   maxTurn: 64
 --- !u!50 &1387423629
 Rigidbody2D:
