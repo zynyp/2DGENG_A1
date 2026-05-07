@@ -8,7 +8,7 @@ public class ControllerPlayer : MonoBehaviour
     [SerializeField] private float forceThrust = 10.0f;
     [SerializeField] private float torqueTurn = 0.5f;
 
-    [SerializeField] private float maxMagVel = 8.0f;
+    [SerializeField] private float maxMagVel = 3.0f;
     [SerializeField] private float maxTurn = 64.0f;
 
     private InputMap mapInput;
