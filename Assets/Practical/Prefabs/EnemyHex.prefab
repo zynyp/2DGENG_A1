@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6910961241193255992}
   - component: {fileID: 7478486256863407677}
   - component: {fileID: 1668539166082194873}
+  - component: {fileID: 2499947626420598671}
   m_Layer: 6
   m_Name: EnemyHex
   m_TagString: Enemy
@@ -173,3 +174,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &2499947626420598671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7465139246104188601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f47edfd36742af468f69f9e3446cabb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damagable
+  soundExplosion: {fileID: 8300000, guid: e59694cf51db35b40b34afac37b2089c, type: 3}
+  particleExplosion: {fileID: 1773750938801685243, guid: c83a5667a2e6148469331217d7c05eb8, type: 3}
+  mixer: {fileID: 24100000, guid: b91cec2c2360ccd478b2065ce9352d31, type: 2}

@@ -13,8 +13,11 @@ public class BulletController : MonoBehaviour
     {
         Debug.Log("Collided with: " + collision.gameObject.name);
 
-        if (collision.gameObject.CompareTag("Enemy"))
+        Damagable damagable;
+        if (collision.TryGetComponent<Damagable>(out damagable))
         {
+            damagable.TakeDamage();
+
             Destroy(collision.gameObject);
             Destroy(this.gameObject);
         }
