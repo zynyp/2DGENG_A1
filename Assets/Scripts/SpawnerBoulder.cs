@@ -15,8 +15,11 @@ public class SpawnerBoulder : MonoBehaviour
     [SerializeField] private float spawnRadiusMin = 10.0f;
     [SerializeField] private float spawnRadiusMax = 16.0f;
 
-    [SerializeField] private float startMinVelMag = 0.6f;
-    [SerializeField] private float startMaxVelMag = 3.0f;
+    [SerializeField] private float startMinLinVelMag = 0.6f;
+    [SerializeField] private float startMaxLinVelMag = 3.0f;
+
+    [SerializeField] private float startMinAngVel = 6.4f;
+    [SerializeField] private float startMaxAngVel = 9.6f;
 
     private void Awake()
     {
@@ -28,7 +31,11 @@ public class SpawnerBoulder : MonoBehaviour
         GameObject obj = Instantiate(boulder, group);
         obj.transform.position = origin.position + ComputeRandomDirection(Random.Range(spawnRadiusMin, spawnRadiusMax));
 
-        if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = ComputeRandomDirection(Random.Range(startMinVelMag, startMaxVelMag));
+        if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body))
+        {
+            body.linearVelocity = ComputeRandomDirection(Random.Range(startMinLinVelMag, startMaxLinVelMag));
+            body.angularVelocity = Random.Range(startMinAngVel, startMaxAngVel) * (Random.value < 0.5f ? -1.0f : 1.0f);
+        }
         else Debug.LogError("Cannot find RigidBody2D for boulder!");
 
         obj.SetActive(true);

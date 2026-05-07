@@ -727,8 +727,10 @@ MonoBehaviour:
   origin: {fileID: 1387423632}
   spawnRadiusMin: 10
   spawnRadiusMax: 16
-  startMinVelMag: 0.6
-  startMaxVelMag: 3
+  startMinLinVelMag: 0.6
+  startMaxLinVelMag: 3
+  startMinAngVel: 6.4
+  startMaxAngVel: 9.6
 --- !u!4 &1998293607
 Transform:
   m_ObjectHideFlags: 0

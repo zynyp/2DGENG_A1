@@ -94,22 +94,24 @@ Material:
     - _AspectRatio: 1
     - _BumpScale: 1
     - _Cutoff: 0.5
-    - _DensityHole: 0
-    - _DensitySpot: 0
+    - _DensityHole: 1
+    - _DensitySpot: 2
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _EnableExternalAlpha: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _IntensitySpotMax: 0.15
+    - _IntensitySpotMin: 0.05
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RadiusHoleMax: 0
-    - _RadiusHoleMin: 0
-    - _RadiusSpotMax: 0
-    - _RadiusSpotMin: 0
+    - _RadiusHoleMax: 1.8
+    - _RadiusHoleMin: 0.6
+    - _RadiusSpotMax: 0.1
+    - _RadiusSpotMin: 0.05
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -117,6 +119,8 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
+    - _BoundsMax: {r: 1, g: 1, b: 0, a: 0}
+    - _BoundsMin: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 0.21493416, g: 0.24588177, b: 0.2830189, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
