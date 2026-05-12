@@ -52,6 +52,7 @@ MonoBehaviour:
   nMaxSides: 24
   minSize: 0.6
   maxSize: 2.4
+  material: {fileID: 2100000, guid: acf0933de7799ed45a2148f816d0b725, type: 2}
 --- !u!50 &2002974153537185189
 Rigidbody2D:
   serializedVersion: 5
@@ -163,8 +164,7 @@ MeshRenderer:
   m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: acf0933de7799ed45a2148f816d0b725, type: 2}
+  m_Materials: []
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

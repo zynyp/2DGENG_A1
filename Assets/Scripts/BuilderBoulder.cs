@@ -13,6 +13,9 @@ public class BuilderBoulder : MonoBehaviour
     private new PolygonCollider2D collider;
 
     private MeshFilter filter;
+    private new MeshRenderer renderer;
+
+    [SerializeField] private Material material;
 
     private void Awake()
     {
@@ -21,6 +24,9 @@ public class BuilderBoulder : MonoBehaviour
 
         filter = GetComponent<MeshFilter>();
         filter.mesh = mesh;
+
+        renderer = GetComponent<MeshRenderer>();
+        renderer.sharedMaterial = material;
 
         int nSides = (int)Random.Range(nMinSides, nMaxSides);
 
@@ -38,7 +44,7 @@ public class BuilderBoulder : MonoBehaviour
         for (int i = 0; i < points.Count; i++)
         {
             Vector2 point = points[i];
-            vertices[i] = new Vector3(point.x, point.y, 0.0f);
+            vertices[i] = (Vector3)point;
         }
         
         int[] indices = new int[points.Count * 3];
@@ -138,8 +144,13 @@ public class BuilderBoulder : MonoBehaviour
             pointsMin = Vector2.Min(pointCurr, pointsMin);
         }
 
+        Vector2 translation = new(
+            Random.Range(-3.0f, 3.0f),
+            Random.Range(-3.0f, 3.0f)
+        );
+
         Vector2 offset = min - pointsMin;
-        for (int i = 0; i < nSides; i++) points[i] += offset;
+        for (int i = 0; i < nSides; i++) points[i] += offset + translation;
 
         return points;
     }

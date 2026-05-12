@@ -389,8 +389,8 @@
     ],
     "m_VertexContext": {
         "m_Position": {
-            "x": 1318.400146484375,
-            "y": -211.1999969482422
+            "x": 1403.199951171875,
+            "y": -211.20001220703126
         },
         "m_Blocks": [
             {
@@ -406,8 +406,8 @@
     },
     "m_FragmentContext": {
         "m_Position": {
-            "x": 1347.1998291015625,
-            "y": 4.799998760223389
+            "x": 1432.0,
+            "y": 4.799980163574219
         },
         "m_Blocks": [
             {
@@ -451,9 +451,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1072.0001220703125,
-            "y": -23.99998664855957,
-            "width": 208.0,
+            "x": 1156.7999267578125,
+            "y": -24.000022888183595,
+            "width": 208.0001220703125,
             "height": 301.6000061035156
         }
     },
@@ -1314,10 +1314,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 630.4000244140625,
-            "y": 344.8000183105469,
+            "x": 625.5999145507813,
+            "y": 344.79998779296877,
             "width": 164.0,
-            "height": 33.600006103515628
+            "height": 33.5999755859375
         }
     },
     "m_Slots": [
@@ -1686,10 +1686,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 817.6000366210938,
-            "y": 55.20002746582031,
-            "width": 231.20001220703126,
-            "height": 285.60003662109377
+            "x": 877.5999755859375,
+            "y": 54.39999008178711,
+            "width": 242.4000244140625,
+            "height": 357.5999450683594
         }
     },
     "m_Slots": [
@@ -1725,6 +1725,9 @@
         },
         {
             "m_Id": "a66a82099b61434e9ec4b82f162c5ca1"
+        },
+        {
+            "m_Id": "9f83092155aa4462a004249c7031ffc8"
         },
         {
             "m_Id": "2083a8435c2846cba9d62289d504c331"
@@ -1891,6 +1894,22 @@
     "m_StageCapability": 2,
     "m_Value": 1.0,
     "m_DefaultValue": 1.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "9f83092155aa4462a004249c7031ffc8",
+    "m_Id": 12,
+    "m_DisplayName": "seed",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "seed",
+    "m_StageCapability": 3,
+    "m_Value": 1.600000023841858,
+    "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
 }
