@@ -2,7 +2,30 @@ float rand(float2 seed) {
     return frac(sin(dot(seed, float2(127.1f, 311.7f))) * 43758.5453f);
 }
 
-void boulder_float(float2 xy, float radius_hole_min, float radius_hole_max, float radius_spot_min, float radius_spot_max, float2 bounds_min, float2 bounds_max, float density_hole, float density_spot, float intensity_spot_min, float intensity_spot_max, float seed, out float intensity) {
+void boulder_float(
+    float2 xy,
+
+    float radius_hole_min,
+    float radius_hole_max,
+
+    float radius_spot_min,
+    float radius_spot_max,
+
+    float2 bounds_min,
+    float2 bounds_max,
+
+    float2 offset,
+
+    float density_hole,
+    float density_spot,
+
+    float intensity_spot_min,
+    float intensity_spot_max,
+    
+    float2 seed,
+
+    out float intensity
+) {
     float2 centerChosen;
     float radiusChosen;
     
@@ -15,11 +38,11 @@ void boulder_float(float2 xy, float radius_hole_min, float radius_hole_max, floa
         float v = float(i);
         
         float2 center = lerp(bounds_min, bounds_max, float2(
-            rand(float2(v, 1.0f * seed)),
-            rand(float2(v, 1.5f * seed))
-        ));
+            rand(float2(v, 1.0f) * seed),
+            rand(float2(v, 1.5f) * seed)
+        )) - offset;
         
-        float radius = lerp(radius_hole_min, radius_hole_max, rand(float2(v, 2.2f * seed)));
+        float radius = lerp(radius_hole_min, radius_hole_max, rand(float2(v, 2.2f) * seed));
         
         float dist = distance(xy, center);
         
@@ -51,16 +74,16 @@ void boulder_float(float2 xy, float radius_hole_min, float radius_hole_max, floa
             float v = float(j);
         
             float2 center = lerp(bounds_min, bounds_max, float2(
-                rand(float2(v, 3.0f * seed)),
-                rand(float2(v, 3.5f * seed))
-            ));
+                rand(float2(v, 3.0f) * seed),
+                rand(float2(v, 3.5f) * seed)
+            )) - offset;
             
-            float radius = lerp(radius_spot_min, radius_spot_max, rand(float2(v, 4.2f * seed)));
+            float radius = lerp(radius_spot_min, radius_spot_max, rand(float2(v, 4.2f) * seed));
             
             float dist = distance(xy, center);
             float val = dist / radius; // normalize the distance with radius
  
-            float intensitySpot = lerp(intensity_spot_min, intensity_spot_max, rand(float2(v, 4.3f * seed)));
+            float intensitySpot = lerp(intensity_spot_min, intensity_spot_max, rand(float2(v, 4.3f) * seed));
             
             intensity += step(0.2, 1.0 - val) * intensitySpot;
         }
@@ -72,16 +95,16 @@ void boulder_float(float2 xy, float radius_hole_min, float radius_hole_max, floa
             float v = float(k);
         
             float2 center = lerp(bounds_min, bounds_max, float2(
-                rand(float2(v, 5.0f * seed)),
-                rand(float2(v, 5.5f * seed))
-            ));
+                rand(float2(v, 5.0f) * seed),
+                rand(float2(v, 5.5f) * seed)
+            )) - offset;
             
-            float radius = lerp(radius_spot_min, radius_spot_max, rand(float2(v, 6.2f * seed)));
+            float radius = lerp(radius_spot_min, radius_spot_max, rand(float2(v, 6.2f) * seed));
             
             float dist = distance(xy, center);
             float val = dist / radius; // normalize the distance with radius
  
-            float intensitySpot = lerp(intensity_spot_min, intensity_spot_max, rand(float2(v, 6.3f * seed)));
+            float intensitySpot = lerp(intensity_spot_min, intensity_spot_max, rand(float2(v, 6.3f) * seed));
             
             intensity -= step(0.2, 1.0 - val) * intensitySpot;
         }

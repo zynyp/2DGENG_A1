@@ -1,84 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BuilderBoulder : MonoBehaviour
+public static class AlgoPavelPolygon
 {
-    [SerializeField] private uint nMinSides = 8;
-    [SerializeField] private uint nMaxSides = 24;
-
-    [SerializeField] private float minSize = 0.6f;
-    [SerializeField] private float maxSize = 2.4f;
-
-    private Mesh mesh;
-    private new PolygonCollider2D collider;
-
-    private MeshFilter filter;
-    private new MeshRenderer renderer;
-
-    [SerializeField] private Material material;
-
-    private void Awake()
-    {
-        mesh = new Mesh();
-        collider = GetComponent<PolygonCollider2D>();
-
-        filter = GetComponent<MeshFilter>();
-        filter.mesh = mesh;
-
-        renderer = GetComponent<MeshRenderer>();
-        renderer.sharedMaterial = material;
-
-        int nSides = (int)Random.Range(nMinSides, nMaxSides);
-
-        List<Vector2> points = GeneratePoints(nSides);
-
-        FormMesh(points);
-        FormCollider(points);
-    }
-
-    private void FormMesh(List<Vector2> points)
-    {
-        mesh.Clear();
-
-        Vector3[] vertices = new Vector3[points.Count];
-        for (int i = 0; i < points.Count; i++)
-        {
-            Vector2 point = points[i];
-            vertices[i] = (Vector3)point;
-        }
-        
-        int[] indices = new int[points.Count * 3];
-        for (int iIn = 1, iOut = 0; iIn < points.Count - 1; iIn++, iOut += 3)
-        {
-            indices[iOut] = 0;
-            indices[iOut + 1] = iIn;
-            indices[iOut + 2] = iIn + 1;
-        }
-
-        mesh.vertices = vertices;
-        mesh.triangles = indices;
-
-        mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-    }
-
-    private void FormCollider(List<Vector2> points)
-    {
-        collider.SetPath(0, points.ToArray());
-    }
-
-    private List<Vector2> GeneratePoints(int nSides)
+    public static List<Vector2> Generate(int nSides, Vector2 sizeMin, Vector2 maxSize)
     {
         List<float> valuesX = new(nSides);
         List<float> valuesY = new(nSides);
 
         for (int i = 0; i < nSides; i++)
         {
-            float mag = Mathf.Lerp(minSize, maxSize, Random.value);
-            valuesX.Add((Random.value - 0.5f) * mag);
+            float magnitude = Mathf.Lerp(sizeMin.x, maxSize.x, Random.value);
+            valuesX.Add((Random.value - 0.5f) * magnitude);
 
-            mag = Mathf.Lerp(minSize, maxSize, Random.value);
-            valuesY.Add((Random.value - 0.5f) * mag);
+            magnitude = Mathf.Lerp(sizeMin.y, maxSize.y, Random.value);
+            valuesY.Add((Random.value - 0.5f) * magnitude);
         }
 
         valuesX.Sort();
@@ -87,7 +23,7 @@ public class BuilderBoulder : MonoBehaviour
         List<float> relX = new(nSides);
         List<float> relY = new(nSides);
 
-        Vector2 min = new(valuesX[         0], valuesY[         0]);
+        Vector2 min = new(valuesX[0], valuesY[0]);
         Vector2 max = new(valuesX[nSides - 1], valuesY[nSides - 1]);
 
         float prevLeft = min.x;

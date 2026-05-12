@@ -270,7 +270,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
---- !u!1 &837178777
+--- !u!1 &660875061
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -278,40 +278,42 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 837178779}
-  - component: {fileID: 837178778}
+  - component: {fileID: 660875063}
+  - component: {fileID: 660875062}
   m_Layer: 0
-  m_Name: CleanerBoulder
+  m_Name: DistanceCuller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &837178778
+--- !u!114 &660875062
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 837178777}
+  m_GameObject: {fileID: 660875061}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 92447982ddd1ac6469ea63135f91f464, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CleanerBoulder
-  distToDestroy: 32
+  m_EditorClassIdentifier: Assembly-CSharp::DistanceCuller
+  distCullBoulder: 32
+  distCullBullet: 96
   target: {fileID: 1387423632}
-  boulders: {fileID: 889467351}
---- !u!4 &837178779
+  gBoulder: {fileID: 889467351}
+  gBullet: {fileID: 2038062493}
+--- !u!4 &660875063
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 837178777}
+  m_GameObject: {fileID: 660875061}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26.12767, y: -2.64368, z: 0}
+  m_LocalPosition: {x: 0.45382, y: 18.7484, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -326,7 +328,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 889467351}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boulders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -360,7 +362,7 @@ GameObject:
   - component: {fileID: 1387423631}
   - component: {fileID: 1387423630}
   - component: {fileID: 1387423629}
-  - component: {fileID: 1387423628}
+  - component: {fileID: 1387423633}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -368,21 +370,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1387423628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1387423627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a74471596ea8c464395575f3c2278908, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControllerPlayer
-  forceThrust: 10
-  maxMagVel: 6
-  durationRotateSecs: 0.2
 --- !u!50 &1387423629
 Rigidbody2D:
   serializedVersion: 5
@@ -408,7 +395,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
   m_Constraints: 0
 --- !u!60 &1387423630
 PolygonCollider2D:
@@ -535,6 +522,21 @@ Transform:
   - {fileID: 470783129}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1387423633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387423627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a8511c0576ef794bb1f71927440ffa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  forceThrust: 10
+  maxMagVel: 6
+  durationRotateSecs: 0.2
 --- !u!1 &1731110200
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,10 +548,10 @@ GameObject:
   - component: {fileID: 1731110203}
   - component: {fileID: 1731110202}
   - component: {fileID: 1731110201}
-  - component: {fileID: 1731110204}
   - component: {fileID: 1731110205}
+  - component: {fileID: 1731110206}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: CameraMain
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -629,23 +631,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1731110204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1731110200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9979e05edc44648449924fa88d52a59a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FollowerCamera
-  target: {fileID: 1387423632}
-  durationFollowSecs: 0.2
-  distToFollow: 1.8
-  distToSeparate: 0.6
-  targetOffset: 0.3
 --- !u!114 &1731110205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -690,7 +675,24 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1998293605
+--- !u!114 &1731110206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731110200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6835b17a82dee4287bd28a81b265d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraMain
+  target: {fileID: 1387423632}
+  durationFollowSecs: 0.2
+  distToFollow: 1.8
+  distToSeparate: 0.6
+  targetOffset: 0.3
+--- !u!1 &1821703079
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -698,29 +700,31 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1998293607}
-  - component: {fileID: 1998293606}
+  - component: {fileID: 1821703081}
+  - component: {fileID: 1821703080}
   m_Layer: 0
-  m_Name: SpawnerBoulder
+  m_Name: ObjectSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1998293606
+--- !u!114 &1821703080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1998293605}
+  m_GameObject: {fileID: 1821703079}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 515914732c701f84cba7e052b5402953, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnerBoulder
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
   boulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
-  group: {fileID: 889467351}
+  bullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
+  gBoulder: {fileID: 889467351}
+  gBullet: {fileID: 2038062493}
   spawnStartSecs: 1.2
   spawnIntervalMinSecs: 0.4
   spawnIntervalMaxSecs: 1
@@ -731,16 +735,52 @@ MonoBehaviour:
   startMaxLinVelMag: 3
   startMinAngVel: 6.4
   startMaxAngVel: 9.6
---- !u!4 &1998293607
+  radiusStart: 0.7
+  shootMinMag: 4
+  shootMaxMag: 10
+  shootMinRadius: 1
+  shootMaxRadius: 4
+--- !u!4 &1821703081
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1998293605}
+  m_GameObject: {fileID: 1821703079}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.17238, y: -2.88798, z: 0}
+  m_LocalPosition: {x: 0.45382, y: 18.7484, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2038062492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2038062493}
+  m_Layer: 0
+  m_Name: Bullets
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2038062493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038062492}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -30.89561, y: 10.20757, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -753,5 +793,6 @@ SceneRoots:
   - {fileID: 1731110203}
   - {fileID: 1387423632}
   - {fileID: 889467351}
-  - {fileID: 1998293607}
-  - {fileID: 837178779}
+  - {fileID: 2038062493}
+  - {fileID: 1821703081}
+  - {fileID: 660875063}

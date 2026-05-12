@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class ControllerPlayer : MonoBehaviour
+public class Player : MonoBehaviour
 {
     private Rigidbody2D body;
 
@@ -61,7 +61,7 @@ public class ControllerPlayer : MonoBehaviour
         if (smoothTime == 0) return target;
 
         Vector3 angCurrent = current.eulerAngles;
-        Vector3 angTarget  = target .eulerAngles;
+        Vector3 angTarget = target.eulerAngles;
 
         return Quaternion.Euler
         (

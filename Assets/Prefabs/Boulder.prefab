@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 640974773384297545}
-  - component: {fileID: 8562187770655075953}
   - component: {fileID: 2002974153537185189}
   - component: {fileID: 1000346671928435540}
   - component: {fileID: 4968945737579600548}
   - component: {fileID: 6806054770964380952}
-  m_Layer: 0
+  - component: {fileID: 5198917306082081124}
+  m_Layer: 6
   m_Name: Boulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36,23 +36,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8562187770655075953
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 972437816749371691}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aff0726ec65320944b5ffbe6f8ebbb30, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuilderBoulder
-  nMinSides: 8
-  nMaxSides: 24
-  minSize: 0.6
-  maxSize: 2.4
-  material: {fileID: 2100000, guid: acf0933de7799ed45a2148f816d0b725, type: 2}
 --- !u!50 &2002974153537185189
 Rigidbody2D:
   serializedVersion: 5
@@ -188,3 +171,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5198917306082081124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972437816749371691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4596df26f2eed874f98e644dfd78f521, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Boulder
+  nMinSides: 8
+  nMaxSides: 24
+  sizeMin: {x: 0.6, y: 0.6}
+  sizeMax: {x: 2.4, y: 2.4}
+  material: {fileID: 2100000, guid: acf0933de7799ed45a2148f816d0b725, type: 2}
