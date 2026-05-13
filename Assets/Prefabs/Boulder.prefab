@@ -183,8 +183,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4596df26f2eed874f98e644dfd78f521, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boulder
-  nMinSides: 8
-  nMaxSides: 24
+  nMinSides: 12
+  nMaxSides: 36
   sizeMin: {x: 0.6, y: 0.6}
   sizeMax: {x: 2.4, y: 2.4}
   material: {fileID: 2100000, guid: acf0933de7799ed45a2148f816d0b725, type: 2}

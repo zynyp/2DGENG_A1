@@ -7,8 +7,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Boulder : MonoBehaviour
 {
-    [SerializeField] private uint nMinSides = 8;
-    [SerializeField] private uint nMaxSides = 24;
+    [SerializeField] private uint nMinSides = 12;
+    [SerializeField] private uint nMaxSides = 36;
 
     [SerializeField] private Vector2 sizeMin = new (0.6f, 0.6f);
     [SerializeField] private Vector2 sizeMax = new (2.4f, 2.4f);
@@ -25,7 +25,7 @@ public class Boulder : MonoBehaviour
     private Rigidbody2D body;
 
     private static readonly int bIdSeed = Shader.PropertyToID("_Seed");
-    private static readonly int bIdOffset = Shader.PropertyToID("_Offset");
+    private Vector2 seed;
 
     private List<Vector2> points;
 
@@ -50,7 +50,10 @@ public class Boulder : MonoBehaviour
         int nSides = (int)Random.Range(nMinSides, nMaxSides);
         points = Algorithms.PolygonPavelValtr(nSides, sizeMin, sizeMax);
 
+        seed = points[0];
+
         UpdateComponents();
+        UpdateShader();
     }
 
     public void Split(Vector2 contactPoint, Vector3 direction)
@@ -91,13 +94,19 @@ public class Boulder : MonoBehaviour
         if (objA.TryGetComponent<Boulder>(out Boulder bA)) 
         {
             bA.points = pointsA;
+            bA.seed = seed;
+
             bA.UpdateComponents();
+            bA.UpdateShader();
         }
 
         if (objB.TryGetComponent<Boulder>(out Boulder bB))
         {
             bB.points = pointsB;
+            bB.seed = seed;
+
             bB.UpdateComponents();
+            bB.UpdateShader();
         }
 
         objA.transform.position = transform.position;
@@ -150,20 +159,19 @@ public class Boulder : MonoBehaviour
 
         // Update collider
         collider.SetPath(0, points.ToArray());
+    }
 
-        // Update shader
+    private void UpdateShader()
+    {
         renderer.GetPropertyBlock(block);
-
-        Vector2 seed = points[0];
 
         if (seed.x < 0.0f) seed.x *= -1.0f;
         if (seed.y < 0.0f) seed.y *= -1.0f;
-        
+
         if (seed.x < 0.01f) seed.x += 0.01f;
         if (seed.y < 0.01f) seed.y += 0.01f;
-        
+
         block.SetVector(bIdSeed, seed);
-        block.SetVector(bIdOffset, Vector2.zero);
 
         renderer.SetPropertyBlock(block);
     }
