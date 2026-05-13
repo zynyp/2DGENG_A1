@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class ShuffleList
+public static class ListUtils
 {
-    public static void Shuffle<T>(this List<T> list)
+    public static void ShuffleFisherYates<T>(this List<T> list)
     {
         for (int i = list.Count - 1; i >= 0; i--)
         {

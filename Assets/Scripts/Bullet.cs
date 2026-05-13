@@ -1,8 +1,15 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private LayerMask lObstacles;
+    private Rigidbody2D body;
+
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -10,8 +17,8 @@ public class Bullet : MonoBehaviour
 
         if (((1 << boulder.layer) & lObstacles) != 0)
         {
-            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(boulder.transform.InverseTransformPoint(collision.GetContact(0).point), transform.up);
             Destroy(this.gameObject);
+            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(collision.GetContact(0).point, body.linearVelocity.normalized);
         }
     }
 }

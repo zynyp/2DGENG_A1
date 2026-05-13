@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class AlgoPavelPolygon
+public static class Algorithms
 {
-    public static List<Vector2> Generate(int nSides, Vector2 sizeMin, Vector2 maxSize)
+    public static List<Vector2> PolygonPavelValtr(int nSides, Vector2 sizeMin, Vector2 maxSize)
     {
         List<float> valuesX = new(nSides);
         List<float> valuesY = new(nSides);
@@ -52,7 +52,7 @@ public static class AlgoPavelPolygon
             else prevTop = y;
         }
 
-        ShuffleList.Shuffle(relY);
+        ListUtils.ShuffleFisherYates(relY);
 
         List<Vector2> relPointsSorted = new(nSides);
         for (int i = 0; i < nSides; i++)
