@@ -32,9 +32,6 @@
         },
         {
             "m_Id": "9c4fb6518eb4491cbb0cf62c29779d1c"
-        },
-        {
-            "m_Id": "b15ea3257827499ebd806546a896fb77"
         }
     ],
     "m_Keywords": [],
@@ -110,9 +107,6 @@
         },
         {
             "m_Id": "2155107d82894eb7b111c12c98b86852"
-        },
-        {
-            "m_Id": "582bc49461994419b26982294b8a23c6"
         }
     ],
     "m_GroupDatas": [],
@@ -284,20 +278,6 @@
                     "m_Id": "906e8094ee6d4a8186f67e368fa835ee"
                 },
                 "m_SlotId": 5
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "582bc49461994419b26982294b8a23c6"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "906e8094ee6d4a8186f67e368fa835ee"
-                },
-                "m_SlotId": 13
             }
         },
         {
@@ -786,10 +766,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 669.6000366210938,
-            "y": 498.4000549316406,
-            "width": 108.800048828125,
-            "height": 33.600006103515628
+            "x": 666.4000854492188,
+            "y": 478.4000549316406,
+            "width": 108.79998779296875,
+            "height": 33.599945068359378
         }
     },
     "m_Slots": [
@@ -1083,10 +1063,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 639.2000732421875,
-            "y": 368.8000183105469,
-            "width": 139.20001220703126,
-            "height": 33.60003662109375
+            "x": 636.0,
+            "y": 348.800048828125,
+            "width": 139.2000732421875,
+            "height": 33.600006103515628
         }
     },
     "m_Slots": [
@@ -1351,42 +1331,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
-    "m_ObjectId": "582bc49461994419b26982294b8a23c6",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Property",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 664.0000610351563,
-            "y": 292.0,
-            "width": 114.4000244140625,
-            "height": 33.60003662109375
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "a5eaabf04acf436f8372d12e6e02a3d3"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_Property": {
-        "m_Id": "b15ea3257827499ebd806546a896fb77"
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "5899216767724388a3c7fe21efad7cf5",
     "m_Id": 3,
@@ -1447,8 +1391,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 611.2000732421875,
-            "y": 413.60003662109377,
+            "x": 608.0000610351563,
+            "y": 393.6000061035156,
             "width": 164.0,
             "height": 33.600006103515628
         }
@@ -2172,27 +2116,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector2MaterialSlot",
-    "m_ObjectId": "a5eaabf04acf436f8372d12e6e02a3d3",
-    "m_Id": 0,
-    "m_DisplayName": "_Offset",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0
-    },
-    "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "a66a82099b61434e9ec4b82f162c5ca1",
     "m_Id": 11,
@@ -2278,9 +2201,6 @@
         },
         {
             "m_Id": "9c4fb6518eb4491cbb0cf62c29779d1c"
-        },
-        {
-            "m_Id": "b15ea3257827499ebd806546a896fb77"
         }
     ]
 }
@@ -2396,39 +2316,6 @@
     },
     "m_Property": {
         "m_Id": "8e17e9b0de1b49139621122220ad6796"
-    }
-}
-
-{
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector2ShaderProperty",
-    "m_ObjectId": "b15ea3257827499ebd806546a896fb77",
-    "m_Guid": {
-        "m_GuidSerialized": "223dd982-4612-4822-ab02-a031d86b9a1f"
-    },
-    "promotedFromAssetID": "",
-    "promotedFromCategoryName": "",
-    "promotedOrdering": -1,
-    "m_Name": "_Offset",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "_Offset",
-    "m_DefaultReferenceName": "_Offset",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
     }
 }
 
@@ -2607,10 +2494,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 611.2000732421875,
-            "y": 447.2000427246094,
+            "x": 608.0000610351563,
+            "y": 427.20001220703127,
             "width": 167.20001220703126,
-            "height": 33.5999755859375
+            "height": 33.60003662109375
         }
     },
     "m_Slots": [
@@ -2769,10 +2656,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 639.2000732421875,
-            "y": 335.2000427246094,
-            "width": 139.20001220703126,
-            "height": 33.5999755859375
+            "x": 636.0,
+            "y": 315.20001220703127,
+            "width": 139.2000732421875,
+            "height": 33.60003662109375
         }
     },
     "m_Slots": [
