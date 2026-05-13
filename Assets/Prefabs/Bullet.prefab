@@ -172,3 +172,4 @@ MonoBehaviour:
   lObstacles:
     serializedVersion: 2
     m_Bits: 64
+  particles: {fileID: 2704566626239320383, guid: 087f4197f1982044ca067a270fff0600, type: 3}

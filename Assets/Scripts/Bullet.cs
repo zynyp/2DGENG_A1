@@ -4,6 +4,8 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private LayerMask lObstacles;
+    [SerializeField] private GameObject particles;
+
     private Rigidbody2D body;
 
     private void Awake()
@@ -18,7 +20,17 @@ public class Bullet : MonoBehaviour
         if (((1 << boulder.layer) & lObstacles) != 0)
         {
             Destroy(this.gameObject);
-            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(collision.GetContact(0).point, body.linearVelocity.normalized);
+
+            Vector2 point = collision.GetContact(0).point;
+            Vector3 direction = body.linearVelocity.normalized;
+
+            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(point, direction);
+
+            GameObject obj = Instantiate(particles);
+            obj.transform.position = point;
+            obj.transform.up = -direction;
+
+            obj.SetActive(true);
         }
     }
 }
