@@ -8,10 +8,9 @@ public class Bullet : MonoBehaviour
     {
         GameObject boulder = collision.gameObject;
 
-        // TODO: try to get bullet to actually destroy (collision event does not want to run)
-        if (boulder.layer == lObstacles)
+        if (((1 << boulder.layer) & lObstacles) != 0)
         {
-            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(collision.GetContact(0).point, transform.up);
+            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(boulder.transform.InverseTransformPoint(collision.GetContact(0).point), transform.up);
             Destroy(this.gameObject);
         }
     }
