@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -16,12 +17,35 @@ public class Player : MonoBehaviour
 
     private Vector3 velRotation;
 
+    private uint nBullets;
+    public uint BulletCount
+    {
+        get
+        {
+            return nBullets;
+        }
+        set
+        {
+            nBullets = (uint)Mathf.Min(value, MaxBullets);
+            delayReloadSecsCurr = delayReloadSecsStart;
+        }
+    }
+
+    public uint MaxBullets { get; private set; } = 8;
+
+    private float delayReloadSecsCurr;
+
+    [SerializeField] private float delayReloadSecsStart = 1.6f;
+    [SerializeField] private float delayReloadSecsNext = 0.4f;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
 
-        mapInput = new InputMap();
+        nBullets = MaxBullets;
+        delayReloadSecsCurr = -1.0f;
 
+        mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
         {
             Vector2 input = ctx.ReadValue<Vector2>();
@@ -43,6 +67,17 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (BulletCount < MaxBullets)
+        {
+            delayReloadSecsCurr -= Time.fixedDeltaTime;
+
+            if (delayReloadSecsCurr < 0.0f)
+            {
+                BulletCount++;
+                if (BulletCount < MaxBullets) delayReloadSecsCurr = delayReloadSecsNext;
+            }
+        }
+
         Vector2 posPointerScreen = Mouse.current.position.ReadValue();
         Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
 

@@ -62,9 +62,14 @@ public class ObjectSpawner : MonoBehaviour
 
     private void Awake()
     {
+        Player player = GameObject.Find("Player").GetComponent<Player>();
+
         mapInput = new InputMap();
         mapInput.Player.ClickLeft.started += (ctx) =>
         {
+            if (player.BulletCount == 0) return;
+            player.BulletCount--;
+
             GameObject obj = Instantiate(bullet, gBullet);
 
             Vector3 direction = origin.up;
