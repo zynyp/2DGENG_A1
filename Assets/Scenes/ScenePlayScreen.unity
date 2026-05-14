@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &121315634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 121315635}
+  m_Layer: 0
+  m_Name: Resources
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &121315635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121315634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.21265, y: 1.18752, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &470783128
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,20 +857,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
   boulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
+  resource: {fileID: 1189876064750040408, guid: 5af21e5dfe9556440be22809a01e075c, type: 3}
   bullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
   gBoulder: {fileID: 889467351}
+  gResource: {fileID: 121315635}
   gBullet: {fileID: 2038062493}
-  spawnStartSecs: 1.2
-  spawnIntervalMinSecs: 0.4
-  spawnIntervalMaxSecs: 1
   origin: {fileID: 1387423632}
-  spawnRadiusMin: 10
-  spawnRadiusMax: 16
-  startMinLinVelMag: 0.6
-  startMaxLinVelMag: 3
-  startMinAngVel: 6.4
-  startMaxAngVel: 9.6
-  radiusStart: 0.7
+  boulderSpawnStartSecs: 1.2
+  boulderSpawnIntervalMinSecs: 0.4
+  boulderSpawnIntervalMaxSecs: 1
+  boulderSpawnRadiusMin: 14
+  boulderSpawnRadiusMax: 20
+  boulderStartMinLinVelMag: 0.6
+  boulderStartMaxLinVelMag: 3
+  boulderStartMinAngVel: 6.4
+  boulderStartMaxAngVel: 9.6
+  resourceSpawnStartSecs: 3.6
+  resourceSpawnIntervalMinSecs: 0.4
+  resourceSpawnIntervalMaxSecs: 1
+  resourceSpawnRadiusMin: 30
+  resourceSpawnRadiusMax: 56
+  resourceStartMinLinVelMag: 0.2
+  resourceStartMaxLinVelMag: 0.4
+  resourceStartMinAngVel: 4.8
+  resourceStartMaxAngVel: 7.2
+  shootRadiusStart: 0.7
   shootMinMag: 4
   shootMaxMag: 10
   shootMinRadius: 1
@@ -897,6 +939,7 @@ SceneRoots:
   - {fileID: 1731110203}
   - {fileID: 604892869}
   - {fileID: 889467351}
+  - {fileID: 121315635}
   - {fileID: 2038062493}
   - {fileID: 1387423632}
   - {fileID: 1821703081}

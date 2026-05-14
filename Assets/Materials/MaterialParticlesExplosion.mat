@@ -104,8 +104,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CoolDurationSecs: 1
-    - _CoolStartSecs: 0.5
+    - _CoolDurationSecs: 0.5
+    - _CoolStartSecs: 0.2
     - _Cull: 0
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
