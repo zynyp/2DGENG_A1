@@ -11,12 +11,6 @@ public class Resource : MonoBehaviour
         ULTRANIUM
     }
 
-    [SerializeField] private Texture2D textureIron;
-    [SerializeField] private Texture2D textureGold;
-    [SerializeField] private Texture2D textureUltranium;
-
-    private new Renderer renderer;
-
     private TYPE _type;
     public TYPE Type
     {
@@ -57,13 +51,33 @@ public class Resource : MonoBehaviour
                 }
             }
             
-           renderer.material.mainTexture = texture;
+            renderer.material.mainTexture = texture;
+            indicator.TargetResource = this.gameObject;
         }
     }
+
+    [SerializeField] private Texture2D textureIron;
+    [SerializeField] private Texture2D textureGold;
+    [SerializeField] private Texture2D textureUltranium;
+
+    private new Renderer renderer;
+
+    [SerializeField] private GameObject oIndicator;
+    private Transform gIndicator;
+
+    private Indicator indicator;
 
     private void Awake()
     {
         renderer = GetComponent<Renderer>();
         renderer.material.mainTexture = TextureMissing.texture;
+
+        gIndicator = GameObject.Find("HUD").transform.Find("Indicators").transform;
+
+        GameObject obj = Instantiate(oIndicator, gIndicator);
+        obj.SetActive(true);
+
+        indicator = obj.GetComponent<Indicator>();
+        indicator.TargetResource = this.gameObject;
     }
 }

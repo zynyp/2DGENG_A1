@@ -82,11 +82,6 @@ public class ObjectSpawner : MonoBehaviour
         if (gResource.childCount >= nMaxResources) return;
 
         GameObject obj = Instantiate(oResource, gResource);
-        if (obj.TryGetComponent<Resource>(out Resource r))
-        {
-            Resource.TYPE[] listTypes = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-            r.Type = listTypes[(Random.Range(0, listTypes.Length))];
-        }
 
         obj.transform.position = origin.position + ComputeRandomDirection(Random.Range(resourceSpawnRadiusMin, resourceSpawnRadiusMax));
 
@@ -99,6 +94,11 @@ public class ObjectSpawner : MonoBehaviour
 
         obj.SetActive(true);
 
+        if (obj.TryGetComponent<Resource>(out Resource r))
+        {
+            Resource.TYPE[] listTypes = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+            r.Type = listTypes[Random.Range(0, listTypes.Length)];
+        }
     }
 
     private Vector3 ComputeRandomDirection(float magnitude)

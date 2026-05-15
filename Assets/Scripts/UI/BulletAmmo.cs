@@ -63,6 +63,7 @@ public class BulletAmmo : MonoBehaviour
         text.color = color;
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)canvas.transform, posScreen, canvas.worldCamera, out Vector2 posLocal);
+        
         element.localPosition = posLocal;
     }
 }
