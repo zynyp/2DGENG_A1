@@ -4,7 +4,9 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private LayerMask lObstacles;
-    [SerializeField] private GameObject particles;
+    public LayerMask lTargets;
+
+    [SerializeField] private GameObject oParticles;
 
     private Rigidbody2D body;
 
@@ -15,22 +17,27 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        GameObject boulder = collision.gameObject;
+        GameObject obj = collision.gameObject;
 
-        if (((1 << boulder.layer) & lObstacles) != 0)
+        LayerMask layer = 1 << obj.layer;
+
+        if (
+            (layer & lObstacles) != 0 ||
+            (layer & lTargets  ) != 0
+        )
         {
             Destroy(this.gameObject);
 
             Vector2 point = collision.GetContact(0).point;
             Vector3 direction = body.linearVelocity.normalized;
 
-            if (boulder.TryGetComponent<Boulder>(out Boulder b)) b.Split(point, direction);
+            if (obj.TryGetComponent<Boulder>(out Boulder b)) b.Split(point, direction);
 
-            GameObject obj = Instantiate(particles);
-            obj.transform.position = point;
-            obj.transform.up = -direction;
+            GameObject particles = Instantiate(oParticles);
+            particles.transform.position = point;
+            particles.transform.up = -direction;
 
-            obj.SetActive(true);
+            particles.SetActive(true);
         }
     }
 }

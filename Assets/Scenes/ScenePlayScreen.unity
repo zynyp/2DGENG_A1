@@ -128,7 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 121315635}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Resources
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -262,7 +262,7 @@ GameObject:
   m_Component:
   - component: {fileID: 470783129}
   - component: {fileID: 470783130}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Trail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -737,7 +737,7 @@ GameObject:
   - component: {fileID: 1387423630}
   - component: {fileID: 1387423629}
   - component: {fileID: 1387423633}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -913,6 +913,48 @@ MonoBehaviour:
   durationRotateSecs: 0.2
   delayReloadSecsStart: 1.6
   delayReloadSecsNext: 0.4
+  shootRadiusStart: 0.7
+  shootMinMag: 4
+  shootMaxMag: 10
+  shootMinRadius: 1
+  shootMaxRadius: 4
+  delaySpinRecoverySecs: 1.2
+  oBullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
+  gBullet: {fileID: 2038062493}
+  lTargets:
+    serializedVersion: 2
+    m_Bits: 128
+--- !u!1 &1400111144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1400111145}
+  m_Layer: 7
+  m_Name: Enemies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1400111145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400111144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.92269, y: -2.16824, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1512872447
 GameObject:
   m_ObjectHideFlags: 0
@@ -1265,12 +1307,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 515914732c701f84cba7e052b5402953, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
-  boulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
-  resource: {fileID: 1189876064750040408, guid: 5af21e5dfe9556440be22809a01e075c, type: 3}
-  bullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
+  oBoulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
+  oResource: {fileID: 1189876064750040408, guid: 5af21e5dfe9556440be22809a01e075c, type: 3}
   gBoulder: {fileID: 889467351}
   gResource: {fileID: 121315635}
-  gBullet: {fileID: 2038062493}
   origin: {fileID: 1387423632}
   boulderSpawnStartSecs: 1.2
   boulderSpawnIntervalMinSecs: 0.4
@@ -1290,11 +1330,6 @@ MonoBehaviour:
   resourceStartMaxLinVelMag: 0.4
   resourceStartMinAngVel: 4.8
   resourceStartMaxAngVel: 7.2
-  shootRadiusStart: 0.7
-  shootMinMag: 4
-  shootMaxMag: 10
-  shootMinRadius: 1
-  shootMaxRadius: 4
   nMaxBoulders: 40
   nMaxResources: 5
 --- !u!4 &1821703081
@@ -1352,6 +1387,7 @@ SceneRoots:
   - {fileID: 889467351}
   - {fileID: 121315635}
   - {fileID: 2038062493}
+  - {fileID: 1400111145}
   - {fileID: 1387423632}
   - {fileID: 208014565}
   - {fileID: 1821703081}

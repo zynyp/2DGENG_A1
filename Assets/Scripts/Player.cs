@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using static UnityEngine.UI.Image;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
@@ -38,12 +39,30 @@ public class Player : MonoBehaviour
     [SerializeField] private float delayReloadSecsStart = 1.6f;
     [SerializeField] private float delayReloadSecsNext = 0.4f;
 
+    [SerializeField] private float shootRadiusStart = 0.7f;
+
+    [SerializeField] private float shootMinMag = 4.0f;
+    [SerializeField] private float shootMaxMag = 10.0f;
+
+    [SerializeField] private float shootMinRadius = 1.0f;
+    [SerializeField] private float shootMaxRadius = 4.0f;
+
+    private bool alreadyInvokedSpinRecovery;
+    [SerializeField] private float delaySpinRecoverySecs = 1.2f;
+
+    [SerializeField] private GameObject oBullet;
+    [SerializeField] private Transform gBullet;
+
+    [SerializeField] private LayerMask lTargets;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
 
         nBullets = MaxBullets;
+
         delayReloadSecsCurr = -1.0f;
+        alreadyInvokedSpinRecovery = false;
 
         mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
@@ -53,6 +72,33 @@ public class Player : MonoBehaviour
         };
 
         mapInput.Player.Move.canceled += (ctx) => inputThrust = 0.0f;
+
+        mapInput.Player.ClickLeft.started += (ctx) =>
+        {
+            if (BulletCount == 0) return;
+            BulletCount--;
+
+            GameObject bullet = Instantiate(oBullet, gBullet);
+
+            Vector3 direction = transform.up;
+
+            Vector2 position = transform.position + direction * shootRadiusStart;
+            bullet.transform.position = position;
+
+            Vector2 posPointerScreen = Mouse.current.position.ReadValue();
+            Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
+
+            float distToPointer = Vector2.Distance(transform.position, posPointerWorld);
+
+            float shootRadiusRange = shootMaxRadius - shootMinRadius;
+
+            Vector2 velocity = Mathf.Lerp(shootMinMag, shootMaxMag, Mathf.Clamp(distToPointer - shootMinRadius, 0.0f, shootRadiusRange) / shootRadiusRange) * direction;
+            if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = velocity;
+
+            if (bullet.TryGetComponent<Bullet>(out Bullet b)) b.lTargets = lTargets;
+
+            bullet.SetActive(true);
+        };
     }
 
     private void OnEnable()
@@ -84,25 +130,24 @@ public class Player : MonoBehaviour
         Vector2 diffToMouse = posPointerWorld - (Vector2)transform.position;
 
         Quaternion rotationTarget = Quaternion.Euler(0.0f, 0.0f, Mathf.Atan2(diffToMouse.y, diffToMouse.x) * Mathf.Rad2Deg - 90.0f);
-        transform.rotation = SmoothDampQuaternion(transform.rotation, rotationTarget, ref velRotation, durationRotateSecs);
+        transform.rotation = QuatUtils.SmoothDamp(transform.rotation, rotationTarget, ref velRotation, durationRotateSecs);
 
         body.AddForce(inputThrust * forceThrust * transform.up, ForceMode2D.Force);
         if (body.linearVelocity.magnitude > maxMagVel) body.linearVelocity = Vector2.ClampMagnitude(body.linearVelocity, maxMagVel);
+
+        if (Mathf.Abs(body.angularVelocity) > 0.2f)
+        {
+            if (!alreadyInvokedSpinRecovery)
+            {
+                alreadyInvokedSpinRecovery = true;
+                Invoke(nameof(RecoverFromSpin), delaySpinRecoverySecs);
+            }
+        }
     }
 
-    private Quaternion SmoothDampQuaternion(Quaternion current, Quaternion target, ref Vector3 currentVelocity, float smoothTime)
+    private void RecoverFromSpin()
     {
-        if (Time.deltaTime == 0) return current;
-        if (smoothTime == 0) return target;
-
-        Vector3 angCurrent = current.eulerAngles;
-        Vector3 angTarget = target.eulerAngles;
-
-        return Quaternion.Euler
-        (
-            Mathf.SmoothDampAngle(angCurrent.x, angTarget.x, ref currentVelocity.x, smoothTime),
-            Mathf.SmoothDampAngle(angCurrent.y, angTarget.y, ref currentVelocity.y, smoothTime),
-            Mathf.SmoothDampAngle(angCurrent.z, angTarget.z, ref currentVelocity.z, smoothTime)
-        );
+        alreadyInvokedSpinRecovery = false;
+        body.angularVelocity = 0.0f;
     }
 }
