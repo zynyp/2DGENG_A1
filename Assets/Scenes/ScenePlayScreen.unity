@@ -1004,7 +1004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletAmmo
   speedReduce: 20
-  distFade: 160
+  distFade: 0.9
   speedFade: 28
 --- !u!1 &1681833361
 GameObject:

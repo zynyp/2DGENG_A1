@@ -21,7 +21,7 @@ public class BulletAmmo : MonoBehaviour
 
     [SerializeField] private float speedReduce = 20.0f;
 
-    [SerializeField] private float distFade = 120.0f;
+    [SerializeField] private float distFade = 0.9f;
     [SerializeField] private float speedFade = 28.0f;
 
     private void Awake()
@@ -32,22 +32,27 @@ public class BulletAmmo : MonoBehaviour
         barRing = GetComponent<Image>();
         outline = GetComponentInChildren<Image>();
 
-        text = GetComponentInChildren<TMP_Text>(); 
-        
+        text = GetComponentInChildren<TMP_Text>();
+
         player = GameObject.Find("Player").GetComponent<Player>();
     }
 
     private void LateUpdate()
     {
-        Vector3 posScreen = Camera.main.WorldToScreenPoint(player.transform.position);
+        Vector3 posWorld = player.transform.position;
+        Vector3 posScreen = Camera.main.WorldToScreenPoint(posWorld);
+
         Vector2 posPointerScreen = Mouse.current.position.ReadValue();
+        Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
+
+        float distToPointer = Vector2.Distance(posPointerWorld, (Vector2)posWorld);
 
         text.text = $"ammo {player.BulletCount}/{player.MaxBullets}";
 
         barRing.fillAmount = Mathf.SmoothStep(barRing.fillAmount, (float)player.BulletCount / (float)player.MaxBullets, speedReduce * Time.deltaTime);
 
         Color color = barRing.material.color;
-        color.a = Mathf.SmoothStep(color.a, Vector3.Distance(posPointerScreen, posScreen) > distFade ? 0.04f : 0.6f, speedFade * Time.deltaTime);
+        color.a = Mathf.SmoothStep(color.a, distToPointer > distFade ? 0.04f : 0.6f, speedFade * Time.deltaTime);
 
         barRing.material.color = color;
         outline.material.color = color;
