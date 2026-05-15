@@ -13,6 +13,8 @@ public class BulletAmmo : MonoBehaviour
     private Canvas canvas;
 
     private Image barRing;
+
+    [SerializeField] private GameObject oOutline;
     private Image outline;
 
     private TMP_Text text;
@@ -31,7 +33,7 @@ public class BulletAmmo : MonoBehaviour
         canvas = GetComponentInParent<Canvas>();
 
         barRing = GetComponent<Image>();
-        outline = GetComponentInChildren<Image>();
+        outline = oOutline.GetComponent<Image>();
 
         text = GetComponentInChildren<TMP_Text>();
 
@@ -52,11 +54,11 @@ public class BulletAmmo : MonoBehaviour
 
         barRing.fillAmount = Mathf.SmoothStep(barRing.fillAmount, (float)player.BulletCount / (float)player.MaxBullets, speedReduce * Time.deltaTime);
 
-        Color color = barRing.material.color;
+        Color color = barRing.color;
         color.a = Mathf.SmoothStep(color.a, distToPointer > distFade ? 0.04f : 0.6f, speedFade * Time.deltaTime);
 
-        barRing.material.color = color;
-        outline.material.color = color;
+        barRing.color = color;
+        outline.color = color;
 
         text.color = color;
 
