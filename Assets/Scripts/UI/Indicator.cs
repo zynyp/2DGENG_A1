@@ -1,9 +1,8 @@
 using System;
-
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
-using TMPro;
+using static UnityEditor.Rendering.CameraUI;
 
 [RequireComponent(typeof(Image))]
 [RequireComponent(typeof(RectTransform))]
@@ -80,6 +79,11 @@ public class Indicator : MonoBehaviour
 
         arrow = oArrow.GetComponent<Image>();
         text = oText.GetComponent<TMP_Text>();
+
+        icon.enabled = false;
+
+        arrow.enabled = false;
+        text.enabled = false;
     }
 
     private void Update()
