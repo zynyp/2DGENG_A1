@@ -17,6 +17,7 @@ public class BulletAmmo : MonoBehaviour
 
     private TMP_Text text;
 
+    [SerializeField] private GameObject oPlayer;
     private Player player;
 
     [SerializeField] private float speedReduce = 20.0f;
@@ -34,7 +35,7 @@ public class BulletAmmo : MonoBehaviour
 
         text = GetComponentInChildren<TMP_Text>();
 
-        player = GameObject.Find("Player").GetComponent<Player>();
+        player = oPlayer.GetComponent<Player>();
     }
 
     private void LateUpdate()
