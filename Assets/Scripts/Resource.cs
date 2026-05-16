@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Renderer))]
@@ -28,25 +29,25 @@ public class Resource : MonoBehaviour
             {
                 case TYPE.IRON:
                 {
-                    texture = textureIron;
+                    texture = StoreTexture.resourceIron;
                     break;
                 }
 
                 case TYPE.GOLD:
                 {
-                    texture = textureGold;
+                    texture = StoreTexture.resourceGold;
                     break;
                 }
 
                 case TYPE.ULTRANIUM:
                 {
-                    texture = textureUltranium;
+                    texture = StoreTexture.resourceUltranium;
                     break;
                 }
 
                 default:
                 {
-                    texture = TextureMissing.texture;
+                    texture = StoreTexture.missing;
                     break;
                 }
             }
@@ -55,10 +56,6 @@ public class Resource : MonoBehaviour
             indicator.TargetResource = this.gameObject;
         }
     }
-
-    [SerializeField] private Texture2D textureIron;
-    [SerializeField] private Texture2D textureGold;
-    [SerializeField] private Texture2D textureUltranium;
 
     private new Renderer renderer;
 
@@ -70,7 +67,6 @@ public class Resource : MonoBehaviour
     private void Awake()
     {
         renderer = GetComponent<Renderer>();
-        renderer.material.mainTexture = TextureMissing.texture;
 
         gIndicator = GameObject.Find("HUD").transform.Find("Indicators").transform;
 

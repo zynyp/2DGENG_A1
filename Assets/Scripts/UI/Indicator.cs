@@ -1,8 +1,9 @@
 using System;
-using TMPro;
+
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Rendering.CameraUI;
+
+using TMPro;
 
 [RequireComponent(typeof(Image))]
 [RequireComponent(typeof(RectTransform))]
@@ -21,25 +22,25 @@ public class Indicator : MonoBehaviour
             {
                 case Resource.TYPE.IRON:
                 {
-                    texture = textureIron;
+                    texture = StoreTexture.resourceIconIron;
                     break;
                 }
 
                 case Resource.TYPE.GOLD:
                 {
-                    texture = textureGold;
+                    texture = StoreTexture.resourceIconGold;
                     break;
                 }
 
                 case Resource.TYPE.ULTRANIUM:
                 {
-                    texture = textureUltranium;
+                    texture = StoreTexture.resourceIconUltranium;
                     break;
                 }
 
                 default:
                 {
-                    texture = TextureMissing.texture;
+                    texture = StoreTexture.missing;
                     break;
                 }
             }
@@ -51,10 +52,6 @@ public class Indicator : MonoBehaviour
 
     private Transform target;
     private Resource resource;
-
-    [SerializeField] private Texture2D textureIron;
-    [SerializeField] private Texture2D textureGold;
-    [SerializeField] private Texture2D textureUltranium;
 
     private Image icon;
 
@@ -96,7 +93,7 @@ public class Indicator : MonoBehaviour
 
         Vector2 posWorldClamped = VectorUtils.Clamp(posWorld, min, max);
 
-        transform.position = posWorldClamped;
+        transform.position = new(posWorldClamped.x, posWorldClamped.y, 100.0f);
 
         bool doRendering = Vector2.Distance(posWorld, posWorldClamped) > distToHide;
 
