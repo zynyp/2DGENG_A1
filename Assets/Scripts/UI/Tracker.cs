@@ -96,6 +96,8 @@ public class Tracker : MonoBehaviour
     [SerializeField] private float marginX = 1.2f;
     [SerializeField] private float marginY = 0.8f;
 
+    [SerializeField] private TMP_FontAsset font;
+
     private static float unitInPixels = 4.0f;
 
     private void Awake()
@@ -124,6 +126,7 @@ public class Tracker : MonoBehaviour
             data.oText.transform.localPosition = new(-amtOffsetX, 0.0f, 0.0f);
             data.oText.transform.localScale = Vector3.one * 0.1f;
 
+            data.text.font = font;
             data.text.fontSize = sizeText;
             data.text.horizontalAlignment = HorizontalAlignmentOptions.Right;
             data.text.verticalAlignment = VerticalAlignmentOptions.Middle;
