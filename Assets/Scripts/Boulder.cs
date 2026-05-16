@@ -29,6 +29,8 @@ public class Boulder : MonoBehaviour
 
     private List<Vector2> points;
 
+    [SerializeField] private float areaMin = 0.01f;
+
     private void Awake()
     {
         mesh = new Mesh();
@@ -50,7 +52,7 @@ public class Boulder : MonoBehaviour
         int nSides = (int)Random.Range(nMinSides, nMaxSides);
         points = Algorithms.PolygonPavelValtr(nSides, sizeMin, sizeMax);
 
-        seed = points[0];
+        seed = new Vector2(Random.Range(1.0f, 10.0f), Random.Range(1.0f, 10.0f));
 
         UpdateComponents();
         UpdateShader();
@@ -88,46 +90,110 @@ public class Boulder : MonoBehaviour
             }
         }
 
-        GameObject objA = Instantiate(this.gameObject, transform.parent);
-        GameObject objB = Instantiate(this.gameObject, transform.parent);
-
-        if (objA.TryGetComponent<Boulder>(out Boulder bA)) 
+        float areaA = 0.0f;
+        if (pointsA.Count >= 3)
         {
-            bA.points = pointsA;
-            bA.seed = seed;
+            int nPoints = pointsA.Count;
 
-            bA.UpdateComponents();
-            bA.UpdateShader();
+            Vector2 center = Vector2.zero;
+
+            foreach (Vector2 point in pointsA) center += point;
+            center /= nPoints;
+
+            List<Vector2> pointsCopy = new(nPoints);
+            for (int i = 0; i < nPoints; i++) pointsCopy.Add(pointsA[i] - center);
+
+            for (int i = 0, j = 1; i < nPoints; i++)
+            {
+                Vector2 pointCurr = pointsCopy[i];
+                Vector2 pointNext = pointsCopy[j];
+
+                areaA += VectorUtils.Cross(pointCurr, pointNext);
+
+                j++;
+                if (j >= nPoints) j = 0;
+            }
+
+            areaA = Mathf.Abs(areaA) / 2.0f;
         }
 
-        if (objB.TryGetComponent<Boulder>(out Boulder bB))
+        float areaB = 0.0f;
+        if (pointsB.Count >= 3)
         {
-            bB.points = pointsB;
-            bB.seed = seed;
+            int nPoints = pointsB.Count;
 
-            bB.UpdateComponents();
-            bB.UpdateShader();
+            Vector2 center = Vector2.zero;
+
+            foreach (Vector2 point in pointsB) center += point;
+            center /= nPoints;
+
+            List<Vector2> pointsCopy = new(nPoints);
+            for (int i = 0; i < nPoints; i++) pointsCopy.Add(pointsB[i] - center);
+
+            for (int i = 0, j = 1; i < nPoints; i++)
+            {
+                Vector2 pointCurr = pointsCopy[i];
+                Vector2 pointNext = pointsCopy[j];
+
+                areaB += VectorUtils.Cross(pointCurr, pointNext);
+
+                j++;
+                if (j >= nPoints) j = 0;
+            }
+
+            areaB = Mathf.Abs(areaB) / 2.0f;
         }
 
-        objA.transform.position = transform.position;
-        objB.transform.position = transform.position;
-
-        if (objA.TryGetComponent<Rigidbody2D>(out Rigidbody2D bodyA))
+        bool isBigEnoughA = areaA >= areaMin;
+        if (isBigEnoughA)
         {
-            bodyA.linearVelocity = body.linearVelocity;
-            bodyA.angularVelocity = body.angularVelocity;
+            GameObject objA = Instantiate(this.gameObject, transform.parent);
+            if (objA.TryGetComponent<Boulder>(out Boulder bA))
+            {
+                bA.points = pointsA;
+                bA.seed = seed;
+
+                bA.UpdateComponents();
+                bA.UpdateShader();
+            }
+
+            objA.transform.position = transform.position;
+
+            if (objA.TryGetComponent<Rigidbody2D>(out Rigidbody2D bodyA))
+            {
+                bodyA.linearVelocity = body.linearVelocity;
+                bodyA.angularVelocity = body.angularVelocity;
+            }
+
+            objA.SetActive(true);
         }
 
-        if (objB.TryGetComponent<Rigidbody2D>(out Rigidbody2D bodyB))
+        bool isBigEnoughB = areaB >= areaMin;
+        if (isBigEnoughB)
         {
-            bodyB.linearVelocity = body.linearVelocity;
-            bodyB.angularVelocity = body.angularVelocity;
+            GameObject objB = Instantiate(this.gameObject, transform.parent);
+
+            if (objB.TryGetComponent<Boulder>(out Boulder bB))
+            {
+                bB.points = pointsB;
+                bB.seed = seed;
+
+                bB.UpdateComponents();
+                bB.UpdateShader();
+            }
+
+            objB.transform.position = transform.position;
+
+            if (objB.TryGetComponent<Rigidbody2D>(out Rigidbody2D bodyB))
+            {
+                bodyB.linearVelocity = body.linearVelocity;
+                bodyB.angularVelocity = body.angularVelocity;
+            }
+
+            objB.SetActive(true);
         }
 
         Destroy(this.gameObject);
-
-        objA.SetActive(true);
-        objB.SetActive(true);
     }
 
     private void UpdateComponents()
