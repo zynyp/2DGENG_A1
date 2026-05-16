@@ -89,6 +89,11 @@ public class Resource : MonoBehaviour
         nCapacity = (uint)Random.Range(nMinStartCapacity, nMaxStartCapacity);
     }
 
+    private void OnDestroy()
+    {
+        Destroy(indicator.gameObject);
+    }
+
     public uint TakeResource()
     {
         uint amtToTake = (uint)Random.Range(nMinTakeCapacity, nMaxTakeCapacity);
@@ -96,8 +101,6 @@ public class Resource : MonoBehaviour
         if (amtToTake >= nCapacity)
         {
             amtToTake = nCapacity;
-
-            Destroy(indicator);
             Destroy(this.gameObject);
         }
         else nCapacity -= amtToTake;
