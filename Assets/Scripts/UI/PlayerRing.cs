@@ -61,8 +61,8 @@ public class BulletAmmo : MonoBehaviour
 
         float distToPointer = Vector2.Distance(posPointerWorld, (Vector2)posWorld);
 
-        ringHealth.fillAmount = Mathf.SmoothStep(ringHealth.fillAmount, (float)player.Health / (float)player.MaxHealth, speedReduce * Time.deltaTime);
-        textHealth.text = $"health {Math.Round(((float)player.Health / (float)player.MaxHealth) * 100.0f)}%";
+        ringHealth.fillAmount = Mathf.SmoothStep(ringHealth.fillAmount, player.Health / player.MaxHealth, speedReduce * Time.deltaTime);
+        textHealth.text = $"health {Math.Round(player.Health / player.MaxHealth * 100.0f)}%";
 
         ringAmmo.fillAmount = Mathf.SmoothStep(ringAmmo.fillAmount, (float)player.BulletCount / (float)player.MaxBullets, speedReduce * Time.deltaTime);
         textAmmo.text = $"ammo {player.BulletCount}/{player.MaxBullets}";
