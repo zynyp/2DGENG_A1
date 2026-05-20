@@ -7,7 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 
 [RequireComponent(typeof(RectTransform))]
-public class BulletAmmo : MonoBehaviour
+public class PlayerRing : MonoBehaviour
 {
     private RectTransform element;
     private Canvas canvas;
