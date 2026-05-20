@@ -18,6 +18,21 @@ public class Player : MonoBehaviour
 
     private Vector3 velRotation;
 
+    private uint nHealth;
+    public uint Health
+    {
+        get
+        {
+            return nHealth;
+        }
+        set
+        {
+            nHealth = (uint)Mathf.Min(value, MaxHealth);
+        }
+    }
+
+    public uint MaxHealth { get; private set; } = 40;
+
     private uint nBullets;
     public uint BulletCount
     {
@@ -59,6 +74,7 @@ public class Player : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
 
+        nHealth = MaxHealth;
         nBullets = MaxBullets;
 
         delayReloadSecsCurr = -1.0f;
