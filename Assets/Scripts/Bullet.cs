@@ -10,15 +10,15 @@ public class Bullet : MonoBehaviour
 
     private Rigidbody2D body;
 
-    private GameObject oTracker;
-    private Tracker tracker;
+    private GameObject oCounter;
+    private Counter counter;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
 
-        oTracker = GameObject.Find("HUD").transform.Find("Tracker").gameObject;
-        tracker = oTracker.GetComponent<Tracker>();
+        oCounter = GameObject.Find("HUD").transform.Find("Counter").gameObject;
+        counter = oCounter.GetComponent<Counter>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -38,10 +38,10 @@ public class Bullet : MonoBehaviour
             if (isResource)
             {
                 uint amtTaken = r.TakeResource();
-                if (tracker.resources.TryGetValue(r.Type, out Tracker.DataResource data))
+                if (counter.resources.TryGetValue(r.Type, out Counter.DataResource data))
                 {
                     data.Count += amtTaken;
-                    tracker.resources[r.Type] = data;
+                    counter.resources[r.Type] = data;
                 }
             }
 

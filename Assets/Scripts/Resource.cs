@@ -1,7 +1,4 @@
-using System;
 using UnityEngine;
-
-using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Renderer))]
 public class Resource : MonoBehaviour
@@ -55,16 +52,10 @@ public class Resource : MonoBehaviour
             }
             
             renderer.material.mainTexture = texture;
-            indicator.TargetResource = this.gameObject;
         }
     }
 
     private new Renderer renderer;
-
-    [SerializeField] private GameObject oIndicator;
-    private Transform gIndicator;
-
-    private Indicator indicator;
 
     [SerializeField] private uint nMinStartCapacity = 48;
     [SerializeField] private uint nMaxStartCapacity = 64;
@@ -77,21 +68,7 @@ public class Resource : MonoBehaviour
     private void Awake()
     {
         renderer = GetComponent<Renderer>();
-
-        gIndicator = GameObject.Find("HUD").transform.Find("Indicators").transform;
-
-        GameObject obj = Instantiate(oIndicator, gIndicator);
-        obj.SetActive(true);
-
-        indicator = obj.GetComponent<Indicator>();
-        indicator.TargetResource = this.gameObject;
-
         nCapacity = (uint)Random.Range(nMinStartCapacity, nMaxStartCapacity);
-    }
-
-    private void OnDestroy()
-    {
-        Destroy(indicator.gameObject);
     }
 
     public uint TakeResource()

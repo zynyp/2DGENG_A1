@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 using TMPro;
 
-public class Tracker : MonoBehaviour
+public class Counter : MonoBehaviour
 {
     [Serializable]
     public struct DataResource
