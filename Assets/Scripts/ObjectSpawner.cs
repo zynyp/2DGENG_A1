@@ -44,10 +44,27 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private int nMaxBoulders = 40;
     [SerializeField] private int nMaxResources = 5;
 
+    public static float TimeCurrNextResourceSecs { get; private set; }
+    public static float TimeStartNextResourceSecs { get; private set; }
+
+    public static Resource.TYPE ResourceTypeNext { get; private set; }
+
     private void Awake()
     {
         Invoke(nameof(SpawnBoulder), boulderSpawnStartSecs);
+
+        TimeStartNextResourceSecs = resourceSpawnStartSecs;
+        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;   
+
+        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+        ResourceTypeNext = types[Random.Range(0, types.Length)];
+
         Invoke(nameof(SpawnResource), resourceSpawnStartSecs);
+    }
+
+    private void Update()
+    {
+        if (TimeCurrNextResourceSecs > 0.0f) TimeCurrNextResourceSecs -= Time.deltaTime;
     }
 
     private void SpawnBoulder()
@@ -79,6 +96,14 @@ public class ObjectSpawner : MonoBehaviour
 
         if (gResource.childCount >= nMaxResources) return;
 
+        TimeStartNextResourceSecs = intervalSecs;
+        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
+
+        Resource.TYPE type = ResourceTypeNext;
+
+        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+        ResourceTypeNext = types[Random.Range(0, types.Length)];
+
         GameObject obj = Instantiate(oResource, gResource);
 
         obj.transform.position = origin.position + ComputeRandomDirection(Random.Range(resourceSpawnRadiusMin, resourceSpawnRadiusMax));
@@ -88,15 +113,10 @@ public class ObjectSpawner : MonoBehaviour
             body.linearVelocity = ComputeRandomDirection(Random.Range(resourceStartMinLinVelMag, resourceStartMaxLinVelMag));
             body.angularVelocity = Random.Range(resourceStartMinAngVel, resourceStartMaxAngVel) * (Random.value < 0.5f ? -1.0f : 1.0f);
         }
-        else Debug.LogError("Cannot find RigidBody2D for boulder!");
+        
+        if (obj.TryGetComponent<Resource>(out Resource r)) r.Type = type;
 
         obj.SetActive(true);
-
-        if (obj.TryGetComponent<Resource>(out Resource r))
-        {
-            Resource.TYPE[] listTypes = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-            r.Type = listTypes[Random.Range(0, listTypes.Length)];
-        }
     }
 
     private Vector3 ComputeRandomDirection(float magnitude)
