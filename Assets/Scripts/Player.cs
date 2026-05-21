@@ -114,7 +114,7 @@ public class Player : MonoBehaviour
             bullet.SetActive(true);
         };
 
-        mapInput.Player.Debug1.started += (ctx) => Camera.main.orthographicSize *= 1.4f;
+        mapInput.Player.Debug1.started += (ctx) => CameraMain.rangeCurr *= 1.4f;
     }
 
     private void OnEnable()

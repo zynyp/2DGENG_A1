@@ -11,9 +11,21 @@ public class CameraMain : MonoBehaviour
 
     [SerializeField] private float targetOffset = 0.3f;
 
+    public static float rangeCurr;
+    [SerializeField] private float rangeStart = 5.4f;
+
+    [SerializeField] private float speedRangeGrow = 20.0f;
+    private float velRangeGrow;
+
     private bool followTarget = false;
 
     private Vector3 vel = Vector3.zero;
+
+    private void Awake()
+    {
+        rangeCurr = rangeStart;
+        Camera.main.orthographicSize = rangeCurr;
+    }
 
     private void LateUpdate()
     {
@@ -27,5 +39,7 @@ public class CameraMain : MonoBehaviour
         posTarget.z = transform.position.z;
 
         if (followTarget) transform.position = Vector3.SmoothDamp(transform.position, posTarget, ref vel, durationFollowSecs);
+
+        Camera.main.orthographicSize = Mathf.SmoothDamp(Camera.main.orthographicSize, rangeCurr, ref velRangeGrow, speedRangeGrow * Time.deltaTime);
     }
 }
