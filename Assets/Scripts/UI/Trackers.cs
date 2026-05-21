@@ -6,17 +6,67 @@ using TMPro;
 
 public class Trackers : MonoBehaviour
 {
-    [SerializeField] private Transform tPlayer;
+    [SerializeField] private Transform origin;
     [SerializeField] private Transform gResources;
 
-    private Dictionary<Resource.TYPE, TMP_Text> texts;
+    private Dictionary<Resource.TYPE, TextMeshProUGUI> texts;
+
+    [SerializeField] private float textSize = 5.0f;
+    [SerializeField] private TMP_FontAsset textFont;
+
+    [SerializeField] private float textStepY = 5.6f;
 
     [SerializeField] private float unitInMeters = 4.0f;
 
     private void Awake()
     {
         texts = new();
-        foreach (Resource.TYPE type in Enum.GetValues(typeof(Resource.TYPE))) texts.Add(type, transform.Find(Enum.GetName(typeof(Resource.TYPE), type)).GetComponent<TMP_Text>());
+
+        float textCurrY = 0.0f;
+
+        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+        Array.Reverse(types);
+
+        foreach (Resource.TYPE type in types)
+        {
+            GameObject obj = new(type.ToString());
+            obj.transform.SetParent(transform);
+            obj.transform.localPosition = new Vector2(0.0f, textCurrY);
+            obj.transform.localScale = Vector2.one;
+
+            TextMeshProUGUI text = obj.AddComponent<TextMeshProUGUI>();
+            text.font = textFont;
+            text.fontSize = textSize;
+
+            text.horizontalAlignment = HorizontalAlignmentOptions.Right;
+            text.verticalAlignment = VerticalAlignmentOptions.Bottom;
+
+            switch (type)
+            {
+                case Resource.TYPE.IRON:
+                {
+                    text.color = StoreColor.resourceIron;
+                    break;
+                }
+
+                case Resource.TYPE.GOLD:
+                {
+                    text.color = StoreColor.resourceGold;
+                    break;
+                }
+
+                case Resource.TYPE.ULTRANIUM:
+                {
+                    text.color = StoreColor.resourceUltranium;
+                    break;
+                }
+            }
+
+            texts.Add(type, text);
+            obj.SetActive(true);
+
+            textCurrY += textStepY;
+        }
     }
 
     private void Update()
@@ -30,7 +80,7 @@ public class Trackers : MonoBehaviour
             {
                 Resource.TYPE type = r.Type;
 
-                Vector2 diffToChild = child.transform.position - tPlayer.position;
+                Vector2 diffToChild = child.transform.position - origin.position;
                 
                 float distToChild = diffToChild.magnitude;
 
