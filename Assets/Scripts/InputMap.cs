@@ -131,7 +131,25 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Debug2"",
                     ""type"": ""Button"",
-                    ""id"": ""aca86a16-04a8-471d-8baa-c887ba0f0671"",
+                    ""id"": ""45657ae2-95dc-4560-af3b-3e072c2b0c90"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Debug3"",
+                    ""type"": ""Button"",
+                    ""id"": ""97c014cc-a574-4b96-9110-0bbf7baec127"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Debug4"",
+                    ""type"": ""Button"",
+                    ""id"": ""ab9fc6b0-2143-4570-9df2-9261e3d24b80"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -219,7 +237,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""56f42515-5197-4e88-9b3f-eb8d61fb284f"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/z"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
@@ -228,37 +246,37 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""One Modifier"",
-                    ""id"": ""526b5990-864f-4b1d-b506-662a66590959"",
-                    ""path"": ""OneModifier(modifiersOrder=2)"",
+                    ""name"": """",
+                    ""id"": ""bedf0344-510c-4974-a4ec-47afc8639cf6"",
+                    ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard And Mouse"",
                     ""action"": ""Debug2"",
-                    ""isComposite"": true,
+                    ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""modifier"",
-                    ""id"": ""b64c63cd-5f96-45ef-846a-ca42eb1b1fde"",
-                    ""path"": ""<Keyboard>/leftShift"",
+                    ""name"": """",
+                    ""id"": ""2b798497-4010-4014-8b80-2ee2a4116bea"",
+                    ""path"": ""<Keyboard>/c"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug2"",
+                    ""action"": ""Debug3"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": true
+                    ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""binding"",
-                    ""id"": ""156f0a80-0d67-4389-bc99-48901d3f691a"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""name"": """",
+                    ""id"": ""d33d9b0d-cec0-47c1-9369-6e38b84f8322"",
+                    ""path"": ""<Keyboard>/v"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug2"",
+                    ""action"": ""Debug4"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": true
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -289,6 +307,8 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Player_ClickRight = m_Player.FindAction("Click Right", throwIfNotFound: true);
         m_Player_Debug1 = m_Player.FindAction("Debug1", throwIfNotFound: true);
         m_Player_Debug2 = m_Player.FindAction("Debug2", throwIfNotFound: true);
+        m_Player_Debug3 = m_Player.FindAction("Debug3", throwIfNotFound: true);
+        m_Player_Debug4 = m_Player.FindAction("Debug4", throwIfNotFound: true);
     }
 
     ~@InputMap()
@@ -374,6 +394,8 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ClickRight;
     private readonly InputAction m_Player_Debug1;
     private readonly InputAction m_Player_Debug2;
+    private readonly InputAction m_Player_Debug3;
+    private readonly InputAction m_Player_Debug4;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -405,6 +427,14 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Debug2".
         /// </summary>
         public InputAction @Debug2 => m_Wrapper.m_Player_Debug2;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Debug3".
+        /// </summary>
+        public InputAction @Debug3 => m_Wrapper.m_Player_Debug3;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Debug4".
+        /// </summary>
+        public InputAction @Debug4 => m_Wrapper.m_Player_Debug4;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -446,6 +476,12 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @Debug2.started += instance.OnDebug2;
             @Debug2.performed += instance.OnDebug2;
             @Debug2.canceled += instance.OnDebug2;
+            @Debug3.started += instance.OnDebug3;
+            @Debug3.performed += instance.OnDebug3;
+            @Debug3.canceled += instance.OnDebug3;
+            @Debug4.started += instance.OnDebug4;
+            @Debug4.performed += instance.OnDebug4;
+            @Debug4.canceled += instance.OnDebug4;
         }
 
         /// <summary>
@@ -472,6 +508,12 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @Debug2.started -= instance.OnDebug2;
             @Debug2.performed -= instance.OnDebug2;
             @Debug2.canceled -= instance.OnDebug2;
+            @Debug3.started -= instance.OnDebug3;
+            @Debug3.performed -= instance.OnDebug3;
+            @Debug3.canceled -= instance.OnDebug3;
+            @Debug4.started -= instance.OnDebug4;
+            @Debug4.performed -= instance.OnDebug4;
+            @Debug4.canceled -= instance.OnDebug4;
         }
 
         /// <summary>
@@ -560,5 +602,19 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnDebug2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Debug3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDebug3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Debug4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDebug4(InputAction.CallbackContext context);
     }
 }

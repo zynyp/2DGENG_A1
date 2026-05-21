@@ -63,7 +63,7 @@ public class Player : MonoBehaviour
     private bool alreadyInvokedSpinRecovery;
     [SerializeField] private float delaySpinRecoverySecs = 1.2f;
 
-    [SerializeField] private float amtHealPerSecs = 1.2f;
+    [SerializeField] private float amtHealPerSecs = 0.9f;
 
     [SerializeField] private GameObject oBullet;
     [SerializeField] private Transform gBullet;

@@ -45,7 +45,25 @@
                 {
                     "name": "Debug2",
                     "type": "Button",
-                    "id": "aca86a16-04a8-471d-8baa-c887ba0f0671",
+                    "id": "45657ae2-95dc-4560-af3b-3e072c2b0c90",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Debug3",
+                    "type": "Button",
+                    "id": "97c014cc-a574-4b96-9110-0bbf7baec127",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Debug4",
+                    "type": "Button",
+                    "id": "ab9fc6b0-2143-4570-9df2-9261e3d24b80",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -133,7 +151,7 @@
                 {
                     "name": "",
                     "id": "56f42515-5197-4e88-9b3f-eb8d61fb284f",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/z",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
@@ -142,37 +160,37 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "One Modifier",
-                    "id": "526b5990-864f-4b1d-b506-662a66590959",
-                    "path": "OneModifier(modifiersOrder=2)",
+                    "name": "",
+                    "id": "bedf0344-510c-4974-a4ec-47afc8639cf6",
+                    "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard And Mouse",
                     "action": "Debug2",
-                    "isComposite": true,
+                    "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "modifier",
-                    "id": "b64c63cd-5f96-45ef-846a-ca42eb1b1fde",
-                    "path": "<Keyboard>/leftShift",
+                    "name": "",
+                    "id": "2b798497-4010-4014-8b80-2ee2a4116bea",
+                    "path": "<Keyboard>/c",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug2",
+                    "action": "Debug3",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "binding",
-                    "id": "156f0a80-0d67-4389-bc99-48901d3f691a",
-                    "path": "<Keyboard>/space",
+                    "name": "",
+                    "id": "d33d9b0d-cec0-47c1-9369-6e38b84f8322",
+                    "path": "<Keyboard>/v",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug2",
+                    "action": "Debug4",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 }
             ]
         }
