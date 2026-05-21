@@ -93,9 +93,6 @@ public class Counter : MonoBehaviour
     [SerializeField] private float amtShiftTextX = 1.6f;
     [SerializeField] private float amtShiftIconX = 2.4f;
 
-    [SerializeField] private float marginX = 1.2f;
-    [SerializeField] private float marginY = 0.8f;
-
     [SerializeField] private TMP_FontAsset font;
 
     private static float unitInPixels = 4.0f;
@@ -135,13 +132,5 @@ public class Counter : MonoBehaviour
 
             posCurr.x -= amtShiftTextX + amtShiftIconX * unitInPixels + sizeIcon.x;
         }
-    }
-
-    private void Update()
-    {
-        Vector3 position = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, 1000.0f));
-        Vector3 offset = new(marginX, marginY, 0.0f);
-
-        transform.position = position - offset;
     }
 }

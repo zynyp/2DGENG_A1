@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using static UnityEngine.UI.Image;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
@@ -115,6 +113,8 @@ public class Player : MonoBehaviour
 
             bullet.SetActive(true);
         };
+
+        mapInput.Player.Debug1.started += (ctx) => Camera.main.orthographicSize *= 1.4f;
     }
 
     private void OnEnable()
