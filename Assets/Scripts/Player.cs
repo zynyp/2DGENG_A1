@@ -63,6 +63,8 @@ public class Player : MonoBehaviour
     private bool alreadyInvokedSpinRecovery;
     [SerializeField] private float delaySpinRecoverySecs = 1.2f;
 
+    [SerializeField] private float amtHealPerSecs = 1.2f;
+
     [SerializeField] private GameObject oBullet;
     [SerializeField] private Transform gBullet;
 
@@ -114,7 +116,7 @@ public class Player : MonoBehaviour
             bullet.SetActive(true);
         };
 
-        mapInput.Player.Debug1.started += (ctx) => CameraMain.rangeCurr *= 1.4f;
+        mapInput.Player.Debug1.started += (ctx) => nHealth *= 0.8f;
     }
 
     private void OnEnable()
@@ -125,6 +127,11 @@ public class Player : MonoBehaviour
     private void OnDisable()
     {
         mapInput.Disable();
+    }
+
+    private void Update()
+    {
+        if (nHealth < MaxHealth) nHealth += amtHealPerSecs * Time.deltaTime;
     }
 
     private void FixedUpdate()

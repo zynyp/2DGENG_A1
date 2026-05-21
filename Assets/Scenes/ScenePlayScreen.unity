@@ -1036,7 +1036,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 3017268216419786851, guid: 5f632d1a06664674ea32c68f1749a241, type: 3}
-  m_Type: 0
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1812,6 +1812,7 @@ MonoBehaviour:
   shootMinRadius: 1
   shootMaxRadius: 4
   delaySpinRecoverySecs: 1.2
+  amtHealPerSecs: 1.2
   oBullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
   gBullet: {fileID: 2038062493}
   lTargets:
@@ -2525,6 +2526,8 @@ MonoBehaviour:
   distToFollow: 1.8
   distToSeparate: 0.6
   targetOffset: 0.3
+  rangeStart: 5.4
+  speedRangeGrow: 20
 --- !u!1 &1736162128
 GameObject:
   m_ObjectHideFlags: 0
