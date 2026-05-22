@@ -1820,10 +1820,10 @@ MonoBehaviour:
     m_Bits: 128
   textureIndicator: {fileID: 2800000, guid: fe3ee992392842a40ac4e47c8272b081, type: 3}
   gIndicators: {fileID: 1441901781}
-  sizeIndicator: 0.8
+  sizeIndicator: 0.6
   distIndicator: 28
   timeBetweenDamageSecs: 1.2
-  colorIndicator: {r: 1, g: 1, b: 1, a: 0}
+  colorIndicator: {r: 0.99215686, g: 0.49019608, b: 0.39607844, a: 1}
 --- !u!1 &1400111144
 GameObject:
   m_ObjectHideFlags: 0
@@ -2152,6 +2152,7 @@ MonoBehaviour:
   oTextHealth: {fileID: 500577644}
   oTextAmmo: {fileID: 1012950383}
   oOutline: {fileID: 1681833361}
+  indicators: {fileID: 1441901781}
   oPlayer: {fileID: 1387423627}
   speedReduce: 20
   distFade: 0.9
