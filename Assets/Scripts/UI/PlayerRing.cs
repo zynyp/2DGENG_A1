@@ -27,6 +27,8 @@ public class PlayerRing : MonoBehaviour
     [SerializeField] private GameObject oOutline;
     private Image outline;
 
+    [SerializeField] private Transform indicators;
+
     [SerializeField] private GameObject oPlayer;
     private Player player;
 
@@ -67,19 +69,30 @@ public class PlayerRing : MonoBehaviour
         ringAmmo.fillAmount = Mathf.SmoothStep(ringAmmo.fillAmount, (float)player.BulletCount / (float)player.MaxBullets, speedReduce * Time.deltaTime);
         textAmmo.text = $"ammo {player.BulletCount}/{player.MaxBullets}";
 
+        float alphaTarget = distToPointer > distFade ? 0.04f : 0.6f;
+
         Color colorHealth = ringHealth.color;
-        colorHealth.a = Mathf.SmoothStep(colorHealth.a, distToPointer > distFade ? 0.04f : 0.6f, speedFade * Time.deltaTime);
+        colorHealth.a = Mathf.SmoothStep(colorHealth.a, alphaTarget, speedFade * Time.deltaTime);
 
         ringHealth.color = colorHealth;
         textHealth.color = colorHealth;
 
         Color colorAmmo = ringAmmo.color;
-        colorAmmo.a = Mathf.SmoothStep(colorAmmo.a, distToPointer > distFade ? 0.04f : 0.6f, speedFade * Time.deltaTime);
+        colorAmmo.a = Mathf.SmoothStep(colorAmmo.a, alphaTarget, speedFade * Time.deltaTime);
 
         ringAmmo.color = colorAmmo;
         textAmmo.color = colorAmmo;
 
         outline.color = colorAmmo;
+
+        foreach (Transform child in indicators)
+        {
+            if (child.TryGetComponent<Indicator>(out Indicator i))
+            {
+                i.alphaIntensity = i.hasSetAlpha ? Mathf.SmoothStep(i.alphaIntensity, alphaTarget, speedFade * Time.deltaTime) : alphaTarget;
+                i.hasSetAlpha = true;
+            }
+        }
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)canvas.transform, posScreen, canvas.worldCamera, out Vector2 posLocal);
         

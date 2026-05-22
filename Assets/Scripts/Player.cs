@@ -1,5 +1,8 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
@@ -29,7 +32,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    public float MaxHealth { get; private set; } = 40.0f;
+    public float MaxHealth { get; private set; } = 32.0f;
 
     private uint nBullets;
     public uint BulletCount
@@ -63,12 +66,23 @@ public class Player : MonoBehaviour
     private bool alreadyInvokedSpinRecovery;
     [SerializeField] private float delaySpinRecoverySecs = 1.2f;
 
-    [SerializeField] private float amtHealPerSecs = 0.9f;
+    [SerializeField] private float amtHealPerSecs = 0.7f;
 
     [SerializeField] private GameObject oBullet;
     [SerializeField] private Transform gBullet;
 
     [SerializeField] private LayerMask lTargets;
+
+    [SerializeField] private Texture2D textureIndicator;
+    [SerializeField] private Transform gIndicators;
+
+    [SerializeField] private float sizeIndicator = 0.6f;
+    [SerializeField] private float distIndicator = 28.0f;
+
+    private Dictionary<GameObject, float> objectsCollided;
+    [SerializeField] private float timeBetweenDamageSecs = 1.2f;
+
+    [SerializeField] private Color colorIndicator;
 
     private void Awake()
     {
@@ -116,7 +130,7 @@ public class Player : MonoBehaviour
             bullet.SetActive(true);
         };
 
-        mapInput.Player.Debug1.started += (ctx) => nHealth *= 0.8f;
+        objectsCollided = new Dictionary<GameObject, float>();
     }
 
     private void OnEnable()
@@ -166,6 +180,46 @@ public class Player : MonoBehaviour
                 Invoke(nameof(RecoverFromSpin), delaySpinRecoverySecs);
             }
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (objectsCollided.TryGetValue(collision.gameObject, out float timeLastCollidedSecs))
+        {
+            objectsCollided[collision.gameObject] = Time.time;
+            if (Time.time - timeLastCollidedSecs < timeBetweenDamageSecs) return;
+        }
+        else objectsCollided.Add(collision.gameObject, Time.time);
+
+        float velSum = collision.rigidbody.linearVelocity.magnitude + collision.otherRigidbody.linearVelocity.magnitude;
+
+        Vector2 damageDir = collision.contacts[0].normal;
+        float intensity = 1.0f - Mathf.Clamp01(Vector2.Dot(-body.linearVelocity.normalized, damageDir));
+
+        nHealth -= velSum * intensity;
+
+        GameObject indicator = new("Indicator", typeof(RectTransform));
+        indicator.transform.SetParent(gIndicators);
+
+        RectTransform rect = indicator.GetComponent<RectTransform>();
+        rect.rotation = Quaternion.Euler(0.0f, 0.0f, (Mathf.Atan2(damageDir.y, damageDir.x) + Mathf.PI) * Mathf.Rad2Deg);
+        rect.localPosition = damageDir * distIndicator;
+
+        Image image = indicator.AddComponent<Image>();
+        image.color = colorIndicator;
+
+        Sprite sprite = Sprite.Create(textureIndicator, new Rect(0.0f, 0.0f, textureIndicator.width, textureIndicator.height), new Vector2(0.5f, 0.5f));
+        image.sprite = sprite;
+
+        image.SetNativeSize();
+
+        Vector2 origSize = image.sprite.textureRect.size;
+
+        float aspectRatio = origSize.x / origSize.y;
+        rect.sizeDelta = new Vector2(sizeIndicator * aspectRatio, sizeIndicator);
+
+        indicator.AddComponent<Indicator>();
+        indicator.SetActive(true);
     }
 
     private void RecoverFromSpin()
