@@ -89,7 +89,7 @@ public class PlayerRing : MonoBehaviour
         {
             if (child.TryGetComponent<Indicator>(out Indicator i))
             {
-                i.alphaIntensity = i.hasSetAlpha ? Mathf.SmoothStep(i.alphaIntensity, alphaTarget, speedFade * Time.deltaTime) : alphaTarget;
+                i.alphaIntensity = i.hasSetAlpha ? Mathf.SmoothStep(i.alphaIntensity, alphaTarget * 2.4f, speedFade * Time.deltaTime) : alphaTarget * 2.4f;
                 i.hasSetAlpha = true;
             }
         }
