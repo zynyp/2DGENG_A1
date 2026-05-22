@@ -118,42 +118,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Debug1"",
-                    ""type"": ""Button"",
-                    ""id"": ""e359c332-82e5-4e8c-84f4-c477f1af1a72"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Debug2"",
-                    ""type"": ""Button"",
-                    ""id"": ""45657ae2-95dc-4560-af3b-3e072c2b0c90"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Debug3"",
-                    ""type"": ""Button"",
-                    ""id"": ""97c014cc-a574-4b96-9110-0bbf7baec127"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Debug4"",
-                    ""type"": ""Button"",
-                    ""id"": ""ab9fc6b0-2143-4570-9df2-9261e3d24b80"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -233,48 +197,92 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""action"": ""Click Right"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Debug"",
+            ""id"": ""1f6665cf-a0cb-4770-bc59-9c1b704b3899"",
+            ""actions"": [
+                {
+                    ""name"": ""Z"",
+                    ""type"": ""Button"",
+                    ""id"": ""09a08fde-75a7-4630-af96-641cf780870c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""X"",
+                    ""type"": ""Button"",
+                    ""id"": ""a21c96e3-d6a5-4ced-aa76-51996021b858"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""C"",
+                    ""type"": ""Button"",
+                    ""id"": ""2de37cde-4057-4226-b55f-de021296f8b7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""V"",
+                    ""type"": ""Button"",
+                    ""id"": ""2d38ade2-e23c-4453-99b5-ec75aadbd7bd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
                     ""name"": """",
-                    ""id"": ""56f42515-5197-4e88-9b3f-eb8d61fb284f"",
+                    ""id"": ""8d5280e0-fd1b-42b2-9da9-d94d23e6c7ba"",
                     ""path"": ""<Keyboard>/z"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug1"",
+                    ""action"": ""Z"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""bedf0344-510c-4974-a4ec-47afc8639cf6"",
+                    ""id"": ""e12e4bdc-99fc-477c-966a-34e4b7d81fd8"",
                     ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug2"",
+                    ""action"": ""X"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""2b798497-4010-4014-8b80-2ee2a4116bea"",
+                    ""id"": ""94ce5bfe-1b0d-40fe-9d42-bf684f2afd11"",
                     ""path"": ""<Keyboard>/c"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug3"",
+                    ""action"": ""C"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""d33d9b0d-cec0-47c1-9369-6e38b84f8322"",
+                    ""id"": ""f39d536f-3175-4d5f-b816-862298517f22"",
                     ""path"": ""<Keyboard>/v"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Debug4"",
+                    ""action"": ""V"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -305,15 +313,18 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_ClickLeft = m_Player.FindAction("Click Left", throwIfNotFound: true);
         m_Player_ClickRight = m_Player.FindAction("Click Right", throwIfNotFound: true);
-        m_Player_Debug1 = m_Player.FindAction("Debug1", throwIfNotFound: true);
-        m_Player_Debug2 = m_Player.FindAction("Debug2", throwIfNotFound: true);
-        m_Player_Debug3 = m_Player.FindAction("Debug3", throwIfNotFound: true);
-        m_Player_Debug4 = m_Player.FindAction("Debug4", throwIfNotFound: true);
+        // Debug
+        m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
+        m_Debug_Z = m_Debug.FindAction("Z", throwIfNotFound: true);
+        m_Debug_X = m_Debug.FindAction("X", throwIfNotFound: true);
+        m_Debug_C = m_Debug.FindAction("C", throwIfNotFound: true);
+        m_Debug_V = m_Debug.FindAction("V", throwIfNotFound: true);
     }
 
     ~@InputMap()
     {
         UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, InputMap.Player.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Debug.enabled, "This will cause a leak and performance issues, InputMap.Debug.Disable() has not been called.");
     }
 
     /// <summary>
@@ -392,10 +403,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_ClickLeft;
     private readonly InputAction m_Player_ClickRight;
-    private readonly InputAction m_Player_Debug1;
-    private readonly InputAction m_Player_Debug2;
-    private readonly InputAction m_Player_Debug3;
-    private readonly InputAction m_Player_Debug4;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -419,22 +426,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ClickRight".
         /// </summary>
         public InputAction @ClickRight => m_Wrapper.m_Player_ClickRight;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Debug1".
-        /// </summary>
-        public InputAction @Debug1 => m_Wrapper.m_Player_Debug1;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Debug2".
-        /// </summary>
-        public InputAction @Debug2 => m_Wrapper.m_Player_Debug2;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Debug3".
-        /// </summary>
-        public InputAction @Debug3 => m_Wrapper.m_Player_Debug3;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Debug4".
-        /// </summary>
-        public InputAction @Debug4 => m_Wrapper.m_Player_Debug4;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -470,18 +461,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @ClickRight.started += instance.OnClickRight;
             @ClickRight.performed += instance.OnClickRight;
             @ClickRight.canceled += instance.OnClickRight;
-            @Debug1.started += instance.OnDebug1;
-            @Debug1.performed += instance.OnDebug1;
-            @Debug1.canceled += instance.OnDebug1;
-            @Debug2.started += instance.OnDebug2;
-            @Debug2.performed += instance.OnDebug2;
-            @Debug2.canceled += instance.OnDebug2;
-            @Debug3.started += instance.OnDebug3;
-            @Debug3.performed += instance.OnDebug3;
-            @Debug3.canceled += instance.OnDebug3;
-            @Debug4.started += instance.OnDebug4;
-            @Debug4.performed += instance.OnDebug4;
-            @Debug4.canceled += instance.OnDebug4;
         }
 
         /// <summary>
@@ -502,18 +481,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @ClickRight.started -= instance.OnClickRight;
             @ClickRight.performed -= instance.OnClickRight;
             @ClickRight.canceled -= instance.OnClickRight;
-            @Debug1.started -= instance.OnDebug1;
-            @Debug1.performed -= instance.OnDebug1;
-            @Debug1.canceled -= instance.OnDebug1;
-            @Debug2.started -= instance.OnDebug2;
-            @Debug2.performed -= instance.OnDebug2;
-            @Debug2.canceled -= instance.OnDebug2;
-            @Debug3.started -= instance.OnDebug3;
-            @Debug3.performed -= instance.OnDebug3;
-            @Debug3.canceled -= instance.OnDebug3;
-            @Debug4.started -= instance.OnDebug4;
-            @Debug4.performed -= instance.OnDebug4;
-            @Debug4.canceled -= instance.OnDebug4;
         }
 
         /// <summary>
@@ -547,6 +514,135 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="PlayerActions" /> instance referencing this action map.
     /// </summary>
     public PlayerActions @Player => new PlayerActions(this);
+
+    // Debug
+    private readonly InputActionMap m_Debug;
+    private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
+    private readonly InputAction m_Debug_Z;
+    private readonly InputAction m_Debug_X;
+    private readonly InputAction m_Debug_C;
+    private readonly InputAction m_Debug_V;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Debug".
+    /// </summary>
+    public struct DebugActions
+    {
+        private @InputMap m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public DebugActions(@InputMap wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Debug/Z".
+        /// </summary>
+        public InputAction @Z => m_Wrapper.m_Debug_Z;
+        /// <summary>
+        /// Provides access to the underlying input action "Debug/X".
+        /// </summary>
+        public InputAction @X => m_Wrapper.m_Debug_X;
+        /// <summary>
+        /// Provides access to the underlying input action "Debug/C".
+        /// </summary>
+        public InputAction @C => m_Wrapper.m_Debug_C;
+        /// <summary>
+        /// Provides access to the underlying input action "Debug/V".
+        /// </summary>
+        public InputAction @V => m_Wrapper.m_Debug_V;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Debug; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="DebugActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(DebugActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="DebugActions" />
+        public void AddCallbacks(IDebugActions instance)
+        {
+            if (instance == null || m_Wrapper.m_DebugActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_DebugActionsCallbackInterfaces.Add(instance);
+            @Z.started += instance.OnZ;
+            @Z.performed += instance.OnZ;
+            @Z.canceled += instance.OnZ;
+            @X.started += instance.OnX;
+            @X.performed += instance.OnX;
+            @X.canceled += instance.OnX;
+            @C.started += instance.OnC;
+            @C.performed += instance.OnC;
+            @C.canceled += instance.OnC;
+            @V.started += instance.OnV;
+            @V.performed += instance.OnV;
+            @V.canceled += instance.OnV;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="DebugActions" />
+        private void UnregisterCallbacks(IDebugActions instance)
+        {
+            @Z.started -= instance.OnZ;
+            @Z.performed -= instance.OnZ;
+            @Z.canceled -= instance.OnZ;
+            @X.started -= instance.OnX;
+            @X.performed -= instance.OnX;
+            @X.canceled -= instance.OnX;
+            @C.started -= instance.OnC;
+            @C.performed -= instance.OnC;
+            @C.canceled -= instance.OnC;
+            @V.started -= instance.OnV;
+            @V.performed -= instance.OnV;
+            @V.canceled -= instance.OnV;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="DebugActions.UnregisterCallbacks(IDebugActions)" />.
+        /// </summary>
+        /// <seealso cref="DebugActions.UnregisterCallbacks(IDebugActions)" />
+        public void RemoveCallbacks(IDebugActions instance)
+        {
+            if (m_Wrapper.m_DebugActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="DebugActions.AddCallbacks(IDebugActions)" />
+        /// <seealso cref="DebugActions.RemoveCallbacks(IDebugActions)" />
+        /// <seealso cref="DebugActions.UnregisterCallbacks(IDebugActions)" />
+        public void SetCallbacks(IDebugActions instance)
+        {
+            foreach (var item in m_Wrapper.m_DebugActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_DebugActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="DebugActions" /> instance referencing this action map.
+    /// </summary>
+    public DebugActions @Debug => new DebugActions(this);
     private int m_KeyboardAndMouseSchemeIndex = -1;
     /// <summary>
     /// Provides access to the input control scheme.
@@ -588,33 +684,41 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnClickRight(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Debug" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="DebugActions.AddCallbacks(IDebugActions)" />
+    /// <seealso cref="DebugActions.RemoveCallbacks(IDebugActions)" />
+    public interface IDebugActions
+    {
         /// <summary>
-        /// Method invoked when associated input action "Debug1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Z" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDebug1(InputAction.CallbackContext context);
+        void OnZ(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Debug2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "X" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDebug2(InputAction.CallbackContext context);
+        void OnX(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Debug3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "C" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDebug3(InputAction.CallbackContext context);
+        void OnC(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Debug4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "V" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDebug4(InputAction.CallbackContext context);
+        void OnV(InputAction.CallbackContext context);
     }
 }

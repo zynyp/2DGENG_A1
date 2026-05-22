@@ -1813,6 +1813,7 @@ MonoBehaviour:
   shootMaxRadius: 4
   delaySpinRecoverySecs: 1.2
   amtHealPerSecs: 1.2
+  amtHealStart: 0.7
   oBullet: {fileID: 1321139164266360704, guid: d33505c06acac7f4b817621684935075, type: 3}
   gBullet: {fileID: 2038062493}
   lTargets:
@@ -1822,7 +1823,7 @@ MonoBehaviour:
   gIndicators: {fileID: 1441901781}
   sizeIndicator: 0.6
   distIndicator: 28
-  timeBetweenDamageSecs: 1.2
+  timeBetweenDamageSecs: 0.6
   colorIndicator: {r: 0.99215686, g: 0.49019608, b: 0.39607844, a: 1}
 --- !u!1 &1400111144
 GameObject:

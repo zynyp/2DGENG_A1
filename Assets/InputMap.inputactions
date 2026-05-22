@@ -32,42 +32,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "Debug1",
-                    "type": "Button",
-                    "id": "e359c332-82e5-4e8c-84f4-c477f1af1a72",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Debug2",
-                    "type": "Button",
-                    "id": "45657ae2-95dc-4560-af3b-3e072c2b0c90",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Debug3",
-                    "type": "Button",
-                    "id": "97c014cc-a574-4b96-9110-0bbf7baec127",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Debug4",
-                    "type": "Button",
-                    "id": "ab9fc6b0-2143-4570-9df2-9261e3d24b80",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -147,48 +111,92 @@
                     "action": "Click Right",
                     "isComposite": false,
                     "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Debug",
+            "id": "1f6665cf-a0cb-4770-bc59-9c1b704b3899",
+            "actions": [
+                {
+                    "name": "Z",
+                    "type": "Button",
+                    "id": "09a08fde-75a7-4630-af96-641cf780870c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 },
                 {
+                    "name": "X",
+                    "type": "Button",
+                    "id": "a21c96e3-d6a5-4ced-aa76-51996021b858",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "C",
+                    "type": "Button",
+                    "id": "2de37cde-4057-4226-b55f-de021296f8b7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "V",
+                    "type": "Button",
+                    "id": "2d38ade2-e23c-4453-99b5-ec75aadbd7bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
                     "name": "",
-                    "id": "56f42515-5197-4e88-9b3f-eb8d61fb284f",
+                    "id": "8d5280e0-fd1b-42b2-9da9-d94d23e6c7ba",
                     "path": "<Keyboard>/z",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug1",
+                    "action": "Z",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "bedf0344-510c-4974-a4ec-47afc8639cf6",
+                    "id": "e12e4bdc-99fc-477c-966a-34e4b7d81fd8",
                     "path": "<Keyboard>/x",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug2",
+                    "action": "X",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "2b798497-4010-4014-8b80-2ee2a4116bea",
+                    "id": "94ce5bfe-1b0d-40fe-9d42-bf684f2afd11",
                     "path": "<Keyboard>/c",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug3",
+                    "action": "C",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "d33d9b0d-cec0-47c1-9369-6e38b84f8322",
+                    "id": "f39d536f-3175-4d5f-b816-862298517f22",
                     "path": "<Keyboard>/v",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Debug4",
+                    "action": "V",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

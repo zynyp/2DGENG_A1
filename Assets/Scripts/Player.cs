@@ -66,7 +66,8 @@ public class Player : MonoBehaviour
     private bool alreadyInvokedSpinRecovery;
     [SerializeField] private float delaySpinRecoverySecs = 1.2f;
 
-    [SerializeField] private float amtHealPerSecs = 0.7f;
+    public float amtHealPerSecs;
+    [SerializeField] private float amtHealStart = 0.7f;
 
     [SerializeField] private GameObject oBullet;
     [SerializeField] private Transform gBullet;
@@ -80,7 +81,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float distIndicator = 28.0f;
 
     private Dictionary<GameObject, float> objectsCollided;
-    [SerializeField] private float timeBetweenDamageSecs = 1.2f;
+    [SerializeField] private float timeBetweenDamageSecs = 0.6f;
 
     [SerializeField] private Color colorIndicator;
 
@@ -93,6 +94,8 @@ public class Player : MonoBehaviour
 
         delayReloadSecsCurr = -1.0f;
         alreadyInvokedSpinRecovery = false;
+
+        amtHealPerSecs = amtHealStart;
 
         mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
@@ -128,6 +131,12 @@ public class Player : MonoBehaviour
             if (bullet.TryGetComponent<Bullet>(out Bullet b)) b.lTargets = lTargets;
 
             bullet.SetActive(true);
+        };
+
+        mapInput.Debug.Z.started += (ctx) =>
+        {
+            amtHealPerSecs += 1.2f;
+            Debug.Log(amtHealPerSecs);
         };
 
         objectsCollided = new Dictionary<GameObject, float>();
