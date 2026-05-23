@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0827aa2f9584ecb4fb78600b01abb8d4
+guid: 67fbb7c9c0a440b4ea5b3f4f2b09290f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1978330229304451832
-    second: resource-gold_0
+      213: -7044516944751332352
+    second: icon-iron_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: resource-gold_0
+      name: icon-iron_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 257
-        height: 266
+        x: 18
+        y: 57
+        width: 324
+        height: 207
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8f2eb16acd0747b10800000000000000
-      internalID: 1978330229304451832
+      spriteID: 00470e58929dc3e90800000000000000
+      internalID: -7044516944751332352
       vertices: []
       indices: 
       edges: []
@@ -135,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      resource-gold_0: 1978330229304451832
+      icon-iron_0: -7044516944751332352
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
