@@ -6002,7 +6002,7 @@ MonoBehaviour:
   costHealIncrease: 12
   costAmmoCapacityIncrease: 20
   costAmmoRateIncrease: 16
-  speedOffset: 16
+  speedOffset: 12
   speedFade: 6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

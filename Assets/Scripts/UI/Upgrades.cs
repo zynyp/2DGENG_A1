@@ -79,7 +79,7 @@ public class Upgrades : MonoBehaviour
     private float velRelFadeAmmoCapacity;
     private float velRelFadeAmmoRate;
 
-    [SerializeField] private float speedOffset = 16.0f;
+    [SerializeField] private float speedOffset = 12.0f;
     [SerializeField] private float speedFade = 6.0f;
 
     private InputMap inputMap;
@@ -144,7 +144,18 @@ public class Upgrades : MonoBehaviour
         };
 
         btnHeal.onClick.AddListener(onHealClick);
-        inputMap.Upgrades.Heal.started += (ctx) => onHealClick();
+        inputMap.Upgrades.Heal.started += (ctx) =>
+        {
+            if (btnHeal.interactable) offsetYTargetHeal = 4.0f;
+        };
+
+        inputMap.Upgrades.Heal.canceled += (ctx) =>
+        {
+            if (!btnHeal.interactable) return;
+            
+            offsetYTargetHeal = 0.0f;
+            onHealClick();
+        };
 
         EventTrigger.Entry entryEnterHeal = new();
         entryEnterHeal.eventID = EventTriggerType.PointerEnter;
@@ -166,19 +177,35 @@ public class Upgrades : MonoBehaviour
 
         UnityAction onAmmoCapacityClick = () =>
         {
-            if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoCapacityCurr)
+            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
             {
-                data.Count -= costAmmoCapacityCurr;
-                Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoCapacityCurr)
+                {
+                    data.Count -= costAmmoCapacityCurr;
+                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+                }
+                else return;
             }
-            else return;
 
             player.MaxBullets += amtAmmoCapacityIncrease;
+            player.BulletCount += amtAmmoCapacityIncrease;
+
             costAmmoCapacityCurr += costAmmoCapacityIncrease;
         };
 
         btnAmmoCapacity.onClick.AddListener(onAmmoCapacityClick);
-        inputMap.Upgrades.AmmoCapacity.started += (ctx) => onAmmoCapacityClick();
+        inputMap.Upgrades.AmmoCapacity.started += (ctx) =>
+        {
+            if (btnAmmoCapacity.interactable) offsetYTargetAmmoCapacity = 4.0f;
+        };
+
+        inputMap.Upgrades.AmmoCapacity.canceled += (ctx) =>
+        {
+            if (!btnAmmoCapacity.interactable) return;
+
+            offsetYTargetAmmoCapacity = 0.0f;
+            onAmmoCapacityClick();
+        };
 
         EventTrigger.Entry entryEnterAmmoCapacity = new();
         entryEnterAmmoCapacity.eventID = EventTriggerType.PointerEnter;
@@ -200,19 +227,33 @@ public class Upgrades : MonoBehaviour
 
         UnityAction onAmmoRateClick = () =>
         {
-            if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoRateCurr)
+            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
             {
-                data.Count -= costAmmoRateCurr;
-                Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoRateCurr)
+                {
+                    data.Count -= costAmmoRateCurr;
+                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+                }
+                else return;
             }
-            else return;
 
             spawner.ammoRateIntensity += amtAmmoRateIncrease;
             costAmmoRateCurr += costAmmoRateIncrease;
         };
 
         btnAmmoRate.onClick.AddListener(onAmmoRateClick);
-        inputMap.Upgrades.AmmoRate.started += (ctx) => onAmmoRateClick();
+        inputMap.Upgrades.AmmoRate.started += (ctx) =>
+        {
+            if (btnAmmoRate.interactable) offsetYTargetAmmoRate = 4.0f;
+        };
+
+        inputMap.Upgrades.AmmoRate.canceled += (ctx) =>
+        {
+            if (!btnAmmoRate.interactable) return;
+
+            offsetYTargetAmmoRate = 0.0f;
+            onAmmoRateClick();
+        };
 
         EventTrigger.Entry entryEnterAmmoRate = new();
         entryEnterAmmoRate.eventID = EventTriggerType.PointerEnter;
