@@ -287,6 +287,108 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Misc"",
+            ""id"": ""bdeb6314-6aa8-428b-a308-08a02c2f1084"",
+            ""actions"": [
+                {
+                    ""name"": ""ToggleDebug"",
+                    ""type"": ""Button"",
+                    ""id"": ""910e518c-bd95-4c8a-929a-83b07cd2340a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""6314355d-8172-44fa-97af-bdcf64649a1b"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""ToggleDebug"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Upgrades"",
+            ""id"": ""55ada2b6-e0a8-4164-b465-aba0ec0a3c46"",
+            ""actions"": [
+                {
+                    ""name"": ""Heal"",
+                    ""type"": ""Button"",
+                    ""id"": ""7a96b7de-8c90-4335-b1dd-a92581671fb0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AmmoCapacity"",
+                    ""type"": ""Button"",
+                    ""id"": ""bc7ab5e5-2a0a-4002-a3af-b78f9e9193c3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AmmoRate"",
+                    ""type"": ""Button"",
+                    ""id"": ""cb685550-a538-4ebc-b010-a62171af9777"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""67315475-254f-4607-92af-b1d490ef1211"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""Heal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""823da0ec-c6b4-4454-99e4-17ab7a113bba"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""AmmoCapacity"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4d5b3321-fbec-4f65-83b6-8860d1d43fcf"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""AmmoRate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Creations"",
+            ""id"": ""0b5d3ed7-d43c-490e-a4f0-781363746796"",
+            ""actions"": [],
+            ""bindings"": []
         }
     ],
     ""controlSchemes"": [
@@ -319,12 +421,25 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Debug_X = m_Debug.FindAction("X", throwIfNotFound: true);
         m_Debug_C = m_Debug.FindAction("C", throwIfNotFound: true);
         m_Debug_V = m_Debug.FindAction("V", throwIfNotFound: true);
+        // Misc
+        m_Misc = asset.FindActionMap("Misc", throwIfNotFound: true);
+        m_Misc_ToggleDebug = m_Misc.FindAction("ToggleDebug", throwIfNotFound: true);
+        // Upgrades
+        m_Upgrades = asset.FindActionMap("Upgrades", throwIfNotFound: true);
+        m_Upgrades_Heal = m_Upgrades.FindAction("Heal", throwIfNotFound: true);
+        m_Upgrades_AmmoCapacity = m_Upgrades.FindAction("AmmoCapacity", throwIfNotFound: true);
+        m_Upgrades_AmmoRate = m_Upgrades.FindAction("AmmoRate", throwIfNotFound: true);
+        // Creations
+        m_Creations = asset.FindActionMap("Creations", throwIfNotFound: true);
     }
 
     ~@InputMap()
     {
         UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, InputMap.Player.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_Debug.enabled, "This will cause a leak and performance issues, InputMap.Debug.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Misc.enabled, "This will cause a leak and performance issues, InputMap.Misc.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Upgrades.enabled, "This will cause a leak and performance issues, InputMap.Upgrades.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Creations.enabled, "This will cause a leak and performance issues, InputMap.Creations.Disable() has not been called.");
     }
 
     /// <summary>
@@ -643,6 +758,305 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="DebugActions" /> instance referencing this action map.
     /// </summary>
     public DebugActions @Debug => new DebugActions(this);
+
+    // Misc
+    private readonly InputActionMap m_Misc;
+    private List<IMiscActions> m_MiscActionsCallbackInterfaces = new List<IMiscActions>();
+    private readonly InputAction m_Misc_ToggleDebug;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Misc".
+    /// </summary>
+    public struct MiscActions
+    {
+        private @InputMap m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public MiscActions(@InputMap wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Misc/ToggleDebug".
+        /// </summary>
+        public InputAction @ToggleDebug => m_Wrapper.m_Misc_ToggleDebug;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Misc; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="MiscActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(MiscActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="MiscActions" />
+        public void AddCallbacks(IMiscActions instance)
+        {
+            if (instance == null || m_Wrapper.m_MiscActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_MiscActionsCallbackInterfaces.Add(instance);
+            @ToggleDebug.started += instance.OnToggleDebug;
+            @ToggleDebug.performed += instance.OnToggleDebug;
+            @ToggleDebug.canceled += instance.OnToggleDebug;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="MiscActions" />
+        private void UnregisterCallbacks(IMiscActions instance)
+        {
+            @ToggleDebug.started -= instance.OnToggleDebug;
+            @ToggleDebug.performed -= instance.OnToggleDebug;
+            @ToggleDebug.canceled -= instance.OnToggleDebug;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MiscActions.UnregisterCallbacks(IMiscActions)" />.
+        /// </summary>
+        /// <seealso cref="MiscActions.UnregisterCallbacks(IMiscActions)" />
+        public void RemoveCallbacks(IMiscActions instance)
+        {
+            if (m_Wrapper.m_MiscActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="MiscActions.AddCallbacks(IMiscActions)" />
+        /// <seealso cref="MiscActions.RemoveCallbacks(IMiscActions)" />
+        /// <seealso cref="MiscActions.UnregisterCallbacks(IMiscActions)" />
+        public void SetCallbacks(IMiscActions instance)
+        {
+            foreach (var item in m_Wrapper.m_MiscActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_MiscActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="MiscActions" /> instance referencing this action map.
+    /// </summary>
+    public MiscActions @Misc => new MiscActions(this);
+
+    // Upgrades
+    private readonly InputActionMap m_Upgrades;
+    private List<IUpgradesActions> m_UpgradesActionsCallbackInterfaces = new List<IUpgradesActions>();
+    private readonly InputAction m_Upgrades_Heal;
+    private readonly InputAction m_Upgrades_AmmoCapacity;
+    private readonly InputAction m_Upgrades_AmmoRate;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Upgrades".
+    /// </summary>
+    public struct UpgradesActions
+    {
+        private @InputMap m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public UpgradesActions(@InputMap wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/Heal".
+        /// </summary>
+        public InputAction @Heal => m_Wrapper.m_Upgrades_Heal;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/AmmoCapacity".
+        /// </summary>
+        public InputAction @AmmoCapacity => m_Wrapper.m_Upgrades_AmmoCapacity;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/AmmoRate".
+        /// </summary>
+        public InputAction @AmmoRate => m_Wrapper.m_Upgrades_AmmoRate;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Upgrades; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="UpgradesActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(UpgradesActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="UpgradesActions" />
+        public void AddCallbacks(IUpgradesActions instance)
+        {
+            if (instance == null || m_Wrapper.m_UpgradesActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_UpgradesActionsCallbackInterfaces.Add(instance);
+            @Heal.started += instance.OnHeal;
+            @Heal.performed += instance.OnHeal;
+            @Heal.canceled += instance.OnHeal;
+            @AmmoCapacity.started += instance.OnAmmoCapacity;
+            @AmmoCapacity.performed += instance.OnAmmoCapacity;
+            @AmmoCapacity.canceled += instance.OnAmmoCapacity;
+            @AmmoRate.started += instance.OnAmmoRate;
+            @AmmoRate.performed += instance.OnAmmoRate;
+            @AmmoRate.canceled += instance.OnAmmoRate;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="UpgradesActions" />
+        private void UnregisterCallbacks(IUpgradesActions instance)
+        {
+            @Heal.started -= instance.OnHeal;
+            @Heal.performed -= instance.OnHeal;
+            @Heal.canceled -= instance.OnHeal;
+            @AmmoCapacity.started -= instance.OnAmmoCapacity;
+            @AmmoCapacity.performed -= instance.OnAmmoCapacity;
+            @AmmoCapacity.canceled -= instance.OnAmmoCapacity;
+            @AmmoRate.started -= instance.OnAmmoRate;
+            @AmmoRate.performed -= instance.OnAmmoRate;
+            @AmmoRate.canceled -= instance.OnAmmoRate;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="UpgradesActions.UnregisterCallbacks(IUpgradesActions)" />.
+        /// </summary>
+        /// <seealso cref="UpgradesActions.UnregisterCallbacks(IUpgradesActions)" />
+        public void RemoveCallbacks(IUpgradesActions instance)
+        {
+            if (m_Wrapper.m_UpgradesActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="UpgradesActions.AddCallbacks(IUpgradesActions)" />
+        /// <seealso cref="UpgradesActions.RemoveCallbacks(IUpgradesActions)" />
+        /// <seealso cref="UpgradesActions.UnregisterCallbacks(IUpgradesActions)" />
+        public void SetCallbacks(IUpgradesActions instance)
+        {
+            foreach (var item in m_Wrapper.m_UpgradesActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_UpgradesActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="UpgradesActions" /> instance referencing this action map.
+    /// </summary>
+    public UpgradesActions @Upgrades => new UpgradesActions(this);
+
+    // Creations
+    private readonly InputActionMap m_Creations;
+    private List<ICreationsActions> m_CreationsActionsCallbackInterfaces = new List<ICreationsActions>();
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Creations".
+    /// </summary>
+    public struct CreationsActions
+    {
+        private @InputMap m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public CreationsActions(@InputMap wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Creations; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="CreationsActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(CreationsActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="CreationsActions" />
+        public void AddCallbacks(ICreationsActions instance)
+        {
+            if (instance == null || m_Wrapper.m_CreationsActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_CreationsActionsCallbackInterfaces.Add(instance);
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="CreationsActions" />
+        private void UnregisterCallbacks(ICreationsActions instance)
+        {
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="CreationsActions.UnregisterCallbacks(ICreationsActions)" />.
+        /// </summary>
+        /// <seealso cref="CreationsActions.UnregisterCallbacks(ICreationsActions)" />
+        public void RemoveCallbacks(ICreationsActions instance)
+        {
+            if (m_Wrapper.m_CreationsActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="CreationsActions.AddCallbacks(ICreationsActions)" />
+        /// <seealso cref="CreationsActions.RemoveCallbacks(ICreationsActions)" />
+        /// <seealso cref="CreationsActions.UnregisterCallbacks(ICreationsActions)" />
+        public void SetCallbacks(ICreationsActions instance)
+        {
+            foreach (var item in m_Wrapper.m_CreationsActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_CreationsActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="CreationsActions" /> instance referencing this action map.
+    /// </summary>
+    public CreationsActions @Creations => new CreationsActions(this);
     private int m_KeyboardAndMouseSchemeIndex = -1;
     /// <summary>
     /// Provides access to the input control scheme.
@@ -720,5 +1134,57 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnV(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Misc" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="MiscActions.AddCallbacks(IMiscActions)" />
+    /// <seealso cref="MiscActions.RemoveCallbacks(IMiscActions)" />
+    public interface IMiscActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "ToggleDebug" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleDebug(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Upgrades" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="UpgradesActions.AddCallbacks(IUpgradesActions)" />
+    /// <seealso cref="UpgradesActions.RemoveCallbacks(IUpgradesActions)" />
+    public interface IUpgradesActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Heal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnHeal(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AmmoCapacity" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAmmoCapacity(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AmmoRate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAmmoRate(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Creations" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="CreationsActions.AddCallbacks(ICreationsActions)" />
+    /// <seealso cref="CreationsActions.RemoveCallbacks(ICreationsActions)" />
+    public interface ICreationsActions
+    {
     }
 }

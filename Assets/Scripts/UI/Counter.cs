@@ -83,7 +83,7 @@ public class Counter : MonoBehaviour
         }
     }
 
-    public Dictionary<Resource.TYPE, DataResource> resources;
+    public static Dictionary<Resource.TYPE, DataResource> resources;
 
     [SerializeField] private Vector2 sizeIcon = new(10.0f, 10.0f);
     [SerializeField] private float sizeText = 40.0f;

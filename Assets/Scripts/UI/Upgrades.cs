@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.Events;
 
 using TMPro;
 
@@ -29,6 +30,10 @@ public class Upgrades : MonoBehaviour
     private Button btnHeal;
     private Button btnAmmoCapacity;
     private Button btnAmmoRate;
+
+    private CanvasGroup groupHeal;
+    private CanvasGroup groupAmmoCapacity;
+    private CanvasGroup groupAmmoRate;
 
     private TextMeshProUGUI quantityHeal;
     private TextMeshProUGUI quantityAmmoCapacity;
@@ -70,7 +75,14 @@ public class Upgrades : MonoBehaviour
     private Vector2 posStartAmmoCapacity;
     private Vector2 posStartAmmoRate;
 
-    [SerializeField] private float speedOffset = 36.0f;
+    private float velRelFadeHeal;
+    private float velRelFadeAmmoCapacity;
+    private float velRelFadeAmmoRate;
+
+    [SerializeField] private float speedOffset = 16.0f;
+    [SerializeField] private float speedFade = 6.0f;
+
+    private InputMap inputMap;
 
     private void Awake()
     {
@@ -80,6 +92,10 @@ public class Upgrades : MonoBehaviour
         btnHeal = tHeal.GetComponent<Button>();
         btnAmmoCapacity = tAmmoCapacity.GetComponent<Button>();
         btnAmmoRate = tAmmoRate.GetComponent<Button>();
+
+        groupHeal = tHeal.GetComponent<CanvasGroup>();
+        groupAmmoCapacity = tAmmoCapacity.GetComponent<CanvasGroup>();
+        groupAmmoRate = tAmmoRate.GetComponent<CanvasGroup>();
 
         quantityHeal = tQuantityHeal.GetComponent<TextMeshProUGUI>();
         quantityAmmoCapacity = tQuantityAmmoCapacity.GetComponent<TextMeshProUGUI>();
@@ -109,15 +125,33 @@ public class Upgrades : MonoBehaviour
         posStartAmmoCapacity = tAmmoCapacity.localPosition;
         posStartAmmoRate = tAmmoRate.localPosition;
 
-        btnHeal.onClick.AddListener(() =>
+        inputMap = new InputMap();
+
+        UnityAction onHealClick = () =>
         {
+            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
+            {
+                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costHealCurr)
+                {
+                    data.Count -= costHealCurr;
+                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+                }
+                else return;
+            }
+
             player.amtHealPerSecs += amtHealIncrease;
             costHealCurr += costHealIncrease;
-        });
+        };
+
+        btnHeal.onClick.AddListener(onHealClick);
+        inputMap.Upgrades.Heal.started += (ctx) => onHealClick();
 
         EventTrigger.Entry entryEnterHeal = new();
         entryEnterHeal.eventID = EventTriggerType.PointerEnter;
-        entryEnterHeal.callback.AddListener((data) => offsetYTargetHeal = 4.0f);
+        entryEnterHeal.callback.AddListener((data) =>
+        {
+            if (btnHeal.interactable) offsetYTargetHeal = 4.0f;
+        });
 
         EventTrigger.Entry entryExitHeal = new();
         entryExitHeal.eventID = EventTriggerType.PointerExit;
@@ -130,15 +164,28 @@ public class Upgrades : MonoBehaviour
         triggerHeal.triggers.Add(entryEnterHeal);
         triggerHeal.triggers.Add(entryExitHeal);
 
-        btnAmmoCapacity.onClick.AddListener(() =>
+        UnityAction onAmmoCapacityClick = () =>
         {
+            if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoCapacityCurr)
+            {
+                data.Count -= costAmmoCapacityCurr;
+                Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+            }
+            else return;
+
             player.MaxBullets += amtAmmoCapacityIncrease;
             costAmmoCapacityCurr += costAmmoCapacityIncrease;
-        });
+        };
+
+        btnAmmoCapacity.onClick.AddListener(onAmmoCapacityClick);
+        inputMap.Upgrades.AmmoCapacity.started += (ctx) => onAmmoCapacityClick();
 
         EventTrigger.Entry entryEnterAmmoCapacity = new();
         entryEnterAmmoCapacity.eventID = EventTriggerType.PointerEnter;
-        entryEnterAmmoCapacity.callback.AddListener((data) => offsetYTargetAmmoCapacity = 4.0f);
+        entryEnterAmmoCapacity.callback.AddListener((data) =>
+        {
+            if (btnAmmoCapacity.interactable) offsetYTargetAmmoCapacity = 4.0f;
+        });
 
         EventTrigger.Entry entryExitAmmoCapacity = new();
         entryExitAmmoCapacity.eventID = EventTriggerType.PointerExit;
@@ -151,15 +198,28 @@ public class Upgrades : MonoBehaviour
         triggerAmmoCapacity.triggers.Add(entryEnterAmmoCapacity);
         triggerAmmoCapacity.triggers.Add(entryExitAmmoCapacity);
 
-        btnAmmoRate.onClick.AddListener(() =>
+        UnityAction onAmmoRateClick = () =>
         {
+            if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoRateCurr)
+            {
+                data.Count -= costAmmoRateCurr;
+                Counter.resources[Resource.TYPE.ULTRANIUM] = data;
+            }
+            else return;
+
             spawner.ammoRateIntensity += amtAmmoRateIncrease;
             costAmmoRateCurr += costAmmoRateIncrease;
-        });
+        };
+
+        btnAmmoRate.onClick.AddListener(onAmmoRateClick);
+        inputMap.Upgrades.AmmoRate.started += (ctx) => onAmmoRateClick();
 
         EventTrigger.Entry entryEnterAmmoRate = new();
         entryEnterAmmoRate.eventID = EventTriggerType.PointerEnter;
-        entryEnterAmmoRate.callback.AddListener((data) => offsetYTargetAmmoRate = 4.0f);
+        entryEnterAmmoRate.callback.AddListener((data) =>
+        {
+            if (btnAmmoRate.interactable) offsetYTargetAmmoRate = 4.0f;
+        });
 
         EventTrigger.Entry entryExitAmmoRate = new();
         entryExitAmmoRate.eventID = EventTriggerType.PointerExit;
@@ -175,6 +235,17 @@ public class Upgrades : MonoBehaviour
 
     private void Update()
     {
+        if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data))
+        {
+            btnHeal.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costHealCurr;
+            btnAmmoCapacity.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costAmmoCapacityCurr;
+            btnAmmoRate.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costAmmoRateCurr;
+        }
+
+        groupHeal.alpha = Mathf.SmoothDamp(groupHeal.alpha, btnHeal.interactable ? 0.9f : 0.4f, ref velRelFadeHeal, speedFade * Time.deltaTime);
+        groupAmmoCapacity.alpha = Mathf.SmoothDamp(groupAmmoCapacity.alpha, btnAmmoCapacity.interactable ? 0.9f : 0.4f, ref velRelFadeAmmoCapacity, speedFade * Time.deltaTime);
+        groupAmmoRate.alpha = Mathf.SmoothDamp(groupAmmoRate.alpha, btnAmmoRate.interactable ? 0.9f : 0.4f, ref velRelFadeAmmoRate, speedFade * Time.deltaTime);
+
         quantityHeal.text = $"{Math.Round(player.amtHealPerSecs / player.MaxHealth * 100.0f, 1)}%/s";
         quantityAmmoCapacity.text = $"{player.MaxBullets} bullets";
         quantityAmmoRate.text = $"x{Math.Round(spawner.ammoRateIntensity, 1)}";

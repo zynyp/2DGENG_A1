@@ -201,6 +201,108 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Misc",
+            "id": "bdeb6314-6aa8-428b-a308-08a02c2f1084",
+            "actions": [
+                {
+                    "name": "ToggleDebug",
+                    "type": "Button",
+                    "id": "910e518c-bd95-4c8a-929a-83b07cd2340a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6314355d-8172-44fa-97af-bdcf64649a1b",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "ToggleDebug",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Upgrades",
+            "id": "55ada2b6-e0a8-4164-b465-aba0ec0a3c46",
+            "actions": [
+                {
+                    "name": "Heal",
+                    "type": "Button",
+                    "id": "7a96b7de-8c90-4335-b1dd-a92581671fb0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "AmmoCapacity",
+                    "type": "Button",
+                    "id": "bc7ab5e5-2a0a-4002-a3af-b78f9e9193c3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "AmmoRate",
+                    "type": "Button",
+                    "id": "cb685550-a538-4ebc-b010-a62171af9777",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "67315475-254f-4607-92af-b1d490ef1211",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "Heal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "823da0ec-c6b4-4454-99e4-17ab7a113bba",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "AmmoCapacity",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4d5b3321-fbec-4f65-83b6-8860d1d43fcf",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "AmmoRate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Creations",
+            "id": "0b5d3ed7-d43c-490e-a4f0-781363746796",
+            "actions": [],
+            "bindings": []
         }
     ],
     "controlSchemes": [

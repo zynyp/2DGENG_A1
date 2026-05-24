@@ -133,12 +133,6 @@ public class Player : MonoBehaviour
             bullet.SetActive(true);
         };
 
-        mapInput.Debug.Z.started += (ctx) =>
-        {
-            amtHealPerSecs += 1.2f;
-            Debug.Log(amtHealPerSecs);
-        };
-
         objectsCollided = new Dictionary<GameObject, float>();
     }
 
