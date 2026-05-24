@@ -44,6 +44,8 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private int nMaxBoulders = 40;
     [SerializeField] private int nMaxResources = 5;
 
+    public float ammoRateIntensity = 1.0f;
+
     public static float TimeCurrNextResourceSecs { get; private set; }
     public static float TimeStartNextResourceSecs { get; private set; }
 

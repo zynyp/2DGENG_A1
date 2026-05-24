@@ -48,7 +48,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    public uint MaxBullets { get; private set; } = 8;
+    public uint MaxBullets { get; set; } = 8;
 
     private float delayReloadSecsCurr;
 
