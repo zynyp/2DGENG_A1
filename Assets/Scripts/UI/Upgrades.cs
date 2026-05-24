@@ -233,6 +233,16 @@ public class Upgrades : MonoBehaviour
         triggerAmmoRate.triggers.Add(entryExitAmmoRate);
     }
 
+    private void OnEnable()
+    {
+        inputMap.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputMap.Disable();
+    }
+
     private void Update()
     {
         if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data))
