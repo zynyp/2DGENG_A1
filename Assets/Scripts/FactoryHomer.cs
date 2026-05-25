@@ -85,6 +85,8 @@ public class FactoryHomer : MonoBehaviour
         ringCooldown.color = colorAmmo;
 
         productionCurrSecs -= Time.deltaTime;
+
+        if (health <= 0.0f) Destroy(this.gameObject);
     }
 
     private void FixedUpdate()

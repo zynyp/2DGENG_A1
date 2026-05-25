@@ -10,6 +10,8 @@ public class Bullet : MonoBehaviour
 
     private Rigidbody2D body;
 
+    [SerializeField] private float damageEnemy = 2.4f;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -52,6 +54,9 @@ public class Bullet : MonoBehaviour
 
                 particles.SetActive(true);
             }
+
+            if (obj.TryGetComponent<Homer>(out Homer h)) Destroy(obj);
+            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) f.health -= damageEnemy;
         }
     }
 }
