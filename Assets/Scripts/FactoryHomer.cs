@@ -63,7 +63,6 @@ public class FactoryHomer : MonoBehaviour
     private void Update()
     {
         Vector3 posWorld = transform.position;
-        Vector3 posScreen = Camera.main.WorldToScreenPoint(posWorld);
 
         Vector2 posPointerScreen = Mouse.current.position.ReadValue();
         Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
