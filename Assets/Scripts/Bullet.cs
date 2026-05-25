@@ -39,16 +39,19 @@ public class Bullet : MonoBehaviour
                 }
             }
 
-            Vector2 point = collision.GetContact(0).point;
-            Vector3 direction = body.linearVelocity.normalized;
+            if (obj.TryGetComponent<Boulder>(out Boulder b))
+            {
+                Vector2 point = collision.GetContact(0).point;
+                Vector3 direction = body.linearVelocity.normalized;
 
-            if (obj.TryGetComponent<Boulder>(out Boulder b)) b.Split(point, direction);
+                b.Split(point, direction);
 
-            GameObject particles = Instantiate(oParticles);
-            particles.transform.position = point;
-            particles.transform.up = -direction;
+                GameObject particles = Instantiate(oParticles);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
 
-            particles.SetActive(true);
+                particles.SetActive(true);
+            }
         }
     }
 }
