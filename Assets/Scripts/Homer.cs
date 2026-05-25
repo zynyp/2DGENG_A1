@@ -11,10 +11,6 @@ public class Homer : MonoBehaviour
     [SerializeField] private float rangeForTargets = 60.0f;
     [SerializeField] private float velMagToTarget = 6.0f;
 
-    private float velRelRotate;
-    private Vector2 velRelMovement;
-
-    [SerializeField] private float speedRotate = 9.0f;
     [SerializeField] private float speedMovement = 18.0f;
  
     private Rigidbody2D body;
@@ -24,34 +20,33 @@ public class Homer : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         Collider2D[] collidersWithinRange = Physics2D.OverlapCircleAll(transform.position, rangeForTargets, lTargets);
 
-        bool collidersAvailable = collidersWithinRange.Length > 0;
-
-        Vector2 diffToTarget = Vector2.zero;
+        Transform target = null;
         float distSqClosest = Mathf.Infinity;
 
         foreach (Collider2D collider in collidersWithinRange)
         {
-            Vector2 diffToCollider = collider.transform.position - transform.position;
-
-            float distSqToCollider = diffToCollider.sqrMagnitude;
+            float distSqToCollider = (collider.transform.position - transform.position).sqrMagnitude;
             if (distSqToCollider < distSqClosest)
             {
                 distSqClosest = distSqToCollider;
-                diffToTarget = diffToCollider;
+                target = collider.transform;
             }
         }
 
-        Vector2 diffToTargetFinal = diffToTarget;
+        if (target == null) return;
 
-        float angTargetRad = collidersAvailable ? Mathf.Atan2(diffToTargetFinal.y, diffToTargetFinal.x) : transform.rotation.eulerAngles.z;
-        Vector2 velTarget = collidersAvailable ? diffToTargetFinal.normalized * velMagToTarget : Vector2.zero;
+        Vector2 dirToTarget = ((Vector2)target.position - body.position).normalized;
 
-        transform.rotation = Quaternion.Euler(0.0f, 0.0f, Mathf.SmoothDampAngle(transform.rotation.eulerAngles.z, angTargetRad * Mathf.Rad2Deg - 90 /* because arrow is pointing up */, ref velRelRotate, speedRotate * Time.deltaTime));
-        body.linearVelocity = Vector2.SmoothDamp(body.linearVelocity, velTarget, ref velRelMovement, speedMovement * Time.deltaTime);
+        Vector2 dirNext = Vector2.Lerp(body.linearVelocity.normalized, dirToTarget, speedMovement * Time.fixedDeltaTime).normalized;
+        body.linearVelocity = dirNext * velMagToTarget;
+
+        float angNextDeg = Mathf.Atan2(dirNext.y, dirNext.x) * Mathf.Rad2Deg - 90.0f /* because arrow is pointing up */;
+
+        body.MoveRotation(angNextDeg);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

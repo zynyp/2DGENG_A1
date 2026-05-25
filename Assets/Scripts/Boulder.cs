@@ -30,6 +30,17 @@ public class Boulder : MonoBehaviour
     private List<Vector2> points;
 
     [SerializeField] private float areaMin = 0.01f;
+    
+    public Vector2 Center
+    {
+        get
+        {
+            return mesh.bounds.center;
+        }
+
+        private set
+        {}
+    }
 
     private void Awake()
     {
