@@ -1,0 +1,123 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class FactoryHomer : MonoBehaviour
+{
+    [SerializeField] private GameObject oHomer;
+    [SerializeField] private Transform gEnemies;
+
+    public float health;
+    private float maxHealth;
+
+    [SerializeField] private float speedRotate = 18.0f;
+
+    private float productionCurrSecs;
+    private float productionMaxSecs;
+
+    public float productionSecs;
+    [SerializeField] private float productionStartSecs = 5.0f;
+
+    public uint nHomers;
+
+    [SerializeField] private float produceStaggerSecs = 0.1f;
+
+    [SerializeField] private float distProduceFromCenter = 0.8f;
+    [SerializeField] private float velMagProduceFromCenter = 2.0f;
+
+    [SerializeField] private float rotationOffsetProduce = 6.0f;
+
+    [SerializeField] private GameObject oRingHealth;
+    private Image ringHealth;
+
+    [SerializeField] private GameObject oRingCooldown;
+    private Image ringCooldown;
+
+    [SerializeField] private float speedReduce = 20.0f;
+
+    [SerializeField] private float distFade = 0.9f;
+    [SerializeField] private float speedFade = 28.0f;
+
+    private Rigidbody2D body;
+
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+
+        ringHealth = oRingHealth.GetComponent<Image>();
+        ringCooldown = oRingCooldown.GetComponent<Image>();
+
+        health = 12.0f; // change this in object spawner
+        maxHealth = health;
+
+        productionSecs = 24.0f; // change this in object spawner
+        nHomers = 3; // change this in object spawner
+
+        productionMaxSecs = productionStartSecs;
+        productionCurrSecs = productionMaxSecs;
+
+        Invoke(nameof(SpawnLoop), productionStartSecs);
+    }
+
+    private void Update()
+    {
+        Vector3 posWorld = transform.position;
+        Vector3 posScreen = Camera.main.WorldToScreenPoint(posWorld);
+
+        Vector2 posPointerScreen = Mouse.current.position.ReadValue();
+        Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
+
+        float distToPointer = Vector2.Distance(posPointerWorld, (Vector2)posWorld);
+
+        ringHealth.fillAmount = Mathf.SmoothStep(ringHealth.fillAmount, health / maxHealth, speedReduce * Time.deltaTime);
+        ringCooldown.fillAmount = Mathf.SmoothStep(ringCooldown.fillAmount, productionCurrSecs / productionMaxSecs, speedReduce * Time.deltaTime);
+
+        float alphaTarget = distToPointer > distFade ? 0.04f : 0.6f;
+
+        Color colorHealth = ringHealth.color;
+        colorHealth.a = Mathf.SmoothStep(colorHealth.a, alphaTarget, speedFade * Time.deltaTime);
+
+        ringHealth.color = colorHealth;
+
+        Color colorAmmo = ringCooldown.color;
+        colorAmmo.a = Mathf.SmoothStep(colorAmmo.a, alphaTarget, speedFade * Time.deltaTime);
+
+        ringCooldown.color = colorAmmo;
+
+        productionCurrSecs -= Time.deltaTime;
+    }
+
+    private void FixedUpdate()
+    {
+        body.angularVelocity = speedRotate;
+    }
+
+    private void SpawnLoop()
+    {
+        float timeSecs = 0.0f;
+        for (uint i = 0; i < nHomers; i++, timeSecs += produceStaggerSecs) Invoke(nameof(SpawnHomer), timeSecs);
+
+        productionMaxSecs = productionSecs;
+        productionCurrSecs = productionMaxSecs;
+
+        Invoke(nameof(SpawnLoop), productionSecs);
+    }
+
+    private void SpawnHomer()
+    {
+        GameObject homer = Instantiate(oHomer, gEnemies);
+
+        float angRad = transform.rotation.eulerAngles.z * Mathf.Deg2Rad;
+        if (Random.value > 0.5f) angRad += Mathf.PI;
+
+        Vector2 direction = new(Mathf.Cos(angRad), Mathf.Sin(angRad));
+
+        homer.transform.position = (Vector2)transform.position + direction * distProduceFromCenter;
+        homer.transform.rotation = Quaternion.Euler(0.0f, 0.0f, angRad + Random.Range(-rotationOffsetProduce, rotationOffsetProduce));
+
+        if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = direction * velMagProduceFromCenter;
+
+        homer.SetActive(true);
+    }
+}

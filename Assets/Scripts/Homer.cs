@@ -1,6 +1,7 @@
 using UnityEngine;
-
 [RequireComponent(typeof(Rigidbody2D))]
+
+[RequireComponent(typeof(SpriteRenderer))]
 public class Homer : MonoBehaviour
 {
     [SerializeField] private LayerMask lObstacles;
@@ -9,19 +10,46 @@ public class Homer : MonoBehaviour
     [SerializeField] private GameObject oParticles;
 
     [SerializeField] private float rangeForTargets = 60.0f;
-    [SerializeField] private float velMagToTarget = 6.0f;
+    public float velMagToTarget;
 
-    [SerializeField] private float speedMovement = 18.0f;
- 
+    [SerializeField] private float speedMovement = 14.0f;
+
+    private float bootUpCurrSecs;
+    [SerializeField] private float bootUpStartSecs = 1.2f;
+
+    [SerializeField] private Color colorFinal;
+    [SerializeField] private float bootupColorIntensity = 0.6f;
+
+    private Vector2 relVelDirection;
+
     private Rigidbody2D body;
+    private new SpriteRenderer renderer;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        renderer = GetComponent<SpriteRenderer>();
+
+        velMagToTarget = 4.0f; // change this in object spawner
+        bootUpCurrSecs = bootUpStartSecs;
+
+        renderer.color = colorFinal * bootupColorIntensity;
     }
 
     private void FixedUpdate()
     {
+        if (bootUpCurrSecs > 0.0f) 
+        {
+            bootUpCurrSecs -= Time.deltaTime;
+
+            Color colorNext = colorFinal * Mathf.Lerp(1.0f, bootupColorIntensity, bootUpCurrSecs / bootUpStartSecs);
+            colorNext.a = 1.0f;
+
+            renderer.color = colorNext;
+
+            return;
+        }
+
         Collider2D[] collidersWithinRange = Physics2D.OverlapCircleAll(transform.position, rangeForTargets, lTargets);
 
         Transform target = null;
@@ -41,7 +69,7 @@ public class Homer : MonoBehaviour
 
         Vector2 dirToTarget = ((Vector2)target.position - body.position).normalized;
 
-        Vector2 dirNext = Vector2.Lerp(body.linearVelocity.normalized, dirToTarget, speedMovement * Time.fixedDeltaTime).normalized;
+        Vector2 dirNext = Vector2.SmoothDamp(body.linearVelocity.normalized, dirToTarget, ref relVelDirection, speedMovement * Time.fixedDeltaTime).normalized;
         body.linearVelocity = dirNext * velMagToTarget;
 
         float angNextDeg = Mathf.Atan2(dirNext.y, dirNext.x) * Mathf.Rad2Deg - 90.0f /* because arrow is pointing up */;

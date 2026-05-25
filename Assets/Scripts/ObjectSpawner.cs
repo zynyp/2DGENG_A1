@@ -8,8 +8,6 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private GameObject oBoulder;
     [SerializeField] private GameObject oResource;
 
-    [SerializeField] private GameObject oHomer;
-
     [SerializeField] private Transform gBoulder;
     [SerializeField] private Transform gResource;
 
