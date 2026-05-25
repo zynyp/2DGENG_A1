@@ -127,7 +127,7 @@ public class Upgrades : MonoBehaviour
 
         inputMap = new InputMap();
 
-        UnityAction onHealClick = () =>
+        void onHealClick()
         {
             if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
             {
@@ -141,7 +141,7 @@ public class Upgrades : MonoBehaviour
 
             player.amtHealPerSecs += amtHealIncrease;
             costHealCurr += costHealIncrease;
-        };
+        }
 
         btnHeal.onClick.AddListener(onHealClick);
         inputMap.Upgrades.Heal.started += (ctx) =>
@@ -175,7 +175,7 @@ public class Upgrades : MonoBehaviour
         triggerHeal.triggers.Add(entryEnterHeal);
         triggerHeal.triggers.Add(entryExitHeal);
 
-        UnityAction onAmmoCapacityClick = () =>
+        void onAmmoCapacityClick()
         {
             if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
             {
@@ -191,7 +191,7 @@ public class Upgrades : MonoBehaviour
             player.BulletCount += amtAmmoCapacityIncrease;
 
             costAmmoCapacityCurr += costAmmoCapacityIncrease;
-        };
+        }
 
         btnAmmoCapacity.onClick.AddListener(onAmmoCapacityClick);
         inputMap.Upgrades.AmmoCapacity.started += (ctx) =>
@@ -225,7 +225,7 @@ public class Upgrades : MonoBehaviour
         triggerAmmoCapacity.triggers.Add(entryEnterAmmoCapacity);
         triggerAmmoCapacity.triggers.Add(entryExitAmmoCapacity);
 
-        UnityAction onAmmoRateClick = () =>
+        void onAmmoRateClick()
         {
             if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
             {
@@ -239,7 +239,7 @@ public class Upgrades : MonoBehaviour
 
             spawner.ammoRateIntensity += amtAmmoRateIncrease;
             costAmmoRateCurr += costAmmoRateIncrease;
-        };
+        }
 
         btnAmmoRate.onClick.AddListener(onAmmoRateClick);
         inputMap.Upgrades.AmmoRate.started += (ctx) =>
