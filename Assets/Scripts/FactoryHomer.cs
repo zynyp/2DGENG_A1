@@ -26,7 +26,7 @@ public class FactoryHomer : MonoBehaviour
     [SerializeField] private float distProduceFromCenter = 0.8f;
     [SerializeField] private float velMagProduceFromCenter = 2.0f;
 
-    [SerializeField] private float rotationOffsetProduce = 6.0f;
+    [SerializeField] private float rotationStartHomer = 8.0f;
 
     [SerializeField] private GameObject oRingHealth;
     private Image ringHealth;
@@ -119,9 +119,14 @@ public class FactoryHomer : MonoBehaviour
         Vector2 direction = new(Mathf.Cos(angRad), Mathf.Sin(angRad));
 
         homer.transform.position = (Vector2)transform.position + direction * distProduceFromCenter;
-        homer.transform.rotation = Quaternion.Euler(0.0f, 0.0f, angRad + Random.Range(-rotationOffsetProduce, rotationOffsetProduce));
+        homer.transform.rotation = Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f));
 
-        if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = direction * velMagProduceFromCenter;
+        if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) 
+        {
+            body.linearVelocity = direction * velMagProduceFromCenter;
+            body.angularVelocity = Random.value > 0.5f ? rotationStartHomer : -rotationStartHomer;
+        }
+
         if (homer.TryGetComponent<Canvas>(out Canvas c)) c.worldCamera = canvas.worldCamera;
 
         homer.SetActive(true);
