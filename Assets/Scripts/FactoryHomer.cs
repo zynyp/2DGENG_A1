@@ -34,6 +34,8 @@ public class FactoryHomer : MonoBehaviour
     [SerializeField] private GameObject oRingCooldown;
     private Image ringCooldown;
 
+    private Canvas canvas;
+
     [SerializeField] private float speedReduce = 20.0f;
 
     [SerializeField] private float distFade = 0.9f;
@@ -47,6 +49,8 @@ public class FactoryHomer : MonoBehaviour
 
         ringHealth = oRingHealth.GetComponent<Image>();
         ringCooldown = oRingCooldown.GetComponent<Image>();
+
+        canvas = GetComponentInChildren<Canvas>();
 
         health = 12.0f; // change this in object spawner
         maxHealth = health;
@@ -79,10 +83,10 @@ public class FactoryHomer : MonoBehaviour
 
         ringHealth.color = colorHealth;
 
-        Color colorAmmo = ringCooldown.color;
-        colorAmmo.a = Mathf.SmoothStep(colorAmmo.a, alphaTarget, speedFade * Time.deltaTime);
+        Color colorCooldown = ringCooldown.color;
+        colorCooldown.a = Mathf.SmoothStep(colorCooldown.a, alphaTarget, speedFade * Time.deltaTime);
 
-        ringCooldown.color = colorAmmo;
+        ringCooldown.color = colorCooldown;
 
         productionCurrSecs -= Time.deltaTime;
 
@@ -118,6 +122,7 @@ public class FactoryHomer : MonoBehaviour
         homer.transform.rotation = Quaternion.Euler(0.0f, 0.0f, angRad + Random.Range(-rotationOffsetProduce, rotationOffsetProduce));
 
         if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = direction * velMagProduceFromCenter;
+        if (homer.TryGetComponent<Canvas>(out Canvas c)) c.worldCamera = canvas.worldCamera;
 
         homer.SetActive(true);
     }

@@ -55,7 +55,7 @@ public class Bullet : MonoBehaviour
                 particles.SetActive(true);
             }
 
-            if (obj.TryGetComponent<Homer>(out Homer h)) Destroy(obj);
+            if (obj.TryGetComponent<Homer>(out Homer _)) Destroy(obj);
             if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) f.health -= damageEnemy;
         }
     }

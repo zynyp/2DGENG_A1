@@ -1,6 +1,8 @@
 using UnityEngine;
-[RequireComponent(typeof(Rigidbody2D))]
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
+[RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class Homer : MonoBehaviour
 {
@@ -17,8 +19,13 @@ public class Homer : MonoBehaviour
     private float bootUpCurrSecs;
     [SerializeField] private float bootUpStartSecs = 1.2f;
 
-    [SerializeField] private Color colorFinal;
-    [SerializeField] private float bootupColorIntensity = 0.6f;
+    [SerializeField] private float speedReduce = 20.0f;
+
+    [SerializeField] private float distFade = 0.9f;
+    [SerializeField] private float speedFade = 18.0f;
+
+    private Canvas canvas;
+    private Image ringCooldown;
 
     private Vector2 relVelDirection;
 
@@ -30,25 +37,42 @@ public class Homer : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         renderer = GetComponent<SpriteRenderer>();
 
+        canvas = GetComponent<Canvas>();
+        ringCooldown = GetComponentInChildren<Image>();
+
         velMagToTarget = 4.0f; // change this in object spawner
         bootUpCurrSecs = bootUpStartSecs;
+    }
 
-        renderer.color = colorFinal * bootupColorIntensity;
+    private void Update()
+    {
+        Vector3 posWorld = transform.position;
+
+        Vector2 posPointerScreen = Mouse.current.position.ReadValue();
+        Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
+
+        float distToPointer = Vector2.Distance(posPointerWorld, (Vector2)posWorld);
+        
+        float alphaTarget = 
+            bootUpCurrSecs > 0.0f
+                ? distToPointer > distFade
+                    ? 0.04f
+                    : 0.6f
+                : 0.0f;
+
+        if (bootUpCurrSecs > 0.0f) bootUpCurrSecs -= Time.deltaTime;
+        
+        ringCooldown.fillAmount = Mathf.SmoothStep(ringCooldown.fillAmount, bootUpCurrSecs / bootUpStartSecs, speedReduce * Time.deltaTime);
+
+        Color color = ringCooldown.color;
+        color.a = Mathf.SmoothStep(color.a, alphaTarget, speedFade * Time.deltaTime);
+
+        ringCooldown.color = color;
     }
 
     private void FixedUpdate()
     {
-        if (bootUpCurrSecs > 0.0f) 
-        {
-            bootUpCurrSecs -= Time.deltaTime;
-
-            Color colorNext = colorFinal * Mathf.Lerp(1.0f, bootupColorIntensity, bootUpCurrSecs / bootUpStartSecs);
-            colorNext.a = 1.0f;
-
-            renderer.color = colorNext;
-
-            return;
-        }
+        if (bootUpCurrSecs > 0.0f) return;
 
         Collider2D[] collidersWithinRange = Physics2D.OverlapCircleAll(transform.position, rangeForTargets, lTargets);
 

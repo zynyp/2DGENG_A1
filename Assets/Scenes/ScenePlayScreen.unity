@@ -3030,6 +3030,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1400111145}
     m_Modifications:
+    - target: {fileID: 4453745010794191008, guid: e65ea84b040d1ed4296118b4bdffdd6f, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1731110202}
+    - target: {fileID: 4453745010794191008, guid: e65ea84b040d1ed4296118b4bdffdd6f, type: 3}
+      propertyPath: m_VertexColorAlwaysGammaSpace
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4809516645338837299, guid: e65ea84b040d1ed4296118b4bdffdd6f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.63466
