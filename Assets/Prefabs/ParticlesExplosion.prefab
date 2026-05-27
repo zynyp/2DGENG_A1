@@ -4907,3 +4907,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3c196376f551c0478c2f16738719b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticlesExplosion
+  colorMaterialMin: {r: 0.14901961, g: 0.18431373, b: 0.22352941, a: 1}
+  colorMaterialMax: {r: 0.24313726, g: 0.2784314, b: 0.32156864, a: 1}
+  colorBurnMin: {r: 0.9411765, g: 0.32941177, b: 0.1254902, a: 1}
+  colorBurnMax: {r: 0.9411765, g: 0.8392157, b: 0.26666668, a: 1}
+  intensityBurnMin: 0.4
+  intensityBurnMax: 0.8
+  fadeStartSecs: 2
+  fadeDurationSecs: 0.5
+  coolStartSecs: 0.2
+  coolDurationSecs: 0.5

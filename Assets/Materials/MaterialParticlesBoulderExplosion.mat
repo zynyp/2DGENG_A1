@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MaterialParticlesExplosion
+  m_Name: MaterialParticlesBoulderExplosion
   m_Shader: {fileID: -6465566751694194690, guid: 98b03eab016b3104dbeddf9d594ccc26, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -104,8 +104,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CoolDurationSecs: 0.5
-    - _CoolStartSecs: 0.2
+    - _CoolDurationSecs: 0
+    - _CoolStartSecs: 0
     - _Cull: 0
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -113,13 +113,13 @@ Material:
     - _DstBlend: 10
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
-    - _FadeDurationSecs: 0.5
-    - _FadeStartSecs: 2
+    - _FadeDurationSecs: 0
+    - _FadeStartSecs: 0
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _IntensityBurnMax: 0.8
-    - _IntensityBurnMin: 0.4
+    - _IntensityBurnMax: 0
+    - _IntensityBurnMin: 0
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -140,10 +140,10 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorLavaMax: {r: 0.93962264, g: 0.8386743, b: 0.26770383, a: 1}
-    - _ColorLavaMin: {r: 0.93962264, g: 0.3312047, b: 0.12587398, a: 1}
-    - _ColorRockMax: {r: 0.24147382, g: 0.2787825, b: 0.3207547, a: 1}
-    - _ColorRockMin: {r: 0.15080805, g: 0.18461198, b: 0.22264141, a: 1}
+    - _ColorBurnMax: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorBurnMin: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorMaterialMax: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorMaterialMin: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Seed: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
