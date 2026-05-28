@@ -98,6 +98,18 @@ public class FactoryHomer : MonoBehaviour
         body.angularVelocity = speedRotate;
     }
 
+    public void Hit(Vector2 direction, float magnitude, bool pushFactory = true)
+    {
+        float intensity = 1.0f - Mathf.Clamp01(Vector2.Dot(-body.linearVelocity.normalized, direction));
+        Hit(direction, magnitude, intensity, pushFactory);
+    }
+
+    public void Hit(Vector2 direction, float magnitude, float intensity, bool pushFactory = true)
+    {
+        health -= magnitude * intensity;
+        if (pushFactory) body.linearVelocity += direction * magnitude * intensity;
+    }
+
     private void SpawnLoop()
     {
         float timeSecs = 0.0f;

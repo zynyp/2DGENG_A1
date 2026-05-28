@@ -194,19 +194,29 @@ public class Player : MonoBehaviour
         }
         else objectsCollided.Add(collision.gameObject, Time.time);
 
-        float velSum = collision.rigidbody.linearVelocity.magnitude + collision.otherRigidbody.linearVelocity.magnitude;
-
+        float velMagSum = collision.rigidbody.linearVelocity.magnitude + collision.otherRigidbody.linearVelocity.magnitude;
         Vector2 damageDir = collision.contacts[0].normal;
-        float intensity = 1.0f - Mathf.Clamp01(Vector2.Dot(-body.linearVelocity.normalized, damageDir));
 
-        nHealth -= velSum * intensity;
+        Hit(damageDir, velMagSum);
+    }
+
+    public void Hit(Vector2 direction, float magnitude, bool pushPlayer = true)
+    {
+        float intensity = 1.0f - Mathf.Clamp01(Vector2.Dot(-body.linearVelocity.normalized, direction));
+        Hit(direction, magnitude, intensity, pushPlayer);
+    }
+
+    public void Hit(Vector2 direction, float magnitude, float intensity, bool pushPlayer = true)
+    {
+        nHealth -= magnitude * intensity;
+        if (pushPlayer) body.linearVelocity += direction * magnitude * intensity;
 
         GameObject indicator = new("Indicator", typeof(RectTransform));
         indicator.transform.SetParent(gIndicators);
 
         RectTransform rect = indicator.GetComponent<RectTransform>();
-        rect.rotation = Quaternion.Euler(0.0f, 0.0f, (Mathf.Atan2(damageDir.y, damageDir.x) + Mathf.PI) * Mathf.Rad2Deg);
-        rect.localPosition = damageDir * distIndicator;
+        rect.rotation = Quaternion.Euler(0.0f, 0.0f, (Mathf.Atan2(direction.y, direction.x) + Mathf.PI) * Mathf.Rad2Deg);
+        rect.localPosition = direction * distIndicator;
 
         Image image = indicator.AddComponent<Image>();
         image.color = colorIndicator;
