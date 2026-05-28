@@ -151,6 +151,7 @@ MonoBehaviour:
   oParticlesEnemy: {fileID: 2704566626239320383, guid: 4bee1b46ca8efc54080686dc58de2af0, type: 3}
   rangeForTargets: 60
   velMagToTarget: 4
+  team: 0
   speedMovement: 14
   bootUpStartSecs: 1.2
   speedReduce: 20

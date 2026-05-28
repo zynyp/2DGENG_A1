@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class FactoryHomer : MonoBehaviour
 {
     [SerializeField] private GameObject oHomer;
-    [SerializeField] private Transform gEnemies;
+    public Transform gHomers;
 
     public float health;
     private float maxHealth;
@@ -16,7 +16,7 @@ public class FactoryHomer : MonoBehaviour
     private float productionCurrSecs;
     private float productionMaxSecs;
 
-    public float productionSecs;
+    public float productionLoopSecs;
     [SerializeField] private float productionStartSecs = 5.0f;
 
     public uint nHomers;
@@ -34,6 +34,11 @@ public class FactoryHomer : MonoBehaviour
     [SerializeField] private GameObject oRingCooldown;
     private Image ringCooldown;
 
+    [SerializeField] private GameObject oBase;
+    private SpriteRenderer @base;
+
+    public Team team;
+
     private Canvas canvas;
 
     [SerializeField] private float speedReduce = 20.0f;
@@ -50,12 +55,18 @@ public class FactoryHomer : MonoBehaviour
         ringHealth = oRingHealth.GetComponent<Image>();
         ringCooldown = oRingCooldown.GetComponent<Image>();
 
+        @base = oBase.GetComponent<SpriteRenderer>();
+
+        team = Team.ENEMY; // change this in object spawner
+
         canvas = GetComponentInChildren<Canvas>();
+
+        gHomers = GameObject.Find("Enemies").transform; // change this in object spawner
 
         health = 12.0f; // change this in object spawner
         maxHealth = health;
 
-        productionSecs = 24.0f; // change this in object spawner
+        productionLoopSecs = 24.0f; // change this in object spawner
         nHomers = 3; // change this in object spawner
 
         productionMaxSecs = productionStartSecs;
@@ -88,6 +99,8 @@ public class FactoryHomer : MonoBehaviour
 
         ringCooldown.color = colorCooldown;
 
+        @base.color = team == Team.PLAYER ? StoreColor.teamPlayer : StoreColor.teamEnemy;
+
         productionCurrSecs -= Time.deltaTime;
 
         if (health <= 0.0f) Destroy(this.gameObject);
@@ -115,15 +128,15 @@ public class FactoryHomer : MonoBehaviour
         float timeSecs = 0.0f;
         for (uint i = 0; i < nHomers; i++, timeSecs += produceStaggerSecs) Invoke(nameof(SpawnHomer), timeSecs);
 
-        productionMaxSecs = productionSecs;
+        productionMaxSecs = productionLoopSecs;
         productionCurrSecs = productionMaxSecs;
 
-        Invoke(nameof(SpawnLoop), productionSecs);
+        Invoke(nameof(SpawnLoop), productionLoopSecs);
     }
 
     private void SpawnHomer()
     {
-        GameObject homer = Instantiate(oHomer, gEnemies);
+        GameObject homer = Instantiate(oHomer, gHomers);
 
         float angRad = transform.rotation.eulerAngles.z * Mathf.Deg2Rad;
         if (Random.value > 0.5f) angRad += Mathf.PI;
@@ -142,6 +155,8 @@ public class FactoryHomer : MonoBehaviour
         }
 
         if (homer.TryGetComponent<Canvas>(out Canvas c)) c.worldCamera = canvas.worldCamera;
+
+        if (homer.TryGetComponent<Homer>(out Homer h)) h.team = team;
 
         homer.SetActive(true);
     }

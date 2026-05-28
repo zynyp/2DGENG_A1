@@ -15,6 +15,8 @@ public class Homer : MonoBehaviour
     [SerializeField] private float rangeForTargets = 60.0f;
     public float velMagToTarget;
 
+    public Team team;
+
     [SerializeField] private float speedMovement = 14.0f;
 
     private float bootUpCurrSecs;
@@ -30,11 +32,16 @@ public class Homer : MonoBehaviour
     private Vector2 relVelDirection;
 
     private Rigidbody2D body;
+    private new SpriteRenderer renderer;
 
     private void Awake()
     {
         ringCooldown = GetComponentInChildren<Image>();
+
         body = GetComponent<Rigidbody2D>();
+        renderer = GetComponent<SpriteRenderer>();
+
+        team = Team.ENEMY; // change this in object spawner
 
         velMagToTarget = 4.0f; // change this in object spawner
         bootUpCurrSecs = bootUpStartSecs;
@@ -64,6 +71,8 @@ public class Homer : MonoBehaviour
         color.a = Mathf.SmoothStep(color.a, alphaTarget, speedFade * Time.deltaTime);
 
         ringCooldown.color = color;
+
+        renderer.color = team == Team.PLAYER ? StoreColor.teamPlayer : StoreColor.teamEnemy;
     }
 
     private void FixedUpdate()

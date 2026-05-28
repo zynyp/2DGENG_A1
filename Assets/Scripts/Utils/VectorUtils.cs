@@ -14,4 +14,14 @@ public static class VectorUtils
             Mathf.Clamp(value.y, min.y, max.y)
         );
     }
+
+    public static Vector4 SmoothDamp(Vector4 current, Vector4 target, ref Vector4 currentVelocity, float smoothTime)
+    {
+        return new Vector4(
+            Mathf.SmoothDamp(current.x, target.x, ref currentVelocity.x, smoothTime),
+            Mathf.SmoothDamp(current.y, target.y, ref currentVelocity.y, smoothTime),
+            Mathf.SmoothDamp(current.z, target.z, ref currentVelocity.z, smoothTime),
+            Mathf.SmoothDamp(current.w, target.w, ref currentVelocity.w, smoothTime)
+        );
+    }
 }

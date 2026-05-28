@@ -19,6 +19,7 @@ public class OverlayDebug : MonoBehaviour
     }
 
     public static bool NoCosts { get; private set; } = false;
+    public static bool ShowBombRings { get; private set; } = false;
 
     private static GameObject instance;
     private static TextMeshProUGUI text;
@@ -35,6 +36,8 @@ public class OverlayDebug : MonoBehaviour
         inputMap = new InputMap();
 
         inputMap.Debug.Z.started += (ctx) => NoCosts = !NoCosts;
+        inputMap.Debug.X.started += (ctx) => ShowBombRings = !ShowBombRings;
+
         inputMap.Misc.ToggleDebug.started += (ctx) => IsEnabled = !IsEnabled;
     }
 

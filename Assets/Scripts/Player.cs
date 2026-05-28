@@ -209,7 +209,7 @@ public class Player : MonoBehaviour
     public void Hit(Vector2 direction, float magnitude, float intensity, bool pushPlayer = true)
     {
         nHealth -= magnitude * intensity;
-        if (pushPlayer) body.linearVelocity += direction * magnitude * intensity;
+        if (pushPlayer) body.linearVelocity += intensity * magnitude * direction;
 
         GameObject indicator = new("Indicator", typeof(RectTransform));
         indicator.transform.SetParent(gIndicators);

@@ -1,0 +1,200 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class Bomb : MonoBehaviour
+{
+    public LayerMask lTargets;
+    public LayerMask lDamagables;
+
+    [SerializeField] private Transform gBoulders;
+
+    private float countdownCurrSecs;
+    public float countdownStartSecs;
+
+    [SerializeField] private GameObject oRingRange;
+    private MaterialRing ringRange;
+
+    [SerializeField] private GameObject oRingCountdown;
+    private Image ringCountdown;
+
+    [SerializeField] private GameObject oSignal;
+    private SpriteRenderer rendererSignal;
+
+    [SerializeField] private GameObject oOutline;
+    private SpriteRenderer rendererOutline;
+
+    private bool hasExploded;
+
+    public Team team;
+
+    public bool showRingRange;
+
+    public float damageVelMin;
+    public float damageVelMax;
+
+    public float distRange;
+    
+    [SerializeField] private Color colorSignalOn = new (
+        (float)0xff / (float)0xff,
+        (float)0xeb / (float)0xff,
+        (float)0x86 / (float)0xff
+    );
+
+    [SerializeField] private Color colorSignalOff = new (
+        (float)0x2c / (float)0xff,
+        (float)0x3b / (float)0xff,
+        (float)0x61 / (float)0xff
+    );
+
+    [SerializeField] private float speedReduce = 20.0f;
+
+    [SerializeField] private float distFade = 0.9f;
+    [SerializeField] private float speedFade = 28.0f;
+
+    [SerializeField] private float speedFlash = 2.0f;
+    private Vector4 velColorFlash;
+
+    private void Awake()
+    {
+        ringRange = oRingRange.GetComponent<MaterialRing>();
+        ringCountdown = oRingCountdown.GetComponent<Image>();
+
+        rendererSignal = oSignal.GetComponent<SpriteRenderer>();
+        rendererOutline = oOutline.GetComponent<SpriteRenderer>();
+
+        team = Team.ENEMY; // change this in object spawner
+
+        lTargets = LayerMask.GetMask("Enemies", "Obstacles"); // change this in object spawner
+        lDamagables = LayerMask.GetMask("Players"); // change this in object spawner
+
+        countdownStartSecs = 2.4f; // change this in object spawner
+        countdownCurrSecs = countdownStartSecs;
+
+        showRingRange = true; // change this in object spawner
+
+        damageVelMin = 0.2f; // change this in object spawner
+        damageVelMax = 8.0f; // change this in object spawner
+
+        distRange = 5.4f; // change this in object spawner
+
+        hasExploded = false;
+    }
+
+    private void Update()
+    {
+        ringRange.transform.localScale = new Vector3(distRange, distRange, 1.0f);
+
+        Vector3 posWorld = transform.position;
+
+        Vector2 posPointerScreen = Mouse.current.position.ReadValue();
+        Vector2 posPointerWorld = Camera.main.ScreenToWorldPoint(posPointerScreen);
+
+        float distToPointer = Vector2.Distance(posPointerWorld, (Vector2)posWorld);
+
+        ringCountdown.fillAmount = Mathf.SmoothStep(ringCountdown.fillAmount, countdownCurrSecs / countdownStartSecs, speedReduce * Time.deltaTime);
+
+        float alphaCountdownTarget = 
+            OverlayDebug.ShowBombRings
+                ? distToPointer > distFade
+                    ? 0.04f
+                    : 0.6f
+                : 0.0f;
+
+        Color colorCountdown = ringCountdown.color;
+        colorCountdown.a = Mathf.SmoothStep(colorCountdown.a, alphaCountdownTarget, speedFade * Time.deltaTime);
+
+        ringCountdown.color = colorCountdown;
+
+        float alphaRangeTarget =
+            OverlayDebug.ShowBombRings || showRingRange
+                ? distToPointer > distFade
+                    ? 0.04f
+                    : 0.6f
+                : 0.0f;
+
+        ringRange.color.a = Mathf.SmoothStep(ringRange.color.a, alphaRangeTarget, speedFade * Time.deltaTime);
+
+        Color colorSignalTarget;
+        if (countdownCurrSecs < 1.6f)
+        {
+            float intervalSecs = countdownCurrSecs switch
+            {
+                < 0.5f => 0.05f,
+                < 1.0f => 0.1f,
+                _ => 0.2f
+            };
+
+            colorSignalTarget = (countdownCurrSecs % (intervalSecs * 2.0f)) < intervalSecs ? colorSignalOn : colorSignalOff;
+        }
+        else
+        {
+            float diffCountdown = countdownStartSecs - countdownCurrSecs;
+            colorSignalTarget = (diffCountdown % 2.0f) < 1.0f ? colorSignalOn : colorSignalOff;
+        }
+
+        rendererSignal.color = (Color)VectorUtils.SmoothDamp((Vector4)rendererSignal.color, (Vector4)colorSignalTarget, ref velColorFlash, speedFlash * Time.deltaTime);
+
+        rendererOutline.color = team == Team.PLAYER ? StoreColor.teamPlayer : StoreColor.teamEnemy;
+
+        countdownCurrSecs -= Time.deltaTime;
+        if (!hasExploded && countdownCurrSecs < 0.0f)
+        {
+            hasExploded = true;
+            Explode();
+        }
+    }
+
+    private void Explode()
+    {
+        Collider2D[] collidersWithinRange = Physics2D.OverlapCircleAll(transform.position, distRange, lTargets | lDamagables);
+
+        foreach (Collider2D collider in collidersWithinRange)
+        {
+            GameObject obj = collider.gameObject;
+            if (obj == this.gameObject) continue;
+
+            Vector2 diffToObj = obj.transform.position - transform.position;
+
+            float distToObj = diffToObj.magnitude;
+            Vector2 dirToObj = diffToObj.normalized;
+
+            float intensity = 1.0f - distToObj / distRange;
+            float magnitude = Mathf.Lerp(damageVelMin, damageVelMax, intensity);
+
+            bool isDamagable = ((1 << obj.layer) & lDamagables) != 0;
+
+            if (obj.TryGetComponent<Player>(out Player p)) 
+            {
+                float healthPrev = p.Health;
+                p.Hit(dirToObj, magnitude, 1.0f, isDamagable);
+                
+                if (!isDamagable) p.Health = healthPrev;
+            }
+
+            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) 
+            {
+                float healthPrev = f.health;
+                f.Hit(dirToObj, magnitude, 1.0f, isDamagable);
+
+                if (!isDamagable) f.health = healthPrev;
+            }
+
+            if (obj.TryGetComponent<Homer>(out Homer _))
+            {
+                if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity += magnitude * dirToObj;
+                if (!isDamagable) Destroy(obj);
+            }
+
+            if (obj.TryGetComponent<Boulder>(out Boulder b))
+            {
+                Vector2 point = transform.position;
+
+                b.Split(point, dirToObj);
+                if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity += magnitude * dirToObj;
+            }
+        }
+
+        Destroy(this.gameObject);
+    }
+}
