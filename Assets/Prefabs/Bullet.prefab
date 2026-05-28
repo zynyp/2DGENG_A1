@@ -175,4 +175,6 @@ MonoBehaviour:
   lTargets:
     serializedVersion: 2
     m_Bits: 0
-  oParticles: {fileID: 2704566626239320383, guid: 087f4197f1982044ca067a270fff0600, type: 3}
+  oParticlesBoulder: {fileID: 2704566626239320383, guid: 087f4197f1982044ca067a270fff0600, type: 3}
+  oParticlesEnemy: {fileID: 2704566626239320383, guid: 4bee1b46ca8efc54080686dc58de2af0, type: 3}
+  damageEnemy: 2.4

@@ -65,7 +65,7 @@ public class ParticlesExplosion : MonoBehaviour
         block.SetFloat(fIdCoolDurationSecs, coolDurationSecs);
 
         block.SetFloat(fIdStartSecs, Time.time);
-        block.SetVector(v2IdSeed, (Vector2)transform.position);
+        block.SetVector(v2IdSeed, new Vector2(Random.value * 2.0f - 1.0f, Random.value * 2.0f - 1.0f));
 
         renderer.SetPropertyBlock(block);
     }

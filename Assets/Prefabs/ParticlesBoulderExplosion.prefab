@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5875710321044441704}
   - component: {fileID: 1582340215882982196}
   m_Layer: 0
-  m_Name: ParticlesExplosion
+  m_Name: ParticlesBoulderExplosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

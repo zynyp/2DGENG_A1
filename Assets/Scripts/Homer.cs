@@ -9,7 +9,8 @@ public class Homer : MonoBehaviour
     [SerializeField] private LayerMask lObstacles;
     public LayerMask lTargets;
 
-    [SerializeField] private GameObject oParticles;
+    [SerializeField] private GameObject oParticlesBoulder;
+    [SerializeField] private GameObject oParticlesEnemy;
 
     [SerializeField] private float rangeForTargets = 60.0f;
     public float velMagToTarget;
@@ -24,21 +25,16 @@ public class Homer : MonoBehaviour
     [SerializeField] private float distFade = 0.9f;
     [SerializeField] private float speedFade = 18.0f;
 
-    private Canvas canvas;
     private Image ringCooldown;
 
     private Vector2 relVelDirection;
 
     private Rigidbody2D body;
-    private new SpriteRenderer renderer;
 
     private void Awake()
     {
-        body = GetComponent<Rigidbody2D>();
-        renderer = GetComponent<SpriteRenderer>();
-
-        canvas = GetComponent<Canvas>();
         ringCooldown = GetComponentInChildren<Image>();
+        body = GetComponent<Rigidbody2D>();
 
         velMagToTarget = 4.0f; // change this in object spawner
         bootUpCurrSecs = bootUpStartSecs;
@@ -114,14 +110,23 @@ public class Homer : MonoBehaviour
         {
             Destroy(this.gameObject);
 
+            Vector2 point = collision.GetContact(0).point;
+            Vector3 direction = body.linearVelocity.normalized;
+
             if (obj.TryGetComponent<Boulder>(out Boulder b))
             {
-                Vector2 point = collision.GetContact(0).point;
-                Vector3 direction = body.linearVelocity.normalized;
-
                 b.Split(point, direction);
 
-                GameObject particles = Instantiate(oParticles);
+                GameObject particles = Instantiate(oParticlesBoulder);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+            }
+
+            if (obj.TryGetComponent<Player>(out Player _))
+            {
+                GameObject particles = Instantiate(oParticlesEnemy);
                 particles.transform.position = point;
                 particles.transform.up = -direction;
 

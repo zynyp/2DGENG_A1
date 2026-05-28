@@ -1,4 +1,6 @@
+using System.Drawing;
 using UnityEngine;
+using static UnityEngine.ParticleSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Bullet : MonoBehaviour
@@ -6,7 +8,8 @@ public class Bullet : MonoBehaviour
     [SerializeField] private LayerMask lObstacles;
     public LayerMask lTargets;
 
-    [SerializeField] private GameObject oParticles;
+    [SerializeField] private GameObject oParticlesBoulder;
+    [SerializeField] private GameObject oParticlesEnemy;
 
     private Rigidbody2D body;
 
@@ -25,7 +28,7 @@ public class Bullet : MonoBehaviour
 
         if (
             (layer & lObstacles) != 0 ||
-            (layer & lTargets  ) != 0
+            (layer & lTargets) != 0
         )
         {
             Destroy(this.gameObject);
@@ -41,22 +44,41 @@ public class Bullet : MonoBehaviour
                 }
             }
 
+            Vector2 point = collision.GetContact(0).point;
+            Vector3 direction = body.linearVelocity.normalized;
+
             if (obj.TryGetComponent<Boulder>(out Boulder b))
             {
-                Vector2 point = collision.GetContact(0).point;
-                Vector3 direction = body.linearVelocity.normalized;
-
                 b.Split(point, direction);
 
-                GameObject particles = Instantiate(oParticles);
+                GameObject particles = Instantiate(oParticlesBoulder);
                 particles.transform.position = point;
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
             }
 
-            if (obj.TryGetComponent<Homer>(out Homer _)) Destroy(obj);
-            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) f.health -= damageEnemy;
+            if (obj.TryGetComponent<Homer>(out Homer _))
+            {
+                GameObject particles = Instantiate(oParticlesEnemy);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+
+                Destroy(obj);
+            }
+
+            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+            {
+                GameObject particles = Instantiate(oParticlesEnemy);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+
+                f.health -= damageEnemy;
+            }
         }
     }
 }
