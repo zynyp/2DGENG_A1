@@ -107,7 +107,7 @@ public class FactoryHomer : MonoBehaviour
     public void Hit(Vector2 direction, float magnitude, float intensity, bool pushFactory = true)
     {
         health -= magnitude * intensity;
-        if (pushFactory) body.linearVelocity += direction * magnitude * intensity;
+        if (pushFactory) body.linearVelocity += intensity * magnitude * direction;
     }
 
     private void SpawnLoop()
@@ -130,8 +130,10 @@ public class FactoryHomer : MonoBehaviour
 
         Vector2 direction = new(Mathf.Cos(angRad), Mathf.Sin(angRad));
 
-        homer.transform.position = (Vector2)transform.position + direction * distProduceFromCenter;
-        homer.transform.rotation = Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f));
+        homer.transform.SetPositionAndRotation(
+            (Vector2)transform.position + direction * distProduceFromCenter,
+            Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f))
+        );
 
         if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) 
         {
