@@ -43,8 +43,6 @@ public class ParticlesExplosion : MonoBehaviour
         system = GetComponent<ParticleSystem>();
 
         ParticleSystemRenderer renderer = system.GetComponent<ParticleSystemRenderer>();
-        Material material = renderer.material;
-
         MaterialPropertyBlock block = new();
 
         renderer.GetPropertyBlock(block);
