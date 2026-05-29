@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 using Random = UnityEngine.Random;
@@ -52,16 +54,20 @@ public class ObjectSpawner : MonoBehaviour
     public static float TimeStartNextResourceSecs { get; private set; }
 
     public static Resource.TYPE ResourceTypeNext { get; private set; }
+    private static Queue<Resource.TYPE> typesResourcesFirst = new(new List<Resource.TYPE>(){
+        Resource.TYPE.IRON,
+        Resource.TYPE.GOLD,
+        Resource.TYPE.ULTRANIUM
+    });
 
     private void Awake()
     {
         Invoke(nameof(SpawnBoulder), boulderSpawnStartSecs);
 
         TimeStartNextResourceSecs = resourceSpawnStartSecs;
-        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;   
+        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
 
-        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-        ResourceTypeNext = types[Random.Range(0, types.Length)];
+        ResourceTypeNext = PopNextTypeResource();
 
         Invoke(nameof(SpawnResource), resourceSpawnStartSecs);
     }
@@ -69,6 +75,14 @@ public class ObjectSpawner : MonoBehaviour
     private void Update()
     {
         if (TimeCurrNextResourceSecs > 0.0f) TimeCurrNextResourceSecs -= Time.deltaTime;
+    }
+
+    private Resource.TYPE PopNextTypeResource()
+    {
+        if (typesResourcesFirst.Count > 0) return typesResourcesFirst.Dequeue();
+
+        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+        return types[Random.Range(0, types.Length)];
     }
 
     private void SpawnBoulder()
@@ -100,13 +114,7 @@ public class ObjectSpawner : MonoBehaviour
 
         if (gResource.childCount >= nMaxResources) return;
 
-        TimeStartNextResourceSecs = intervalSecs;
-        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
-
         Resource.TYPE type = ResourceTypeNext;
-
-        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-        ResourceTypeNext = types[Random.Range(0, types.Length)];
 
         GameObject obj = Instantiate(oResource, gResource);
 
@@ -118,7 +126,12 @@ public class ObjectSpawner : MonoBehaviour
             body.angularVelocity = Random.Range(resourceStartMinAngVel, resourceStartMaxAngVel) * (Random.value < 0.5f ? -1.0f : 1.0f);
         }
         
-        if (obj.TryGetComponent<Resource>(out Resource r)) r.Type = type;
+        if (obj.TryGetComponent<Resource>(out Resource r)) r.Type = ResourceTypeNext;
+
+        TimeStartNextResourceSecs = intervalSecs;
+        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
+
+        ResourceTypeNext = PopNextTypeResource();
 
         obj.SetActive(true);
     }

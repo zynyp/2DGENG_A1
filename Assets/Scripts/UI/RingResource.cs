@@ -72,6 +72,6 @@ public class RingResource : MonoBehaviour
         uint nMins = (uint)(currTimeSecs / 60.0f);
         uint nSeconds = (uint)(currTimeSecs % 60.0f);
 
-        text.text = $"next resource\n{nMins}:{nSeconds.ToString().PadLeft(2, '0')}";
+        text.text = $"next resource\n{(currTimeSecs < 0.0f ? "-:--" : $"{nMins}:{nSeconds.ToString().PadLeft(2, '0')}")}";
     }
 }

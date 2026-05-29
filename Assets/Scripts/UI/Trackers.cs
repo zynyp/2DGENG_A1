@@ -124,9 +124,9 @@ public class Trackers : MonoBehaviour
                     _ => "E"
                 };
 
-                pair.Value.text = $"{strDir} {Math.Round(dist * unitInMeters, 1)}m {type.ToString()[0]}";
+                pair.Value.text = $"{strDir} {Math.Round(dist * unitInMeters, 1)}m  nearest {type.ToString().ToLower()}";
             }
-            else pair.Value.text = $"XX ---.-m {type.ToString()[0]}";
+            else pair.Value.text = $"XX ---.-m  nearest {type.ToString().ToLower()}";
         }
     }
 }
