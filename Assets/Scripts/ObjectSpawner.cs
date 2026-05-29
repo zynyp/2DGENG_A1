@@ -7,6 +7,9 @@ using Random = UnityEngine.Random;
 
 public class ObjectSpawner : MonoBehaviour
 {
+    [SerializeField] private GameObject oPlayer;
+    private Player player;
+
     [SerializeField] private GameObject oBoulder;
     [SerializeField] private GameObject oResource;
 
@@ -16,6 +19,9 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private Transform gEnemy;
 
     [SerializeField] private Transform origin;
+
+    [SerializeField] private GameObject oWaveBounds;
+    private WaveBounds waveBounds;
 
     [SerializeField] private float boulderSpawnStartSecs = 1.2f;
 
@@ -48,7 +54,13 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private int nMaxBoulders = 40;
     [SerializeField] private int nMaxResources = 5;
 
-    public float ammoRateIntensity = 1.0f;
+    public static float WaveCurrSecs { get; private set; }
+    public static float WaveMaxSecs { get; private set; }
+
+    [SerializeField] private float waveLoopMinSecs = 90.0f;
+    [SerializeField] private float waveLoopMaxSecs = 210.0f;
+
+    [SerializeField] private float waveStartSecs = 60.0f;
 
     public static float TimeCurrNextResourceSecs { get; private set; }
     public static float TimeStartNextResourceSecs { get; private set; }
@@ -62,6 +74,11 @@ public class ObjectSpawner : MonoBehaviour
 
     private void Awake()
     {
+        player = oPlayer.GetComponent<Player>();
+
+        waveBounds = oWaveBounds.GetComponent<WaveBounds>();
+        waveBounds.isEnabled = false;
+
         Invoke(nameof(SpawnBoulder), boulderSpawnStartSecs);
 
         TimeStartNextResourceSecs = resourceSpawnStartSecs;
@@ -70,19 +87,47 @@ public class ObjectSpawner : MonoBehaviour
         ResourceTypeNext = PopNextTypeResource();
 
         Invoke(nameof(SpawnResource), resourceSpawnStartSecs);
+
+        WaveMaxSecs = waveStartSecs;
+        WaveCurrSecs = WaveMaxSecs;
     }
 
     private void Update()
     {
         if (TimeCurrNextResourceSecs > 0.0f) TimeCurrNextResourceSecs -= Time.deltaTime;
+        if (WaveCurrSecs > 0.0f) WaveCurrSecs -= Time.deltaTime;
     }
 
-    private Resource.TYPE PopNextTypeResource()
+    private void OnEnable()
     {
-        if (typesResourcesFirst.Count > 0) return typesResourcesFirst.Dequeue();
+        OverlayDebug.aOnCPressed += StartWave;
+        OverlayDebug.aOnVPressed += EndWave;
+    }
 
-        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-        return types[Random.Range(0, types.Length)];
+    private void OnDisable()
+    {
+        OverlayDebug.aOnCPressed -= StartWave;
+        OverlayDebug.aOnVPressed -= EndWave;
+    }                            
+
+    public void StartWave()
+    {
+        if (OverlayDebug.IsEnabled) Debug.Log("Wave Started");
+
+        waveBounds.isEnabled = true;
+
+        waveBounds.offset = player.transform.position;
+        waveBounds.distMax = 48.0f;
+    }
+
+    public void EndWave()
+    {
+        if (OverlayDebug.IsEnabled) Debug.Log("Wave Ended");
+
+        waveBounds.isEnabled = false;
+
+        WaveMaxSecs = Random.Range(waveLoopMinSecs, waveLoopMaxSecs);
+        WaveCurrSecs = WaveMaxSecs;
     }
 
     private void SpawnBoulder()
@@ -144,5 +189,13 @@ public class ObjectSpawner : MonoBehaviour
         float y = Mathf.Sin(angRad);
 
         return new Vector3(x, y, 0.0f) * magnitude;
+    }
+
+    private Resource.TYPE PopNextTypeResource()
+    {
+        if (typesResourcesFirst.Count > 0) return typesResourcesFirst.Dequeue();
+
+        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
+        return types[Random.Range(0, types.Length)];
     }
 }

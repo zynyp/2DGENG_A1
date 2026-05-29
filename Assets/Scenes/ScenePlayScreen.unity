@@ -5030,7 +5030,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 668363b44595f594fae236d44c4dd792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarWave
-  firstWaveSecs: 60
   oBar: {fileID: 1736162128}
   oOutlineL: {fileID: 1088889607}
   oOutlineR: {fileID: 446507281}
@@ -6828,12 +6827,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 515914732c701f84cba7e052b5402953, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
+  oPlayer: {fileID: 1387423627}
   oBoulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
   oResource: {fileID: 1189876064750040408, guid: 5af21e5dfe9556440be22809a01e075c, type: 3}
   gBoulder: {fileID: 889467351}
   gResource: {fileID: 121315635}
   gEnemy: {fileID: 1400111145}
   origin: {fileID: 1387423632}
+  oWaveBounds: {fileID: 6153024663549608514}
   boulderSpawnStartSecs: 1.2
   boulderSpawnIntervalMinSecs: 0.4
   boulderSpawnIntervalMaxSecs: 1
@@ -6854,7 +6855,9 @@ MonoBehaviour:
   resourceStartMaxAngVel: 7.2
   nMaxBoulders: 40
   nMaxResources: 5
-  ammoRateIntensity: 1
+  waveLoopMinSecs: 90
+  waveLoopMaxSecs: 210
+  waveStartSecs: 60
 --- !u!4 &1821703081
 Transform:
   m_ObjectHideFlags: 0
@@ -7595,25 +7598,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::uPGRADES
   tPlayer: {fileID: 1387423632}
-  tSpawner: {fileID: 1821703081}
   tHeal: {fileID: 2120649723}
   tAmmoCapacity: {fileID: 343454157}
-  tAmmoRate: {fileID: 1000373153}
+  tHealthUpgrade: {fileID: 1000373153}
   tQuantityHeal: {fileID: 327866045}
   tQuantityAmmoCapacity: {fileID: 63290430}
-  tQuantityAmmoRate: {fileID: 1485613063}
+  tQuantityHealthUpgrade: {fileID: 1485613063}
   tCostHeal: {fileID: 267548329}
   tCostAmmoCapacity: {fileID: 882661085}
-  tCostAmmoRate: {fileID: 1728864236}
+  tCostHealthUpgrade: {fileID: 1728864236}
   amtHealIncrease: 0.4
   amtAmmoCapacityIncrease: 2
-  amtAmmoRateIncrease: 0.2
+  amtHealthUpgradeIncrease: 6
   costHealStart: 20
   costAmmoCapacityStart: 30
-  costAmmoRateStart: 24
+  costHealthUpgradeStart: 24
   costHealIncrease: 12
   costAmmoCapacityIncrease: 20
-  costAmmoRateIncrease: 16
+  costHealthUpgradeIncrease: 16
   speedOffset: 12
   speedFade: 6
 --- !u!1 &6153024663549608514
@@ -7627,7 +7629,6 @@ GameObject:
   - component: {fileID: 7982944672313466787}
   - component: {fileID: 7470186142280596799}
   - component: {fileID: 9043631644454868457}
-  - component: {fileID: 6952331573372707555}
   - component: {fileID: 9043631644454868458}
   m_Layer: 7
   m_Name: WaveBounds
@@ -7636,26 +7637,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &6952331573372707555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6153024663549608514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6477c7e460d736c4e9502cb4a966fd64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MaterialRing
-  padding: 0
-  thickness: 0.05
-  color: {r: 0.9716981, g: 0.43543077, b: 0.43543077, a: 0.39607844}
-  angStartDeg: 0
-  angEndDeg: 360
-  scale: 1
-  offset: {x: 0, y: 0}
-  angOffsetDeg: 0
 --- !u!23 &7470186142280596799
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7744,10 +7725,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc8653d8fa7292249ba2beaa72eab4a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveBounds
-  lTargets:
-    serializedVersion: 2
-    m_Bits: 384
+  oPlayer: {fileID: 1387423627}
+  isEnabled: 0
+  offset: {x: 0, y: 0}
   distMax: 48
+  thickness: 0.2
+  colorOutside: {r: 0.8784314, g: 0.1764706, b: 0.12941177, a: 0.16078432}
+  colorOutline: {r: 0.93333334, g: 0.29803923, b: 0.1882353, a: 0.039215688}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

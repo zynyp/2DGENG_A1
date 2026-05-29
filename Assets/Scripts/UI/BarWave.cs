@@ -5,11 +5,6 @@ using TMPro;
 
 public class BarWave : MonoBehaviour
 {
-    private float currTimeSecs;
-    private float maxTimeSecs;
-
-    [SerializeField] private float firstWaveSecs = 60.0f;
-
     [SerializeField] private GameObject oBar;
 
     [SerializeField] private GameObject oOutlineL;
@@ -28,9 +23,6 @@ public class BarWave : MonoBehaviour
 
     private void Awake()
     {
-        currTimeSecs = firstWaveSecs;
-        maxTimeSecs = firstWaveSecs;
-
         bar = oBar.GetComponent<Image>();
 
         text = GetComponentInChildren<TMP_Text>();
@@ -43,6 +35,9 @@ public class BarWave : MonoBehaviour
 
     private void Update()
     {
+        float currTimeSecs = Mathf.Max(ObjectSpawner.WaveCurrSecs, 0.0f);
+        float maxTimeSecs = ObjectSpawner.WaveMaxSecs;
+
         bar.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, widthFirst * (currTimeSecs / maxTimeSecs));
 
         uint nMins = (uint)(currTimeSecs / 60.0f);
@@ -62,7 +57,5 @@ public class BarWave : MonoBehaviour
 
         outlineL.color = color;
         outlineR.color = color;
-
-        if (currTimeSecs < 0.0f) currTimeSecs = 0.0f;
     }
 }
