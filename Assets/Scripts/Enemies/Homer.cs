@@ -41,9 +41,6 @@ public class Homer : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         renderer = GetComponent<SpriteRenderer>();
 
-        team = Team.ENEMY; // change this in object spawner
-
-        velMagToTarget = 4.0f; // change this in object spawner
         bootUpCurrSecs = bootUpStartSecs;
     }
 

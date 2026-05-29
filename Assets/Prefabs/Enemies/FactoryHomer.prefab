@@ -427,8 +427,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FactoryHomer
   oHomer: {fileID: 1444174421701967570, guid: e2c2cfa0efffaee4585f8444613a48f6, type: 3}
   gHomers: {fileID: 0}
+  lTargets:
+    serializedVersion: 2
+    m_Bits: 0
   health: 0
   speedRotate: 18
+  velMagHomer: 0
   productionLoopSecs: 0
   productionStartSecs: 5
   nHomers: 0
@@ -438,7 +442,7 @@ MonoBehaviour:
   rotationStartHomer: 8
   oRingHealth: {fileID: 7192748896488536774}
   oRingCooldown: {fileID: 6105903877262509489}
-  oBase: {fileID: 0}
+  oBase: {fileID: 3568478855318986418}
   team: 0
   speedReduce: 20
   distFade: 0.9

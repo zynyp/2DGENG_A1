@@ -8,10 +8,14 @@ public class FactoryHomer : MonoBehaviour
     [SerializeField] private GameObject oHomer;
     public Transform gHomers;
 
+    public LayerMask lTargets;
+
     public float health;
     private float maxHealth;
 
     [SerializeField] private float speedRotate = 18.0f;
+
+    public float velMagHomer;
 
     private float productionCurrSecs;
     private float productionMaxSecs;
@@ -57,14 +61,17 @@ public class FactoryHomer : MonoBehaviour
 
         @base = oBase.GetComponent<SpriteRenderer>();
 
-        team = Team.ENEMY; // change this in object spawner
+        // team = Team.ENEMY; // change this in object spawner
 
         canvas = GetComponentInChildren<Canvas>();
 
-        gHomers = GameObject.Find("Enemies").transform; // change this in object spawner
+        // gHomers = GameObject.Find("Enemies").transform; // change this in object spawner
+        // lTargets = LayerMask.GetMask("Players"); // change this in object spawner
 
         health = 12.0f; // change this in object spawner
         maxHealth = health;
+
+        velMagHomer = 4.0f; // change this in object spawner
 
         productionLoopSecs = 24.0f; // change this in object spawner
         nHomers = 3; // change this in object spawner
@@ -156,7 +163,13 @@ public class FactoryHomer : MonoBehaviour
 
         if (homer.TryGetComponent<Canvas>(out Canvas c)) c.worldCamera = canvas.worldCamera;
 
-        if (homer.TryGetComponent<Homer>(out Homer h)) h.team = team;
+        if (homer.TryGetComponent<Homer>(out Homer h))
+        {
+            h.team = team;
+
+            h.lTargets = lTargets;
+            h.velMagToTarget = velMagHomer;
+        }
 
         homer.SetActive(true);
     }
