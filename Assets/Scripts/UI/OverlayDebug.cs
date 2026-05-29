@@ -54,6 +54,6 @@ public class OverlayDebug : MonoBehaviour
     private void Update()
     {
         text.fontSize = isEnabled ? 8.0f : 0.0f;
-        text.text = $"| DEBUG MODE | {(NoCosts ? "No Costs" : "")} {(ShowBombRings ? "Show Bomb Rings" : "")}";
+        text.text = $"DEBUG MODE{(NoCosts ? "\nNo Costs" : "")}{(ShowBombRings ? "\nShow Bomb Rings" : "")}";
     }
 }
