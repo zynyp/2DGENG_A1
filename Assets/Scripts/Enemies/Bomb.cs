@@ -24,6 +24,8 @@ public class Bomb : MonoBehaviour
     [SerializeField] private GameObject oOutline;
     private SpriteRenderer rendererOutline;
 
+    [SerializeField] private GameObject oParticles;
+
     private bool hasExploded;
 
     public Team team;
@@ -181,6 +183,10 @@ public class Bomb : MonoBehaviour
                 if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity += magnitude * dirToObj;
             }
         }
+
+        GameObject particles = Instantiate(oParticles);
+        particles.transform.position = transform.position;
+        particles.SetActive(true);
 
         Destroy(this.gameObject);
     }

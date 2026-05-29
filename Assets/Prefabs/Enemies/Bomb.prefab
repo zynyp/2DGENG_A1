@@ -420,6 +420,7 @@ MonoBehaviour:
   oRingCountdown: {fileID: 1688830713917020303}
   oSignal: {fileID: 8767006568786920510}
   oOutline: {fileID: 5791534517724389418}
+  oParticles: {fileID: 1618155604784867725, guid: 3013204e71945424c86690f2c69ff30c, type: 3}
   team: 0
   showRingRange: 0
   damageVelMin: 0
@@ -431,7 +432,6 @@ MonoBehaviour:
   distFade: 0.9
   speedFade: 28
   speedFlash: 2
-  trigger: {fileID: 4454792172823460663}
 --- !u!1 &5791534517724389418
 GameObject:
   m_ObjectHideFlags: 0
