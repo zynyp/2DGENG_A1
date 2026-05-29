@@ -41,10 +41,10 @@ public class Purchases : MonoBehaviour
     private EventTrigger triggerBomb;
     private EventTrigger triggerFactory;
 
-    [SerializeField] private uint amtCostBomb = 20;
+    [SerializeField] private uint amtCostBomb = 16;
 
-    [SerializeField] private uint amtCostIronFactory = 30;
-    [SerializeField] private uint amtCostGoldFactory = 30;
+    [SerializeField] private uint amtCostIronFactory = 32;
+    [SerializeField] private uint amtCostGoldFactory = 8;
 
     private float offsetYTargetBomb;
     private float offsetYTargetFactory;

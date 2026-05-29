@@ -1140,7 +1140,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Purchases
   tPlayer: {fileID: 1387423632}
-  tSpawner: {fileID: 1821703081}
   oBomb: {fileID: 5217504320878089302, guid: c2531a3aff0fa9d4193f02708bb3ebb3, type: 3}
   oFactory: {fileID: 7170362335599388751, guid: e65ea84b040d1ed4296118b4bdffdd6f, type: 3}
   gAllies: {fileID: 1382283666}
@@ -1158,9 +1157,9 @@ MonoBehaviour:
   tCostBomb: {fileID: 1699522745}
   tCostIronFactory: {fileID: 1037037861}
   tCostGoldFactory: {fileID: 346788555}
-  amtCostBomb: 20
-  amtCostIronFactory: 30
-  amtCostGoldFactory: 30
+  amtCostBomb: 16
+  amtCostIronFactory: 32
+  amtCostGoldFactory: 8
   speedOffset: 12
   speedFade: 6
 --- !u!1 &316570443
