@@ -16,18 +16,9 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Click Left",
+                    "name": "Shoot",
                     "type": "Button",
                     "id": "19cdefe1-cdfb-4ce5-b448-304669e46ae4",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Click Right",
-                    "type": "Button",
-                    "id": "22fcf98c-b0df-44c4-9534-47ca2c23bc79",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -97,18 +88,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "Click Left",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5c73d7d3-f09e-46d0-be73-9b1edc43a8ca",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard And Mouse",
-                    "action": "Click Right",
+                    "action": "Shoot",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

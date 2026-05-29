@@ -18,6 +18,9 @@ public class Bullet : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+
+        body.includeLayers = lTargets | lObstacles;
+        body.excludeLayers = Physics.AllLayers ^ body.includeLayers;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

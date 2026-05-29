@@ -4806,6 +4806,9 @@ MonoBehaviour:
     m_Bits: 128
   textureIndicator: {fileID: 2800000, guid: 7562da078e87473408986fb1af62f012, type: 3}
   gIndicators: {fileID: 1441901781}
+  gUI:
+  - {fileID: 272030808}
+  - {fileID: 2145090971}
   sizeIndicator: 0.6
   distIndicator: 28
   timeBetweenDamageSecs: 0.6
@@ -7729,6 +7732,9 @@ MonoBehaviour:
   isEnabled: 0
   offset: {x: 0, y: 0}
   distMax: 48
+  distPadding: 2
+  factorDamage: 0.06
+  intervalDamageSecs: 1
   thickness: 0.2
   colorOutside: {r: 0.8784314, g: 0.1764706, b: 0.12941177, a: 0.16078432}
   colorOutline: {r: 0.93333334, g: 0.29803923, b: 0.1882353, a: 0.039215688}
