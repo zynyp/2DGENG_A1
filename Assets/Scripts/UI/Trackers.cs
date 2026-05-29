@@ -14,7 +14,7 @@ public class Trackers : MonoBehaviour
     [SerializeField] private float textSize = 5.0f;
     [SerializeField] private TMP_FontAsset textFont;
 
-    [SerializeField] private float textStepY = 5.6f;
+    [SerializeField] private float textStepY = -5.6f;
 
     [SerializeField] private float unitInMeters = 4.0f;
 
@@ -38,8 +38,8 @@ public class Trackers : MonoBehaviour
             text.font = textFont;
             text.fontSize = textSize;
 
-            text.horizontalAlignment = HorizontalAlignmentOptions.Right;
-            text.verticalAlignment = VerticalAlignmentOptions.Bottom;
+            text.horizontalAlignment = HorizontalAlignmentOptions.Left;
+            text.verticalAlignment = VerticalAlignmentOptions.Top;
 
             switch (type)
             {

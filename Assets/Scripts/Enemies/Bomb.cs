@@ -63,15 +63,15 @@ public class Bomb : MonoBehaviour
         rendererSignal = oSignal.GetComponent<SpriteRenderer>();
         rendererOutline = oOutline.GetComponent<SpriteRenderer>();
 
-        team = Team.ENEMY; // change this in object spawner
+        // team = Team.ENEMY; // change this in object spawner
 
-        lTargets = LayerMask.GetMask("Enemies", "Obstacles"); // change this in object spawner
-        lDamagables = LayerMask.GetMask("Players"); // change this in object spawner
+        // lTargets = LayerMask.GetMask("Enemies", "Obstacles"); // change this in object spawner
+        // lDamagables = LayerMask.GetMask("Players"); // change this in object spawner
 
         countdownStartSecs = 2.4f; // change this in object spawner
         countdownCurrSecs = countdownStartSecs;
 
-        showRingRange = true; // change this in object spawner
+        // showRingRange = true; // change this in object spawner
 
         damageVelMin = 0.2f; // change this in object spawner
         damageVelMax = 8.0f; // change this in object spawner

@@ -115,6 +115,122 @@
             ]
         },
         {
+            "name": "Purchases",
+            "id": "0b5d3ed7-d43c-490e-a4f0-781363746796",
+            "actions": [
+                {
+                    "name": "Bomb",
+                    "type": "Button",
+                    "id": "57a18d24-5d0d-4834-9614-b502d1eaccb9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Factory",
+                    "type": "Button",
+                    "id": "b983d83d-832d-4334-b05d-08400920dc61",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "98e83d57-3841-436b-b9bf-8e500603582a",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "Bomb",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4779e70c-f643-4231-b59b-0709c483fe7a",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "Factory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Upgrades",
+            "id": "55ada2b6-e0a8-4164-b465-aba0ec0a3c46",
+            "actions": [
+                {
+                    "name": "Heal",
+                    "type": "Button",
+                    "id": "7a96b7de-8c90-4335-b1dd-a92581671fb0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "AmmoCapacity",
+                    "type": "Button",
+                    "id": "bc7ab5e5-2a0a-4002-a3af-b78f9e9193c3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "AmmoRate",
+                    "type": "Button",
+                    "id": "cb685550-a538-4ebc-b010-a62171af9777",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "67315475-254f-4607-92af-b1d490ef1211",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "Heal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "823da0ec-c6b4-4454-99e4-17ab7a113bba",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "AmmoCapacity",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4d5b3321-fbec-4f65-83b6-8860d1d43fcf",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "AmmoRate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
             "name": "Debug",
             "id": "1f6665cf-a0cb-4770-bc59-9c1b704b3899",
             "actions": [
@@ -229,80 +345,6 @@
                     "isPartOfComposite": false
                 }
             ]
-        },
-        {
-            "name": "Upgrades",
-            "id": "55ada2b6-e0a8-4164-b465-aba0ec0a3c46",
-            "actions": [
-                {
-                    "name": "Heal",
-                    "type": "Button",
-                    "id": "7a96b7de-8c90-4335-b1dd-a92581671fb0",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "AmmoCapacity",
-                    "type": "Button",
-                    "id": "bc7ab5e5-2a0a-4002-a3af-b78f9e9193c3",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "AmmoRate",
-                    "type": "Button",
-                    "id": "cb685550-a538-4ebc-b010-a62171af9777",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "67315475-254f-4607-92af-b1d490ef1211",
-                    "path": "<Keyboard>/1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard And Mouse",
-                    "action": "Heal",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "823da0ec-c6b4-4454-99e4-17ab7a113bba",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard And Mouse",
-                    "action": "AmmoCapacity",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "4d5b3321-fbec-4f65-83b6-8860d1d43fcf",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard And Mouse",
-                    "action": "AmmoRate",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Creations",
-            "id": "0b5d3ed7-d43c-490e-a4f0-781363746796",
-            "actions": [],
-            "bindings": []
         }
     ],
     "controlSchemes": [

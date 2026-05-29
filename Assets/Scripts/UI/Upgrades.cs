@@ -3,7 +3,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using UnityEngine.Events;
 
 using TMPro;
 
@@ -288,9 +287,11 @@ public class Upgrades : MonoBehaviour
     {
         if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data))
         {
-            btnHeal.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costHealCurr;
-            btnAmmoCapacity.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costAmmoCapacityCurr;
-            btnAmmoRate.interactable = (OverlayDebug.IsEnabled && OverlayDebug.NoCosts) || data.Count >= costAmmoRateCurr;
+            bool isInDebugMode = OverlayDebug.IsEnabled && OverlayDebug.NoCosts;
+
+            btnHeal.interactable = isInDebugMode || data.Count >= costHealCurr;
+            btnAmmoCapacity.interactable = isInDebugMode || data.Count >= costAmmoCapacityCurr;
+            btnAmmoRate.interactable = isInDebugMode || data.Count >= costAmmoRateCurr;
         }
 
         groupHeal.alpha = Mathf.SmoothDamp(groupHeal.alpha, btnHeal.interactable ? 0.9f : 0.4f, ref velRelFadeHeal, speedFade * Time.deltaTime);
