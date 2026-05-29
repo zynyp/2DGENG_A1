@@ -32,7 +32,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    public float MaxHealth { get; private set; } = 32.0f;
+    public float MaxHealth { get; set; } = 32.0f;
 
     private uint nBullets;
     public uint BulletCount

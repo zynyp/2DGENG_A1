@@ -185,7 +185,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AmmoRate",
+                    "name": "HealthUpgrade",
                     "type": "Button",
                     "id": "cb685550-a538-4ebc-b010-a62171af9777",
                     "expectedControlType": "",
@@ -224,7 +224,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
-                    "action": "AmmoRate",
+                    "action": "HealthUpgrade",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

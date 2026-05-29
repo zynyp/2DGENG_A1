@@ -271,7 +271,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AmmoRate"",
+                    ""name"": ""HealthUpgrade"",
                     ""type"": ""Button"",
                     ""id"": ""cb685550-a538-4ebc-b010-a62171af9777"",
                     ""expectedControlType"": """",
@@ -310,7 +310,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""AmmoRate"",
+                    ""action"": ""HealthUpgrade"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -465,7 +465,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Upgrades = asset.FindActionMap("Upgrades", throwIfNotFound: true);
         m_Upgrades_Heal = m_Upgrades.FindAction("Heal", throwIfNotFound: true);
         m_Upgrades_AmmoCapacity = m_Upgrades.FindAction("AmmoCapacity", throwIfNotFound: true);
-        m_Upgrades_AmmoRate = m_Upgrades.FindAction("AmmoRate", throwIfNotFound: true);
+        m_Upgrades_HealthUpgrade = m_Upgrades.FindAction("HealthUpgrade", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_Z = m_Debug.FindAction("Z", throwIfNotFound: true);
@@ -786,7 +786,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     private List<IUpgradesActions> m_UpgradesActionsCallbackInterfaces = new List<IUpgradesActions>();
     private readonly InputAction m_Upgrades_Heal;
     private readonly InputAction m_Upgrades_AmmoCapacity;
-    private readonly InputAction m_Upgrades_AmmoRate;
+    private readonly InputAction m_Upgrades_HealthUpgrade;
     /// <summary>
     /// Provides access to input actions defined in input action map "Upgrades".
     /// </summary>
@@ -807,9 +807,9 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @AmmoCapacity => m_Wrapper.m_Upgrades_AmmoCapacity;
         /// <summary>
-        /// Provides access to the underlying input action "Upgrades/AmmoRate".
+        /// Provides access to the underlying input action "Upgrades/HealthUpgrade".
         /// </summary>
-        public InputAction @AmmoRate => m_Wrapper.m_Upgrades_AmmoRate;
+        public InputAction @HealthUpgrade => m_Wrapper.m_Upgrades_HealthUpgrade;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -842,9 +842,9 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @AmmoCapacity.started += instance.OnAmmoCapacity;
             @AmmoCapacity.performed += instance.OnAmmoCapacity;
             @AmmoCapacity.canceled += instance.OnAmmoCapacity;
-            @AmmoRate.started += instance.OnAmmoRate;
-            @AmmoRate.performed += instance.OnAmmoRate;
-            @AmmoRate.canceled += instance.OnAmmoRate;
+            @HealthUpgrade.started += instance.OnHealthUpgrade;
+            @HealthUpgrade.performed += instance.OnHealthUpgrade;
+            @HealthUpgrade.canceled += instance.OnHealthUpgrade;
         }
 
         /// <summary>
@@ -862,9 +862,9 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @AmmoCapacity.started -= instance.OnAmmoCapacity;
             @AmmoCapacity.performed -= instance.OnAmmoCapacity;
             @AmmoCapacity.canceled -= instance.OnAmmoCapacity;
-            @AmmoRate.started -= instance.OnAmmoRate;
-            @AmmoRate.performed -= instance.OnAmmoRate;
-            @AmmoRate.canceled -= instance.OnAmmoRate;
+            @HealthUpgrade.started -= instance.OnHealthUpgrade;
+            @HealthUpgrade.performed -= instance.OnHealthUpgrade;
+            @HealthUpgrade.canceled -= instance.OnHealthUpgrade;
         }
 
         /// <summary>
@@ -1209,12 +1209,12 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAmmoCapacity(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "AmmoRate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "HealthUpgrade" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAmmoRate(InputAction.CallbackContext context);
+        void OnHealthUpgrade(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Debug" which allows adding and removing callbacks.
