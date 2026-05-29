@@ -200,16 +200,18 @@ public class Player : MonoBehaviour
         Hit(damageDir, velMagSum);
     }
 
-    public void Hit(Vector2 direction, float magnitude, bool pushPlayer = true)
+    public void Hit(Vector2 direction, float magnitude, bool pushPlayer = true, bool takeDamage = true)
     {
         float intensity = 1.0f - Mathf.Clamp01(Vector2.Dot(-body.linearVelocity.normalized, direction));
-        Hit(direction, magnitude, intensity, pushPlayer);
+        Hit(direction, magnitude, intensity, pushPlayer, takeDamage);
     }
 
-    public void Hit(Vector2 direction, float magnitude, float intensity, bool pushPlayer = true)
+    public void Hit(Vector2 direction, float magnitude, float intensity, bool pushPlayer = true, bool takeDamage = true)
     {
-        nHealth -= magnitude * intensity;
         if (pushPlayer) body.linearVelocity += intensity * magnitude * direction;
+        if (!takeDamage) return;
+
+        nHealth -= magnitude * intensity;
 
         GameObject indicator = new("Indicator", typeof(RectTransform));
         indicator.transform.SetParent(gIndicators);

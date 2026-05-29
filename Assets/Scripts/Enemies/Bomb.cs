@@ -164,22 +164,9 @@ public class Bomb : MonoBehaviour
 
             bool isDamagable = ((1 << obj.layer) & lDamagables) != 0;
 
-            if (obj.TryGetComponent<Player>(out Player p)) 
-            {
-                float healthPrev = p.Health;
-                p.Hit(dirToObj, magnitude, 1.0f, isDamagable);
-                
-                if (!isDamagable) p.Health = healthPrev;
-            }
+            if (obj.TryGetComponent<Player>(out Player p)) p.Hit(dirToObj, magnitude, 1.0f, true, isDamagable);
 
-            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) 
-            {
-                float healthPrev = f.health;
-                f.Hit(dirToObj, magnitude, 1.0f, isDamagable);
-
-                if (!isDamagable) f.health = healthPrev;
-            }
-
+            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f)) f.Hit(dirToObj, magnitude, 1.0f, true, isDamagable);
             if (obj.TryGetComponent<Homer>(out Homer _))
             {
                 if (obj.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity += magnitude * dirToObj;
