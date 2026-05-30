@@ -23,33 +23,14 @@ public class Resource : MonoBehaviour
         {
             _type = value;
 
-            Texture2D texture;
-            switch (_type)
+            Texture2D texture = _type switch
             {
-                case TYPE.IRON:
-                {
-                    texture = StoreTexture.resourceIron;
-                    break;
-                }
+                TYPE.IRON => StoreTexture.resourceIron,
+                TYPE.GOLD => StoreTexture.resourceGold,
+                TYPE.ULTRANIUM => StoreTexture.resourceUltranium,
 
-                case TYPE.GOLD:
-                {
-                    texture = StoreTexture.resourceGold;
-                    break;
-                }
-
-                case TYPE.ULTRANIUM:
-                {
-                    texture = StoreTexture.resourceUltranium;
-                    break;
-                }
-
-                default:
-                {
-                    texture = StoreTexture.missing;
-                    break;
-                }
-            }
+                _ => StoreTexture.missing
+            };
             
             renderer.material.mainTexture = texture;
         }
@@ -65,6 +46,8 @@ public class Resource : MonoBehaviour
 
     private uint nCapacity;
 
+    [SerializeField] private GameObject oParticlesDestroy;
+
     private void Awake()
     {
         renderer = GetComponent<Renderer>();
@@ -78,6 +61,12 @@ public class Resource : MonoBehaviour
         if (amtToTake >= nCapacity)
         {
             amtToTake = nCapacity;
+
+            GameObject particles = Instantiate(oParticlesDestroy);
+            particles.transform.position = transform.position;
+
+            particles.SetActive(true);
+
             Destroy(this.gameObject);
         }
         else nCapacity -= amtToTake;

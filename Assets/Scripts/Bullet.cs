@@ -64,6 +64,15 @@ public class Bullet : MonoBehaviour
                 particles.SetActive(true);
             }
 
+            if (obj.TryGetComponent<Resource>(out Resource _))
+            {
+                GameObject particles = Instantiate(oParticlesBoulder);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+            }
+
             if (obj.TryGetComponent<Homer>(out Homer _))
             {
                 GameObject particles = Instantiate(oParticlesEnemy);

@@ -88,7 +88,7 @@ public class WaveBounds : MonoBehaviour
                 1.0f
             );
         }
-            
+
         UpdateMaterial();
     }
 

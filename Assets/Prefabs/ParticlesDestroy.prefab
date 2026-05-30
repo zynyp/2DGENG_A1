@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3415173562553002018}
   - component: {fileID: 2775091824939721750}
   m_Layer: 0
-  m_Name: ParticlesBomb
+  m_Name: ParticlesDestroy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

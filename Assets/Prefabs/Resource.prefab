@@ -168,8 +168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c0a365f69ee9f448a3c4291de7d41a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resource
-  textureIron: {fileID: 2800000, guid: e52145dd3c542404991fbff07fabc815, type: 3}
-  textureGold: {fileID: 2800000, guid: 0827aa2f9584ecb4fb78600b01abb8d4, type: 3}
-  textureUltranium: {fileID: 2800000, guid: 9564e246e55eaaf4dafa7bb115ddc6bc, type: 3}
-  oIndicator: {fileID: 8201337733546991255, guid: a8ec3b3eaea79bf42bbe2799d0380d69, type: 3}
-  gIndicator: {fileID: 0}
+  nMinStartCapacity: 48
+  nMaxStartCapacity: 64
+  nMinTakeCapacity: 5
+  nMaxTakeCapacity: 12
+  oParticlesDestroy: {fileID: 1618155604784867725, guid: 3013204e71945424c86690f2c69ff30c, type: 3}
