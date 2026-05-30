@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MaterialRing
-  m_Shader: {fileID: -6465566751694194690, guid: 7bdac74af78f74a438861c8c21d54983, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 9753c68388bede0438166d3c409eb121, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
