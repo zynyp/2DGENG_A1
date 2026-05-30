@@ -23,6 +23,9 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private GameObject oWaveBounds;
     private WaveBounds waveBounds;
 
+    [SerializeField] private GameObject oWaveText;
+    private WaveText waveText;
+
     [SerializeField] private float boulderSpawnStartSecs = 1.2f;
 
     [SerializeField] private float boulderSpawnIntervalMinSecs = 0.4f;
@@ -79,6 +82,9 @@ public class ObjectSpawner : MonoBehaviour
         waveBounds = oWaveBounds.GetComponent<WaveBounds>();
         waveBounds.isEnabled = false;
 
+        waveText = oWaveText.GetComponent<WaveText>();
+        waveText.Hide();
+
         Invoke(nameof(SpawnBoulder), boulderSpawnStartSecs);
 
         TimeStartNextResourceSecs = resourceSpawnStartSecs;
@@ -118,6 +124,9 @@ public class ObjectSpawner : MonoBehaviour
 
         waveBounds.offset = player.transform.position;
         waveBounds.distMax = 48.0f;
+
+        waveText.nEnemies = 6;
+        waveText.Show();
     }
 
     public void EndWave()
