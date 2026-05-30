@@ -13,6 +13,8 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private GameObject oBoulder;
     [SerializeField] private GameObject oResource;
 
+    [SerializeField] private GameObject oEnemy;
+
     [SerializeField] private Transform gBoulder;
     [SerializeField] private Transform gResource;
 
@@ -40,10 +42,11 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float boulderStartMinAngVel = 6.4f;
     [SerializeField] private float boulderStartMaxAngVel = 9.6f;
 
-    [SerializeField] private float resourceSpawnStartSecs = 3.6f;
+    [SerializeField] private uint nResourcesStartMin = 3;
+    [SerializeField] private uint nResourcesStartMax = 6;
 
-    [SerializeField] private float resourceSpawnIntervalMinSecs = 50.0f;
-    [SerializeField] private float resourceSpawnIntervalMaxSecs = 120.0f;
+    [SerializeField] private float resourceSpawnIntervalMinSecs = 30.0f;
+    [SerializeField] private float resourceSpawnIntervalMaxSecs = 84.0f;
 
     [SerializeField] private float resourceSpawnRadiusMin = 30.0f;
     [SerializeField] private float resourceSpawnRadiusMax = 56.0f;
@@ -55,7 +58,7 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float resourceStartMaxAngVel = 7.2f;
 
     [SerializeField] private int nMaxBoulders = 40;
-    [SerializeField] private int nMaxResources = 5;
+    [SerializeField] private int nMaxResources = 12;
 
     public static float WaveCurrSecs { get; private set; }
     public static float WaveMaxSecs { get; private set; }
@@ -63,17 +66,64 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float waveLoopMinSecs = 90.0f;
     [SerializeField] private float waveLoopMaxSecs = 210.0f;
 
-    [SerializeField] private float waveStartSecs = 60.0f;
+    [SerializeField] private float waveStartSecs = 48.0f;
 
     public static float TimeCurrNextResourceSecs { get; private set; }
     public static float TimeStartNextResourceSecs { get; private set; }
 
     public static Resource.TYPE ResourceTypeNext { get; private set; }
-    private static Queue<Resource.TYPE> typesResourcesFirst = new(new List<Resource.TYPE>(){
-        Resource.TYPE.IRON,
-        Resource.TYPE.GOLD,
-        Resource.TYPE.ULTRANIUM
-    });
+
+    [SerializeField] private float percentResourceIron = 0.6f;
+    [SerializeField] private float percentResourceGold = 0.24f;
+    //[SerializeField] private float percentResourceUltranium = 0.16f;
+
+    private bool awaitingNextResource;
+
+    private bool isWaveOngoing;
+
+    public uint WavesPassedCount { get; private set; }
+    [SerializeField] private uint nWavesPassedForBombs = 5;
+
+    private uint nEnemies;
+
+    [SerializeField] private uint nEnemiesWaveIncrease = 2;
+    [SerializeField] private uint nEnemiesWaveStart = 4;
+
+    public uint EnemiesRemainingCount { get; private set; }
+
+    private float cooldownBombCurrSecs;
+    private float cooldownBombMaxSecs;
+
+    [SerializeField] private float cooldownBombMaxStartSecs = 30.0f;
+    [SerializeField] private float cooldownBombFactor = 0.9f;
+
+    [SerializeField] private float enemyStartMinLinVelMag = 1.2f;
+    [SerializeField] private float enemyStartMaxLinVelMag = 4.8f;
+                                   
+    [SerializeField] private float enemyStartMinAngVel = 4.8f;
+    [SerializeField] private float enemyStartMaxAngVel = 6.4f;
+
+    private float enemyHealthCurr;
+
+    [SerializeField] private float enemyHealthStart = 12.0f;
+    [SerializeField] private float enemyHealthIncrease = 1.0f;
+
+    private float enemyHomerVelCurr;
+
+    [SerializeField] private float enemyHomerVelStart = 4.0f;
+    [SerializeField] private float enemyHomerVelIncrease = 0.5f;
+
+    private uint nEnemyHomers;
+
+    [SerializeField] private uint nEnemyHomersStart = 2;
+    [SerializeField] private uint nEnemyHomersIncrease = 1;
+
+    [SerializeField] private uint nRoundsEnemyHomerIncrease = 3;
+
+    private float enemyProductionCurr;
+
+    [SerializeField] private float enemyProductionStartSecs = 30.0f;
+    [SerializeField] private float enemyProductionFactor = 0.9f;
 
     private void Awake()
     {
@@ -85,23 +135,80 @@ public class ObjectSpawner : MonoBehaviour
         waveText = oWaveText.GetComponent<WaveText>();
         waveText.Hide();
 
+        // switch to using timers and spawn them when negative time.
+
         Invoke(nameof(SpawnBoulder), boulderSpawnStartSecs);
 
-        TimeStartNextResourceSecs = resourceSpawnStartSecs;
+        awaitingNextResource = false;
+
+        uint nResources = (uint)Random.Range(nResourcesStartMin, nResourcesStartMax);
+        for (uint i = 0; i < nResources; i++) 
+        {
+            ResourceTypeNext = ComputeNextResourceType();
+            SpawnResource();
+        }
+
+        float intervalSecs = Random.Range(resourceSpawnIntervalMinSecs, resourceSpawnIntervalMaxSecs);
+        Invoke(nameof(SpawnResourceLoop), intervalSecs);
+
+        TimeStartNextResourceSecs = intervalSecs;
         TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
-
-        ResourceTypeNext = PopNextTypeResource();
-
-        Invoke(nameof(SpawnResource), resourceSpawnStartSecs);
 
         WaveMaxSecs = waveStartSecs;
         WaveCurrSecs = WaveMaxSecs;
+
+        isWaveOngoing = false;
+
+        WavesPassedCount = 0;
+
+        nEnemies = nEnemiesWaveStart;
+
+        cooldownBombMaxSecs = cooldownBombMaxStartSecs;
+        cooldownBombCurrSecs = cooldownBombMaxSecs;
+
+        EnemiesRemainingCount = 0;
+
+        enemyHealthCurr = enemyHealthStart;
+
+        enemyHomerVelCurr = enemyHomerVelStart;
+        nEnemyHomers = nEnemyHomersStart;
+
+        enemyProductionCurr = enemyProductionStartSecs;
     }
 
     private void Update()
     {
         if (TimeCurrNextResourceSecs > 0.0f) TimeCurrNextResourceSecs -= Time.deltaTime;
+        else
+        {
+            if (awaitingNextResource && gResource.childCount < nMaxResources)
+            {
+                awaitingNextResource = false;
+
+                float intervalSecs = Random.Range(resourceSpawnIntervalMinSecs, resourceSpawnIntervalMaxSecs);
+                Invoke(nameof(SpawnResourceLoop), intervalSecs);
+            }
+        }
+
         if (WaveCurrSecs > 0.0f) WaveCurrSecs -= Time.deltaTime;
+        else
+        {
+            if (isWaveOngoing)
+            {
+                if (EnemiesRemainingCount == 0)
+                {
+                    isWaveOngoing = false;
+                    EndWave();
+                }
+            }
+            else
+            {
+                isWaveOngoing = true;
+                StartWave();
+            }
+        }
+
+        if (cooldownBombCurrSecs > 0.0f) cooldownBombCurrSecs -= Time.deltaTime;
     }
 
     private void OnEnable()
@@ -122,11 +229,44 @@ public class ObjectSpawner : MonoBehaviour
 
         waveBounds.isEnabled = true;
 
-        waveBounds.offset = player.transform.position;
+        waveBounds.offset = origin.position;
         waveBounds.distMax = 48.0f;
 
-        waveText.nEnemies = 6;
+        waveText.nEnemies = nEnemies;
         waveText.Show();
+
+        for (uint i = 0; i < nEnemies; i++)
+        {
+            GameObject enemy = Instantiate(oEnemy, gEnemy);
+
+            float distFromPlayer = Random.Range(boulderSpawnRadiusMin, waveBounds.distMax);
+            enemy.transform.position = origin.position + ComputeRandomDirection(distFromPlayer);
+
+            if (enemy.TryGetComponent<Rigidbody2D>(out Rigidbody2D body))
+            {
+                body.linearVelocity = ComputeRandomDirection(Random.Range(enemyStartMinLinVelMag, enemyStartMaxLinVelMag));
+                body.angularVelocity = Random.Range(enemyStartMinAngVel, enemyStartMaxAngVel) * (Random.value < 0.5f ? -1.0f : 1.0f);
+            }
+
+            if (enemy.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+            {
+                f.team = Team.ENEMY;
+
+                f.gHomers = gEnemy;
+                f.lTargets = 1 << player.gameObject.layer;
+
+                f.maxHealth = enemyHealthCurr;
+
+                f.velMagHomer = enemyHomerVelCurr;
+                f.nHomers = nEnemyHomers;
+
+                f.productionLoopSecs = enemyProductionCurr;
+            }
+
+            enemy.SetActive(true);
+        }
+
+        EnemiesRemainingCount = nEnemies;
     }
 
     public void EndWave()
@@ -137,6 +277,37 @@ public class ObjectSpawner : MonoBehaviour
 
         WaveMaxSecs = Random.Range(waveLoopMinSecs, waveLoopMaxSecs);
         WaveCurrSecs = WaveMaxSecs;
+
+        WavesPassedCount++;
+
+        nEnemies += nEnemiesWaveIncrease;
+        cooldownBombMaxSecs *= cooldownBombFactor;
+
+        enemyHealthCurr += enemyHealthIncrease;
+
+        if (WavesPassedCount % nRoundsEnemyHomerIncrease == 0)
+        {
+            enemyHomerVelCurr += enemyHomerVelIncrease;
+            nEnemyHomers += nEnemyHomersIncrease;
+        }
+
+        enemyProductionCurr *= enemyProductionFactor;
+    }
+
+    private void SpawnResourceLoop()
+    {
+        if (gResource.childCount >= nMaxResources) return;
+
+        SpawnResource();
+        if (gResource.childCount >= nMaxResources) awaitingNextResource = true;
+
+        float intervalSecs = Random.Range(resourceSpawnIntervalMinSecs, resourceSpawnIntervalMaxSecs);
+        Invoke(nameof(SpawnResourceLoop), intervalSecs);
+
+        TimeStartNextResourceSecs = intervalSecs;
+        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
+
+        ResourceTypeNext = ComputeNextResourceType();
     }
 
     private void SpawnBoulder()
@@ -163,11 +334,6 @@ public class ObjectSpawner : MonoBehaviour
 
     private void SpawnResource()
     {
-        float intervalSecs = Random.Range(resourceSpawnIntervalMinSecs, resourceSpawnIntervalMaxSecs);
-        Invoke(nameof(SpawnResource), intervalSecs);
-
-        if (gResource.childCount >= nMaxResources) return;
-
         Resource.TYPE type = ResourceTypeNext;
 
         GameObject obj = Instantiate(oResource, gResource);
@@ -182,11 +348,6 @@ public class ObjectSpawner : MonoBehaviour
         
         if (obj.TryGetComponent<Resource>(out Resource r)) r.Type = ResourceTypeNext;
 
-        TimeStartNextResourceSecs = intervalSecs;
-        TimeCurrNextResourceSecs = TimeStartNextResourceSecs;
-
-        ResourceTypeNext = PopNextTypeResource();
-
         obj.SetActive(true);
     }
 
@@ -200,11 +361,16 @@ public class ObjectSpawner : MonoBehaviour
         return new Vector3(x, y, 0.0f) * magnitude;
     }
 
-    private Resource.TYPE PopNextTypeResource()
+    private Resource.TYPE ComputeNextResourceType()
     {
-        if (typesResourcesFirst.Count > 0) return typesResourcesFirst.Dequeue();
+        float v = Random.value;
 
-        Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
-        return types[Random.Range(0, types.Length)];
+        v -= percentResourceIron;
+        if (v < 0.0f) return Resource.TYPE.IRON;
+
+        v -= percentResourceGold;
+        if (v < 0.0f) return Resource.TYPE.GOLD;
+
+        return Resource.TYPE.ULTRANIUM;
     }
 }

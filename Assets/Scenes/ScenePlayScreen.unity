@@ -6993,6 +6993,7 @@ MonoBehaviour:
   oPlayer: {fileID: 1387423627}
   oBoulder: {fileID: 972437816749371691, guid: b44fa9961f6928142a0afb48130a26fc, type: 3}
   oResource: {fileID: 1189876064750040408, guid: 5af21e5dfe9556440be22809a01e075c, type: 3}
+  oEnemy: {fileID: 7170362335599388751, guid: e65ea84b040d1ed4296118b4bdffdd6f, type: 3}
   gBoulder: {fileID: 889467351}
   gResource: {fileID: 121315635}
   gEnemy: {fileID: 1400111145}
@@ -7021,7 +7022,25 @@ MonoBehaviour:
   nMaxResources: 5
   waveLoopMinSecs: 90
   waveLoopMaxSecs: 210
-  waveStartSecs: 60
+  waveStartSecs: 48
+  nWavesPassedForBombs: 0
+  nEnemiesWaveIncrease: 2
+  nEnemiesWaveStart: 4
+  cooldownBombMaxStartSecs: 30
+  cooldownBombFactor: 0.9
+  enemyStartMinLinVelMag: 1.2
+  enemyStartMaxLinVelMag: 4.8
+  enemyStartMinAngVel: 4.8
+  enemyStartMaxAngVel: 6.4
+  enemyHealthStart: 12
+  enemyHealthIncrease: 1
+  enemyHomerVelStart: 4
+  enemyHomerVelIncrease: 0.5
+  nEnemyHomersStart: 2
+  nEnemyHomersIncrease: 1
+  nRoundsEnemyHomerIncrease: 3
+  enemyProductionStartSecs: 30
+  enemyProductionFactor: 0.9
 --- !u!4 &1821703081
 Transform:
   m_ObjectHideFlags: 0

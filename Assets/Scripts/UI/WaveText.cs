@@ -62,6 +62,8 @@ public class WaveText : MonoBehaviour
             text.color = color;
         }
 
+        text.text = $"{nEnemies} enemies incoming";
+
         timeElapsedSecs += Time.deltaTime;
     }
 

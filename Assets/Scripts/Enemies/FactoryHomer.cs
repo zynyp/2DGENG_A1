@@ -11,7 +11,7 @@ public class FactoryHomer : MonoBehaviour
     public LayerMask lTargets;
 
     public float health;
-    private float maxHealth;
+    public float maxHealth;
 
     [SerializeField] private float speedRotate = 18.0f;
 
@@ -61,20 +61,12 @@ public class FactoryHomer : MonoBehaviour
 
         @base = oBase.GetComponent<SpriteRenderer>();
 
-        // team = Team.ENEMY; // change this in object spawner
-
         canvas = GetComponentInChildren<Canvas>();
+    }
 
-        // gHomers = GameObject.Find("Enemies").transform; // change this in object spawner
-        // lTargets = LayerMask.GetMask("Players"); // change this in object spawner
-
-        health = 12.0f; // change this in object spawner
-        maxHealth = health;
-
-        velMagHomer = 4.0f; // change this in object spawner
-
-        productionLoopSecs = 24.0f; // change this in object spawner
-        nHomers = 3; // change this in object spawner
+    private void Start()
+    {
+        health = maxHealth;
 
         productionMaxSecs = productionStartSecs;
         productionCurrSecs = productionMaxSecs;
