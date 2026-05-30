@@ -227,7 +227,7 @@ public class Player : MonoBehaviour
 
         Image image = indicator.AddComponent<Image>();
         image.color = colorIndicator;
-
+        
         Sprite sprite = Sprite.Create(textureIndicator, new Rect(0.0f, 0.0f, textureIndicator.width, textureIndicator.height), new Vector2(0.5f, 0.5f));
         image.sprite = sprite;
 

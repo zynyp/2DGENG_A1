@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.UI;
+
 using TMPro;
 
 public class Trackers : MonoBehaviour
@@ -9,20 +11,28 @@ public class Trackers : MonoBehaviour
     [SerializeField] private Transform origin;
     [SerializeField] private Transform gResources;
 
-    private Dictionary<Resource.TYPE, TextMeshProUGUI> texts;
+    private Dictionary<Resource.TYPE, ValueTuple<Image, TextMeshProUGUI>> arrowsAndTexts;
+
+    [SerializeField] private Texture2D textureNone;
+    [SerializeField] private Texture2D textureArrow;
 
     [SerializeField] private float textSize = 5.0f;
     [SerializeField] private TMP_FontAsset textFont;
 
-    [SerializeField] private float textStepY = -5.6f;
+    [SerializeField] private float arrowSize = 10.8f;
+
+    [SerializeField] private float textOffsetX = 14.4f;
+
+    [SerializeField] private float textStepX = -4.8f;
+    [SerializeField] private float textStepY = 9.6f;
 
     [SerializeField] private float unitInMeters = 4.0f;
 
     private void Awake()
     {
-        texts = new();
+        arrowsAndTexts = new();
 
-        float textCurrY = 0.0f;
+        Vector2 textPosCurr = Vector2.zero;
 
         Resource.TYPE[] types = (Resource.TYPE[])Enum.GetValues(typeof(Resource.TYPE));
         Array.Reverse(types);
@@ -31,41 +41,50 @@ public class Trackers : MonoBehaviour
         {
             GameObject obj = new(type.ToString());
             obj.transform.SetParent(transform);
-            obj.transform.localPosition = new Vector2(0.0f, textCurrY);
+            obj.transform.localPosition = textPosCurr;
             obj.transform.localScale = Vector2.one;
 
-            TextMeshProUGUI text = obj.AddComponent<TextMeshProUGUI>();
+            Color color = type switch
+            {
+                Resource.TYPE.IRON => StoreColor.resourceIron,
+                Resource.TYPE.GOLD => StoreColor.resourceGold,
+                Resource.TYPE.ULTRANIUM => StoreColor.resourceUltranium,
+
+                _ => Color.white
+            };
+
+            GameObject oText = new("Text");
+            oText.transform.SetParent(obj.transform);
+            oText.transform.localPosition = new Vector2(textOffsetX, 0.0f);
+            oText.transform.localScale = Vector2.one;
+
+            TextMeshProUGUI text = oText.AddComponent<TextMeshProUGUI>();
+
             text.font = textFont;
             text.fontSize = textSize;
 
             text.horizontalAlignment = HorizontalAlignmentOptions.Left;
             text.verticalAlignment = VerticalAlignmentOptions.Top;
 
-            switch (type)
-            {
-                case Resource.TYPE.IRON:
-                {
-                    text.color = StoreColor.resourceIron;
-                    break;
-                }
+            text.color = color;
 
-                case Resource.TYPE.GOLD:
-                {
-                    text.color = StoreColor.resourceGold;
-                    break;
-                }
+            GameObject oArrow = new("Arrow");
+            oArrow.transform.SetParent(obj.transform);
+            oArrow.transform.localPosition = text.rectTransform.sizeDelta * new Vector2(-1.0f, 1.0f) / 2.0f + new Vector2(textOffsetX, (-arrowSize - textSize) / 2.0f) / 2.0f;
+            oArrow.transform.localScale = Vector2.one;
 
-                case Resource.TYPE.ULTRANIUM:
-                {
-                    text.color = StoreColor.resourceUltranium;
-                    break;
-                }
-            }
+            Image arrow = oArrow.AddComponent<Image>();
+            arrow.rectTransform.sizeDelta = new(arrowSize, arrowSize);
 
-            texts.Add(type, text);
+            Sprite sprite = Sprite.Create(textureNone, new Rect(0.0f, 0.0f, textureNone.width, textureNone.height), new Vector2(0.5f, 0.5f));
+            arrow.sprite = sprite;
+            arrow.color = color;
+
+            arrowsAndTexts.Add(type, (arrow, text));
             obj.SetActive(true);
 
-            textCurrY += textStepY;
+            textPosCurr.x += textStepX;
+            textPosCurr.y += textStepY;
         }
     }
 
@@ -103,30 +122,29 @@ public class Trackers : MonoBehaviour
             }
         }
 
-        foreach (var pair in texts)
+        foreach (var pair in arrowsAndTexts)
         {
             Resource.TYPE type = pair.Key;
 
             if (distances.TryGetValue(type, out float dist))
             {
                 float angRad = anglesRad[type];
-                string strDir = true switch
-                {
-                    // compare from largest due to conditions getting more lax the further down you go
-                    bool _ when angRad > 15.0f * Mathf.PI / 8.0f => "E",
-                    bool _ when angRad > 13.0f * Mathf.PI / 8.0f => "SE",
-                    bool _ when angRad > 11.0f * Mathf.PI / 8.0f => "S",
-                    bool _ when angRad > 9.0f * Mathf.PI / 8.0f => "SW",
-                    bool _ when angRad > 7.0f * Mathf.PI / 8.0f => "W",
-                    bool _ when angRad > 5.0f * Mathf.PI / 8.0f => "NW",
-                    bool _ when angRad > 3.0f * Mathf.PI / 8.0f => "N",
-                    bool _ when angRad > 1.0f * Mathf.PI / 8.0f => "NE",
-                    _ => "E"
-                };
 
-                pair.Value.text = $"{strDir} {Math.Round(dist * unitInMeters, 1)}m  nearest {type.ToString().ToLower()}";
+                pair.Value.Item1.transform.rotation = Quaternion.Euler(0.0f, 0.0f, angRad * Mathf.Rad2Deg);
+                
+                Sprite sprite = Sprite.Create(textureArrow, new Rect(0.0f, 0.0f, textureArrow.width, textureArrow.height), new Vector2(0.5f, 0.5f));
+                pair.Value.Item1.sprite = sprite;
+
+                pair.Value.Item2.text = $"{Math.Round(dist * unitInMeters, 1)}m  {type.ToString().ToLower()}";
             }
-            else pair.Value.text = $"XX ---.-m  nearest {type.ToString().ToLower()}";
+            else
+            {
+                Sprite sprite = Sprite.Create(textureNone, new Rect(0.0f, 0.0f, textureNone.width, textureNone.height), new Vector2(0.5f, 0.5f));
+                pair.Value.Item1.sprite = sprite;
+
+                pair.Value.Item2.text = $"---.-m  {type.ToString().ToLower()}";
+            }
         }
     }
 }
+
