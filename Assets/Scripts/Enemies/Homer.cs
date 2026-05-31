@@ -13,6 +13,7 @@ public class Homer : MonoBehaviour
     [SerializeField] private GameObject oParticlesEnemy;
 
     [SerializeField] private float rangeForTargets = 60.0f;
+
     public float velMagToTarget;
 
     public Team team;
@@ -30,6 +31,7 @@ public class Homer : MonoBehaviour
     private Image ringCooldown;
 
     private Vector2 relVelDirection;
+    private float relVelMag;
 
     private Rigidbody2D body;
     private new SpriteRenderer renderer;
@@ -42,6 +44,12 @@ public class Homer : MonoBehaviour
         renderer = GetComponent<SpriteRenderer>();
 
         bootUpCurrSecs = bootUpStartSecs;
+    }
+
+    private void Start()
+    {
+        body.includeLayers = lTargets | lObstacles;
+        body.excludeLayers = Physics.AllLayers ^ body.includeLayers;
     }
 
     private void Update()
@@ -91,7 +99,11 @@ public class Homer : MonoBehaviour
             }
         }
 
-        if (target == null) return;
+        if (target == null || target == transform)
+        {
+            body.linearVelocity = Vector2.Lerp(body.linearVelocity, Vector2.zero, speedMovement * Time.fixedDeltaTime);
+            return;
+        }
 
         Vector2 dirToTarget = ((Vector2)target.position - body.position).normalized;
 
@@ -116,6 +128,17 @@ public class Homer : MonoBehaviour
         {
             Destroy(this.gameObject);
 
+            bool isResource = obj.TryGetComponent<Resource>(out Resource r);
+            if (isResource)
+            {
+                uint amtTaken = r.TakeResource();
+                if (Counter.resources.TryGetValue(r.Type, out Counter.DataResource data))
+                {
+                    data.Count += amtTaken;
+                    Counter.resources[r.Type] = data;
+                }
+            }
+
             Vector2 point = collision.GetContact(0).point;
             Vector3 direction = body.linearVelocity.normalized;
 
@@ -123,6 +146,15 @@ public class Homer : MonoBehaviour
             {
                 b.Split(point, direction);
 
+                GameObject particles = Instantiate(oParticlesBoulder);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+            }
+
+            if (obj.TryGetComponent<Resource>(out Resource _))
+            {
                 GameObject particles = Instantiate(oParticlesBoulder);
                 particles.transform.position = point;
                 particles.transform.up = -direction;

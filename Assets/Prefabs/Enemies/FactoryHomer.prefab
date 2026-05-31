@@ -427,10 +427,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FactoryHomer
   oHomer: {fileID: 1444174421701967570, guid: e2c2cfa0efffaee4585f8444613a48f6, type: 3}
   gHomers: {fileID: 0}
+  lObstacles:
+    serializedVersion: 2
+    m_Bits: 64
   lTargets:
     serializedVersion: 2
     m_Bits: 0
   health: 0
+  maxHealth: 0
   speedRotate: 18
   velMagHomer: 0
   productionLoopSecs: 0

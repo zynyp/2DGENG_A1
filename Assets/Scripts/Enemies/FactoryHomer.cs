@@ -8,6 +8,7 @@ public class FactoryHomer : MonoBehaviour
     [SerializeField] private GameObject oHomer;
     public Transform gHomers;
 
+    [SerializeField] private LayerMask lObstacles;
     public LayerMask lTargets;
 
     public float health;
@@ -70,6 +71,9 @@ public class FactoryHomer : MonoBehaviour
 
         productionMaxSecs = productionStartSecs;
         productionCurrSecs = productionMaxSecs;
+
+        body.includeLayers = lTargets | lObstacles;
+        body.excludeLayers = Physics.AllLayers ^ body.includeLayers;
 
         Invoke(nameof(SpawnLoop), productionStartSecs);
     }

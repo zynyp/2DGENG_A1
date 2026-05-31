@@ -36,7 +36,10 @@ public class MaterialRing : MonoBehaviour
     {
         renderer = GetComponent<MeshRenderer>();
         block = new();
+    }
 
+    private void Start()
+    {
         Update();
     }
 

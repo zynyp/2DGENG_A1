@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Texture2D textureIndicator;
     [SerializeField] private Transform gIndicators;
 
-    [SerializeField] private List<Transform> gUI;
+    [SerializeField] private Transform gUI;
 
     [SerializeField] private float sizeIndicator = 0.6f;
     [SerializeField] private float distIndicator = 28.0f;
@@ -110,8 +110,7 @@ public class Player : MonoBehaviour
         mapInput.Player.Move.canceled += (ctx) => inputThrust = 0.0f;
         mapInput.Player.Shoot.started += (ctx) =>
         {
-            foreach (Transform grp in gUI)
-                if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.transform.IsChildOf(grp)) return; // exit if UI is clicked
+            if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.transform.IsChildOf(gUI)) return; // exit if UI is clicked
                
             if (BulletCount == 0) return;
             BulletCount--;

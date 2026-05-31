@@ -32,8 +32,10 @@ public class Bomb : MonoBehaviour
 
     public bool showRingRange;
 
-    public float damageVelMin;
-    public float damageVelMax;
+    public float damageMag;
+
+    [SerializeField] private float damageVelStartMin = 0.4f;
+    [SerializeField] private float damageVelStartMax = 8.0f;
 
     public float distRange;
     
@@ -64,22 +66,11 @@ public class Bomb : MonoBehaviour
 
         rendererSignal = oSignal.GetComponent<SpriteRenderer>();
         rendererOutline = oOutline.GetComponent<SpriteRenderer>();
+    }
 
-        // team = Team.ENEMY; // change this in object spawner
-
-        // lTargets = LayerMask.GetMask("Enemies", "Obstacles"); // change this in object spawner
-        // lDamagables = LayerMask.GetMask("Players"); // change this in object spawner
-
-        countdownStartSecs = 2.4f; // change this in object spawner
+    private void Start()
+    {
         countdownCurrSecs = countdownStartSecs;
-
-        // showRingRange = true; // change this in object spawner
-
-        damageVelMin = 0.2f; // change this in object spawner
-        damageVelMax = 8.0f; // change this in object spawner
-
-        distRange = 5.4f; // change this in object spawner
-
         hasExploded = false;
     }
 
@@ -162,7 +153,7 @@ public class Bomb : MonoBehaviour
             Vector2 dirToObj = diffToObj.normalized;
 
             float intensity = 1.0f - distToObj / distRange;
-            float magnitude = Mathf.Lerp(damageVelMin, damageVelMax, intensity);
+            float magnitude = Mathf.Lerp(damageVelStartMin, damageVelStartMax, intensity) * damageMag;
 
             bool isDamagable = ((1 << obj.layer) & lDamagables) != 0;
 

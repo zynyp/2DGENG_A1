@@ -82,7 +82,6 @@ public class ObjectSpawner : MonoBehaviour
     private bool isWaveOngoing;
 
     public uint WavesPassedCount { get; private set; }
-    [SerializeField] private uint nWavesPassedForBombs = 5;
 
     private uint nEnemies;
 
@@ -111,7 +110,7 @@ public class ObjectSpawner : MonoBehaviour
     private float enemyHomerVelCurr;
 
     [SerializeField] private float enemyHomerVelStart = 4.0f;
-    [SerializeField] private float enemyHomerVelIncrease = 0.5f;
+    [SerializeField] private float enemyHomerVelIncrease = 0.3f;
 
     private uint nEnemyHomers;
 
@@ -284,12 +283,9 @@ public class ObjectSpawner : MonoBehaviour
         cooldownBombMaxSecs *= cooldownBombFactor;
 
         enemyHealthCurr += enemyHealthIncrease;
+        enemyHomerVelCurr += enemyHomerVelIncrease;
 
-        if (WavesPassedCount % nRoundsEnemyHomerIncrease == 0)
-        {
-            enemyHomerVelCurr += enemyHomerVelIncrease;
-            nEnemyHomers += nEnemyHomersIncrease;
-        }
+        if (WavesPassedCount % nRoundsEnemyHomerIncrease == 0) nEnemyHomers += nEnemyHomersIncrease;
 
         enemyProductionCurr *= enemyProductionFactor;
     }

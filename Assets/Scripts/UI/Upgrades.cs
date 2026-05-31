@@ -3,80 +3,276 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 using TMPro;
 
+using Random = UnityEngine.Random;
+
 public class Upgrades : MonoBehaviour
 {
+    [Serializable]
+    private class Serializables
+    {
+        [SerializeField] protected internal Transform tRoot;
+
+        [SerializeField] protected internal Transform tCost;
+        [SerializeField] protected internal Transform tTextQuantity;
+
+        [SerializeField] protected internal uint costStart;
+        [SerializeField] protected internal uint costIncrease;
+
+        [SerializeField] protected internal Resource.TYPE typeResource;
+    }
+
+    [Serializable]
+    private class SerializablesDouble : Serializables
+    {
+        [SerializeField] protected internal Transform tCost2;
+
+        [SerializeField] protected internal uint cost2Start;
+        [SerializeField] protected internal uint cost2Increase;
+
+        [SerializeField] protected internal Resource.TYPE typeResource2;
+    }
+
+    [Serializable]
+    private class ExtendedButton<T> where T : Serializables
+    {
+        internal virtual void Setup(Upgrades upgrades, InputAction inputAction, Action cbClick, Func<string> toReadableQuantity)
+        {
+            this.u = upgrades;
+            this.toReadableQuantity = toReadableQuantity;
+
+            group = s.tRoot.GetComponent<CanvasGroup>();
+            btn = s.tRoot.GetComponent<Button>();
+
+            Image iconResource = s.tCost.GetComponentInChildren<Image>();
+
+            Texture2D texture = s.typeResource switch
+            {
+                Resource.TYPE.IRON => StoreTexture.resourceIconIron,
+                Resource.TYPE.GOLD => StoreTexture.resourceIconGold,
+                Resource.TYPE.ULTRANIUM => StoreTexture.resourceIconUltranium,
+
+                _ => StoreTexture.missing
+            };
+
+            Sprite sprite = Sprite.Create(texture, new Rect(0.0f, 0.0f, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+            iconResource.sprite = sprite;
+
+            textQuantity = s.tTextQuantity.GetComponent<TextMeshProUGUI>();
+            textCost = s.tCost.GetComponentInChildren<TextMeshProUGUI>();
+
+            EventTrigger trigger = s.tRoot.GetComponent<EventTrigger>();
+
+            costCurr = s.costStart;
+
+            posStart = s.tRoot.localPosition;
+            offsetYTarget = 0.0f;
+
+            void onClick()
+            {
+                if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
+                {
+                    if (Counter.resources.TryGetValue(s.typeResource, out Counter.DataResource data) && data.Count >= costCurr)
+                    {
+                        data.Count -= costCurr;
+                        Counter.resources[s.typeResource] = data;
+                    }
+                    else return;
+                }
+
+                costCurr += s.costIncrease;
+                cbClick();
+            }
+
+            btn.onClick.AddListener(onClick);
+
+            inputAction.started += (ctx) =>
+            {
+                if (btn.interactable) offsetYTarget = 4.0f;
+            };
+
+            inputAction.canceled += (ctx) =>
+            {
+                if (!btn.interactable) return;
+
+                offsetYTarget = 0.0f;
+                onClick();
+            };
+
+            EventTrigger.Entry entryEnter = new();
+            entryEnter.eventID = EventTriggerType.PointerEnter;
+            entryEnter.callback.AddListener((data) =>
+            {
+                if (btn.interactable) offsetYTarget = 4.0f;
+            });
+
+            EventTrigger.Entry entryExit = new();
+            entryExit.eventID = EventTriggerType.PointerExit;
+            entryExit.callback.AddListener((data) =>
+            {
+                if (data is not PointerEventData dataPointer) return;
+
+                GameObject obj = dataPointer.pointerCurrentRaycast.gameObject;
+                if (obj == null || !obj.transform.IsChildOf(s.tRoot)) offsetYTarget = 0.0f;
+            });
+
+            trigger.triggers.Add(entryEnter);
+            trigger.triggers.Add(entryExit);
+        }
+
+        internal virtual void Update()
+        {
+            if (Counter.resources.TryGetValue(s.typeResource, out Counter.DataResource data)) btn.interactable = OverlayDebug.IsEnabled && OverlayDebug.NoCosts || data.Count >= costCurr;
+
+            group.alpha = Mathf.SmoothDamp(group.alpha, btn.interactable ? u.alphaInteractable : u.alphaDisabled, ref dampVelFade, u.speedFade * Time.deltaTime);
+
+            textQuantity.text = toReadableQuantity();
+            textCost.text = costCurr.ToString();
+
+            s.tRoot.localPosition = Vector2.SmoothDamp(s.tRoot.localPosition, posStart + new Vector2(0.0f, offsetYTarget), ref dampVelPos, u.speedOffset * Time.deltaTime);
+        }
+
+        [SerializeField] protected T s;
+
+        protected CanvasGroup group;
+        protected Button btn;
+
+        protected TextMeshProUGUI textQuantity;
+        protected TextMeshProUGUI textCost;
+         
+        protected uint costCurr;
+         
+        protected Vector2 posStart;
+        protected float offsetYTarget;
+
+        protected Vector2 dampVelPos;
+
+        protected float dampVelFade;
+
+        protected Upgrades u;
+        protected Func<string> toReadableQuantity;
+    }
+
+    [Serializable]
+    private class ExtendedButtonDouble : ExtendedButton<SerializablesDouble>
+    {
+        protected TextMeshProUGUI textCost2;
+        protected uint cost2Curr;
+
+        internal override void Setup(Upgrades upgrades, InputAction inputAction, Action cbClick, Func<string> toReadableQuantity)
+        {
+            Action cbClickDouble = () =>
+            {
+                if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
+                {
+                    if (Counter.resources.TryGetValue(s.typeResource2, out Counter.DataResource data) && data.Count >= cost2Curr)
+                    {
+                        data.Count -= cost2Curr;
+                        Counter.resources[s.typeResource2] = data;
+                    }
+                    else return;
+                }
+
+                cost2Curr += s.cost2Increase;
+                cbClick();
+            };
+
+            base.Setup(upgrades, inputAction, cbClickDouble, toReadableQuantity);
+
+            textCost2 = s.tCost.GetComponentInChildren<TextMeshProUGUI>();
+            cost2Curr = s.cost2Start;
+        }
+
+        internal override void Update()
+        {
+            base.Update();
+
+            if (
+                Counter.resources.TryGetValue(s.typeResource , out Counter.DataResource data ) &&
+                Counter.resources.TryGetValue(s.typeResource2, out Counter.DataResource data2)
+            ) btn.interactable = 
+                OverlayDebug.IsEnabled && OverlayDebug.NoCosts ||
+                
+                data.Count >= costCurr &&
+                data2.Count >= cost2Curr;
+
+            textCost2.text = cost2Curr.ToString();
+        }
+    }
+
     [SerializeField] private Transform tPlayer;
     private Player player;
 
-    [SerializeField] private Transform tHeal;
-    [SerializeField] private Transform tAmmoCapacity;
-    [SerializeField] private Transform tHealthUpgrade;
+    [SerializeField] private GameObject oBomb;
+    [SerializeField] private GameObject oFactory;
 
-    [SerializeField] private Transform tQuantityHeal;
-    [SerializeField] private Transform tQuantityAmmoCapacity;
-    [SerializeField] private Transform tQuantityHealthUpgrade;
+    [SerializeField] private Transform gAllies;
 
-    [SerializeField] private Transform tCostHeal;
-    [SerializeField] private Transform tCostAmmoCapacity;
-    [SerializeField] private Transform tCostHealthUpgrade;
+    [SerializeField] private LayerMask lBombTargets;
+    [SerializeField] private LayerMask lBombDamagables;
 
-    private Button btnHeal;
-    private Button btnAmmoCapacity;
-    private Button btnHealthUpgrade;
+    [SerializeField] private LayerMask lFactoryTargets;
 
-    private CanvasGroup groupHeal;
-    private CanvasGroup groupAmmoCapacity;
-    private CanvasGroup groupHealthUpgrade;
-
-    private TextMeshProUGUI quantityHeal;
-    private TextMeshProUGUI quantityAmmoCapacity;
-    private TextMeshProUGUI quantityHealthUpgrade;
-
-    private TextMeshProUGUI costHeal;
-    private TextMeshProUGUI costAmmoCapacity;
-    private TextMeshProUGUI costHealthUpgrade;
-
-    private EventTrigger triggerHeal;
-    private EventTrigger triggerAmmoCapacity;
-    private EventTrigger triggerHealthUpgrade;
+    [SerializeField] private ExtendedButton<Serializables> btnHeal;
+    [SerializeField] private ExtendedButton<Serializables> btnAmmoCapacity;
+    [SerializeField] private ExtendedButton<Serializables> btnHealthUpgrade;
+                                           
+    [SerializeField] private ExtendedButton<Serializables> btnBombPower;
+    [SerializeField] private ExtendedButton<Serializables> btnBombCountdown;
+    [SerializeField] private ExtendedButton<Serializables> btnFactoryProduction;
+                                           
+    [SerializeField] private ExtendedButton<Serializables> btnBomb;
+    [SerializeField] private ExtendedButtonDouble btnFactory;
 
     [SerializeField] private float amtHealIncrease = 0.4f;
     [SerializeField] private uint amtAmmoCapacityIncrease = 2;
     [SerializeField] private float amtHealthUpgradeIncrease = 6.0f;
 
-    private uint costHealCurr;
-    private uint costAmmoCapacityCurr;
-    private uint costHealthUpgradeCurr;
+    private float magBombDamage;
 
-    [SerializeField] private uint costHealStart = 20;
-    [SerializeField] private uint costAmmoCapacityStart = 30;
-    [SerializeField] private uint costHealthUpgradeStart = 24;
+    [SerializeField] private float magBombDamageStart = 1.0f;
+    [SerializeField] private float magBombDamageIncrease = 0.12f;
 
-    [SerializeField] private uint costHealIncrease = 12;
-    [SerializeField] private uint costAmmoCapacityIncrease = 20;
-    [SerializeField] private uint costHealthUpgradeIncrease = 16;
+    private float countdownBombSecs;
+    [SerializeField] private float countdownBombStartSecs = 2.4f;
+    [SerializeField] private float countdownBombFactor = 0.88f;
 
-    private float offsetYTargetHeal;
-    private float offsetYTargetAmmoCapacity;
-    private float offsetYTargetHealthUpgrade;
+    private float distBombRange;
 
-    private Vector2 velRelHeal;
-    private Vector2 velRelAmmoCapacity;
-    private Vector2 velRelHealthUpgrade;
+    [SerializeField] private float distBombRangeStart = 5.4f;
+    [SerializeField] private float distBombRangeFactor = 1.16f;
 
-    private Vector2 posStartHeal;
-    private Vector2 posStartAmmoCapacity;
-    private Vector2 posStartHealthUpgrade;
+    private float factoryHealth;
 
-    private float velRelFadeHeal;
-    private float velRelFadeAmmoCapacity;
-    private float velRelFadeHealthUpgrade;
+    [SerializeField] private float factoryHealthStart = 12.0f;
+    [SerializeField] private float factoryHealthIncrease = 1.0f;
+
+    private float homerSpeed;
+
+    [SerializeField] private float homerSpeedStart = 4.0f;
+    [SerializeField] private float homerSpeedIncrease = 0.3f;
+
+    private uint nHomersFactory;
+
+    [SerializeField] private uint nHomersFactoryStart = 2;
+    [SerializeField] private uint nHomersFactoryIncrease = 1;
+
+    private float factoryProductionSecs;
+
+    [SerializeField] private float factoryProductionStartSecs = 30.0f;
+    [SerializeField] private float factoryProductionFactor = 0.9f;
+
+    private uint nFactoryUpgrades;
+    [SerializeField] private uint nUpgradesHomerIncrease = 3;
 
     [SerializeField] private float speedOffset = 12.0f;
     [SerializeField] private float speedFade = 6.0f;
+
+    [SerializeField] private float alphaInteractable = 0.9f;
+    [SerializeField] private float alphaDisabled = 0.4f;
 
     private InputMap inputMap;
 
@@ -84,191 +280,105 @@ public class Upgrades : MonoBehaviour
     {
         player = tPlayer.GetComponent<Player>();
 
-        btnHeal = tHeal.GetComponent<Button>();
-        btnAmmoCapacity = tAmmoCapacity.GetComponent<Button>();
-        btnHealthUpgrade = tHealthUpgrade.GetComponent<Button>();
-
-        groupHeal = tHeal.GetComponent<CanvasGroup>();
-        groupAmmoCapacity = tAmmoCapacity.GetComponent<CanvasGroup>();
-        groupHealthUpgrade = tHealthUpgrade.GetComponent<CanvasGroup>();
-
-        quantityHeal = tQuantityHeal.GetComponent<TextMeshProUGUI>();
-        quantityAmmoCapacity = tQuantityAmmoCapacity.GetComponent<TextMeshProUGUI>();
-        quantityHealthUpgrade = tQuantityHealthUpgrade.GetComponent<TextMeshProUGUI>();
-
-        costHeal = tCostHeal.GetComponentInChildren<TextMeshProUGUI>();
-        costAmmoCapacity = tCostAmmoCapacity.GetComponentInChildren<TextMeshProUGUI>();
-        costHealthUpgrade = tCostHealthUpgrade.GetComponentInChildren<TextMeshProUGUI>();
-        
-        triggerHeal = tHeal.GetComponent<EventTrigger>();
-        triggerAmmoCapacity = tAmmoCapacity.GetComponent<EventTrigger>();
-        triggerHealthUpgrade = tHealthUpgrade.GetComponent<EventTrigger>();
-
-        costHealCurr = costHealStart;
-        costAmmoCapacityCurr = costAmmoCapacityStart;
-        costHealthUpgradeCurr = costHealthUpgradeStart;
-
-        offsetYTargetHeal = 0.0f;
-        offsetYTargetAmmoCapacity = 0.0f;
-        offsetYTargetHealthUpgrade = 0.0f;
-
-        velRelHeal = Vector2.zero;
-        velRelAmmoCapacity = Vector2.zero;
-        velRelHealthUpgrade = Vector2.zero;
-
-        posStartHeal = tHeal.localPosition;
-        posStartAmmoCapacity = tAmmoCapacity.localPosition;
-        posStartHealthUpgrade = tHealthUpgrade.localPosition;
-
         inputMap = new InputMap();
 
-        void onHealClick()
+        countdownBombSecs = countdownBombStartSecs;
+
+        magBombDamage = magBombDamageStart;
+        distBombRange = distBombRangeStart;
+
+        nFactoryUpgrades = 0;
+
+        factoryHealth = factoryHealthStart;
+
+        homerSpeed = homerSpeedStart;
+        nHomersFactory = nHomersFactoryStart;
+
+        factoryProductionSecs = factoryProductionStartSecs;
+
+        btnHeal.Setup(this, inputMap.Upgrades.Heal, () => player.amtHealPerSecs += amtHealIncrease, () => $"{Math.Round(player.amtHealPerSecs / player.MaxHealth * 100.0f, 1)}%/s");
+        btnAmmoCapacity.Setup(this, inputMap.Upgrades.AmmoCapacity, () =>
         {
-            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
-            {
-                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costHealCurr)
-                {
-                    data.Count -= costHealCurr;
-                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
-                }
-                else return;
-            }
-
-            player.amtHealPerSecs += amtHealIncrease;
-            costHealCurr += costHealIncrease;
-        }
-
-        btnHeal.onClick.AddListener(onHealClick);
-        inputMap.Upgrades.Heal.started += (ctx) =>
-        {
-            if (btnHeal.interactable) offsetYTargetHeal = 4.0f;
-        };
-
-        inputMap.Upgrades.Heal.canceled += (ctx) =>
-        {
-            if (!btnHeal.interactable) return;
-            
-            offsetYTargetHeal = 0.0f;
-            onHealClick();
-        };
-
-        EventTrigger.Entry entryEnterHeal = new();
-        entryEnterHeal.eventID = EventTriggerType.PointerEnter;
-        entryEnterHeal.callback.AddListener((data) =>
-        {
-            if (btnHeal.interactable) offsetYTargetHeal = 4.0f;
-        });
-
-        EventTrigger.Entry entryExitHeal = new();
-        entryExitHeal.eventID = EventTriggerType.PointerExit;
-        entryExitHeal.callback.AddListener((data) =>
-        {
-            GameObject obj = ((PointerEventData)data).pointerCurrentRaycast.gameObject;
-            if (obj == null || !obj.transform.IsChildOf(tHeal)) offsetYTargetHeal = 0.0f;
-        });
-
-        triggerHeal.triggers.Add(entryEnterHeal);
-        triggerHeal.triggers.Add(entryExitHeal);
-
-        void onAmmoCapacityClick()
-        {
-            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
-            {
-                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costAmmoCapacityCurr)
-                {
-                    data.Count -= costAmmoCapacityCurr;
-                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
-                }
-                else return;
-            }
-
             player.MaxBullets += amtAmmoCapacityIncrease;
             player.BulletCount += amtAmmoCapacityIncrease;
+        }, () => $"{player.MaxBullets} bullets");
 
-            costAmmoCapacityCurr += costAmmoCapacityIncrease;
-        }
-
-        btnAmmoCapacity.onClick.AddListener(onAmmoCapacityClick);
-        inputMap.Upgrades.AmmoCapacity.started += (ctx) =>
+        btnHealthUpgrade.Setup(this, inputMap.Upgrades.HealthUpgrade, () =>
         {
-            if (btnAmmoCapacity.interactable) offsetYTargetAmmoCapacity = 4.0f;
-        };
-
-        inputMap.Upgrades.AmmoCapacity.canceled += (ctx) =>
-        {
-            if (!btnAmmoCapacity.interactable) return;
-
-            offsetYTargetAmmoCapacity = 0.0f;
-            onAmmoCapacityClick();
-        };
-
-        EventTrigger.Entry entryEnterAmmoCapacity = new();
-        entryEnterAmmoCapacity.eventID = EventTriggerType.PointerEnter;
-        entryEnterAmmoCapacity.callback.AddListener((data) =>
-        {
-            if (btnAmmoCapacity.interactable) offsetYTargetAmmoCapacity = 4.0f;
-        });
-
-        EventTrigger.Entry entryExitAmmoCapacity = new();
-        entryExitAmmoCapacity.eventID = EventTriggerType.PointerExit;
-        entryExitAmmoCapacity.callback.AddListener((data) =>
-        {
-            GameObject obj = ((PointerEventData)data).pointerCurrentRaycast.gameObject;
-            if (obj == null || !obj.transform.IsChildOf(tAmmoCapacity)) offsetYTargetAmmoCapacity = 0.0f;
-        });
-
-        triggerAmmoCapacity.triggers.Add(entryEnterAmmoCapacity);
-        triggerAmmoCapacity.triggers.Add(entryExitAmmoCapacity);
-
-        void onHealthUpgradeClick()
-        {
-            if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
-            {
-                if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data) && data.Count >= costHealthUpgradeCurr)
-                {
-                    data.Count -= costHealthUpgradeCurr;
-                    Counter.resources[Resource.TYPE.ULTRANIUM] = data;
-                }
-                else return;
-            }
-
             player.MaxHealth += amtHealthUpgradeIncrease;
             player.Health += amtHealthUpgradeIncrease;
+        }, () => $"{player.MaxHealth} pts");
 
-            costHealthUpgradeCurr += costHealthUpgradeIncrease;
-        }
-
-        btnHealthUpgrade.onClick.AddListener(onHealthUpgradeClick);
-        inputMap.Upgrades.HealthUpgrade.started += (ctx) =>
+        btnBombPower.Setup(this, inputMap.Upgrades.BombPower, () =>
         {
-            if (btnHealthUpgrade.interactable) offsetYTargetHealthUpgrade = 4.0f;
-        };
-
-        inputMap.Upgrades.HealthUpgrade.canceled += (ctx) =>
+            magBombDamage += magBombDamageIncrease;
+            distBombRange *= distBombRangeFactor;
+        }, () => $"x{Math.Round(magBombDamage, 1)}");
+        
+        btnBombCountdown.Setup(this, inputMap.Upgrades.BombCountdown, () => countdownBombSecs *= countdownBombFactor, () => $"{Math.Round(countdownBombSecs, 2)}s");
+        btnFactoryProduction.Setup(this, inputMap.Upgrades.FactoryProduction, () =>
         {
-            if (!btnHealthUpgrade.interactable) return;
+            nFactoryUpgrades++;
 
-            offsetYTargetHealthUpgrade = 0.0f;
-            onHealthUpgradeClick();
-        };
+            factoryHealth += factoryHealthIncrease;
 
-        EventTrigger.Entry entryEnterHealthUpgrade = new();
-        entryEnterHealthUpgrade.eventID = EventTriggerType.PointerEnter;
-        entryEnterHealthUpgrade.callback.AddListener((data) =>
+            homerSpeed += homerSpeedIncrease;
+            if (nFactoryUpgrades % nUpgradesHomerIncrease == 0) nHomersFactory += nHomersFactoryIncrease;
+
+            factoryProductionSecs *= factoryProductionFactor;
+        }, () => $"{Math.Round(factoryProductionSecs, 1)}s");
+
+        btnBomb.Setup(this, inputMap.Upgrades.Bomb, () =>
         {
-            if (btnHealthUpgrade.interactable) offsetYTargetHealthUpgrade = 4.0f;
-        });
+            GameObject bomb = Instantiate(oBomb, gAllies);
+            bomb.transform.SetPositionAndRotation(
+                player.transform.position,
+                Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f))
+            );
 
-        EventTrigger.Entry entryExitHealthUpgrade = new();
-        entryExitHealthUpgrade.eventID = EventTriggerType.PointerExit;
-        entryExitHealthUpgrade.callback.AddListener((data) =>
+            if (bomb.TryGetComponent<Bomb>(out Bomb b))
+            {
+                b.team = Team.PLAYER;
+
+                b.lTargets = lBombTargets;
+                b.lDamagables = lBombDamagables;
+
+                b.countdownStartSecs = countdownBombSecs;
+
+                b.showRingRange = true;
+
+                b.damageMag = magBombDamage;
+                b.distRange = distBombRange;
+            }
+
+            bomb.SetActive(true);
+        }, () => "");
+
+        btnFactory.Setup(this, inputMap.Upgrades.Factory, () =>
         {
-            GameObject obj = ((PointerEventData)data).pointerCurrentRaycast.gameObject;
-            if (obj == null || !obj.transform.IsChildOf(tHealthUpgrade)) offsetYTargetHealthUpgrade = 0.0f;
-        });
+            GameObject factory = Instantiate(oFactory, gAllies);
+            factory.transform.SetPositionAndRotation(
+                player.transform.position,
+                Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f))
+            );
 
-        triggerHealthUpgrade.triggers.Add(entryEnterHealthUpgrade);
-        triggerHealthUpgrade.triggers.Add(entryExitHealthUpgrade);
+            if (factory.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+            {
+                f.team = Team.PLAYER;
+
+                f.gHomers = gAllies;
+                f.lTargets = lFactoryTargets;
+
+                f.maxHealth = factoryHealth;
+
+                f.velMagHomer = homerSpeed;
+                f.nHomers = nHomersFactory;
+
+                f.productionLoopSecs = factoryProductionSecs;
+            }
+
+            factory.SetActive(true);
+        }, () => "");
     }
 
     private void OnEnable()
@@ -283,29 +393,15 @@ public class Upgrades : MonoBehaviour
 
     private void Update()
     {
-        if (Counter.resources.TryGetValue(Resource.TYPE.ULTRANIUM, out Counter.DataResource data))
-        {
-            bool isInDebugMode = OverlayDebug.IsEnabled && OverlayDebug.NoCosts;
+        btnHeal.Update();
+        btnAmmoCapacity.Update();
+        btnHealthUpgrade.Update();
 
-            btnHeal.interactable = isInDebugMode || data.Count >= costHealCurr;
-            btnAmmoCapacity.interactable = isInDebugMode || data.Count >= costAmmoCapacityCurr;
-            btnHealthUpgrade.interactable = isInDebugMode || data.Count >= costHealthUpgradeCurr;
-        }
+        btnBombPower.Update();
+        btnBombCountdown.Update();
+        btnFactoryProduction.Update();
 
-        groupHeal.alpha = Mathf.SmoothDamp(groupHeal.alpha, btnHeal.interactable ? 0.9f : 0.4f, ref velRelFadeHeal, speedFade * Time.deltaTime);
-        groupAmmoCapacity.alpha = Mathf.SmoothDamp(groupAmmoCapacity.alpha, btnAmmoCapacity.interactable ? 0.9f : 0.4f, ref velRelFadeAmmoCapacity, speedFade * Time.deltaTime);
-        groupHealthUpgrade.alpha = Mathf.SmoothDamp(groupHealthUpgrade.alpha, btnHealthUpgrade.interactable ? 0.9f : 0.4f, ref velRelFadeHealthUpgrade, speedFade * Time.deltaTime);
-
-        quantityHeal.text = $"{Math.Round(player.amtHealPerSecs / player.MaxHealth * 100.0f, 1)}%/s";
-        quantityAmmoCapacity.text = $"{player.MaxBullets} bullets";
-        quantityHealthUpgrade.text = $"{player.MaxHealth} pts";
-        
-        costHeal.text = costHealCurr.ToString();
-        costAmmoCapacity.text = costAmmoCapacityCurr.ToString();
-        costHealthUpgrade.text = costHealthUpgradeCurr.ToString();
-
-        tHeal.localPosition = Vector2.SmoothDamp(tHeal.localPosition, posStartHeal + new Vector2(0.0f, offsetYTargetHeal), ref velRelHeal, speedOffset * Time.deltaTime);
-        tAmmoCapacity.localPosition = Vector2.SmoothDamp(tAmmoCapacity.localPosition, posStartAmmoCapacity + new Vector2(0.0f, offsetYTargetAmmoCapacity), ref velRelAmmoCapacity, speedOffset * Time.deltaTime);
-        tHealthUpgrade.localPosition = Vector2.SmoothDamp(tHealthUpgrade.localPosition, posStartHealthUpgrade + new Vector2(0.0f, offsetYTargetHealthUpgrade), ref velRelHealthUpgrade, speedOffset * Time.deltaTime);
+        btnBomb.Update();
+        btnFactory.Update();
     }
 }

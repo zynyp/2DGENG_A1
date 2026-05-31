@@ -181,54 +181,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             ]
         },
         {
-            ""name"": ""Purchases"",
-            ""id"": ""0b5d3ed7-d43c-490e-a4f0-781363746796"",
-            ""actions"": [
-                {
-                    ""name"": ""Bomb"",
-                    ""type"": ""Button"",
-                    ""id"": ""57a18d24-5d0d-4834-9614-b502d1eaccb9"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Factory"",
-                    ""type"": ""Button"",
-                    ""id"": ""b983d83d-832d-4334-b05d-08400920dc61"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                }
-            ],
-            ""bindings"": [
-                {
-                    ""name"": """",
-                    ""id"": ""98e83d57-3841-436b-b9bf-8e500603582a"",
-                    ""path"": ""<Keyboard>/r"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Bomb"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""4779e70c-f643-4231-b59b-0709c483fe7a"",
-                    ""path"": ""<Keyboard>/f"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard And Mouse"",
-                    ""action"": ""Factory"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                }
-            ]
-        },
-        {
             ""name"": ""Upgrades"",
             ""id"": ""55ada2b6-e0a8-4164-b465-aba0ec0a3c46"",
             ""actions"": [
@@ -258,6 +210,51 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""BombPower"",
+                    ""type"": ""Button"",
+                    ""id"": ""4f83f98e-1f4b-40cf-96c2-d72d5bec5f60"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""BombCountdown"",
+                    ""type"": ""Button"",
+                    ""id"": ""8e181e5f-9e68-4785-a200-cc60125729eb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FactoryProduction"",
+                    ""type"": ""Button"",
+                    ""id"": ""f26debda-3cc4-4e25-b25b-af498033c35c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Bomb"",
+                    ""type"": ""Button"",
+                    ""id"": ""f99f3d66-a6d2-4038-8ef0-21bda9540c75"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Factory"",
+                    ""type"": ""Button"",
+                    ""id"": ""1beb4b9a-b0a8-4696-a4b2-7264cfce9c4e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -269,6 +266,28 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
                     ""action"": ""Heal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d7615b37-7f58-47f5-868d-9260ba81beff"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""Factory"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""133b3ea6-71f0-4705-a2f7-907e4efe615e"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""Bomb"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -291,6 +310,39 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
                     ""action"": ""HealthUpgrade"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cb71905f-48f1-487c-a5da-3c9972df49a9"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""BombPower"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""35018ea7-f874-485d-9122-43eebc03bac3"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""BombCountdown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2768f955-131a-4ce6-b513-ed2fee519995"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""FactoryProduction"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -436,15 +488,16 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_Shoot = m_Player.FindAction("Shoot", throwIfNotFound: true);
-        // Purchases
-        m_Purchases = asset.FindActionMap("Purchases", throwIfNotFound: true);
-        m_Purchases_Bomb = m_Purchases.FindAction("Bomb", throwIfNotFound: true);
-        m_Purchases_Factory = m_Purchases.FindAction("Factory", throwIfNotFound: true);
         // Upgrades
         m_Upgrades = asset.FindActionMap("Upgrades", throwIfNotFound: true);
         m_Upgrades_Heal = m_Upgrades.FindAction("Heal", throwIfNotFound: true);
         m_Upgrades_AmmoCapacity = m_Upgrades.FindAction("AmmoCapacity", throwIfNotFound: true);
         m_Upgrades_HealthUpgrade = m_Upgrades.FindAction("HealthUpgrade", throwIfNotFound: true);
+        m_Upgrades_BombPower = m_Upgrades.FindAction("BombPower", throwIfNotFound: true);
+        m_Upgrades_BombCountdown = m_Upgrades.FindAction("BombCountdown", throwIfNotFound: true);
+        m_Upgrades_FactoryProduction = m_Upgrades.FindAction("FactoryProduction", throwIfNotFound: true);
+        m_Upgrades_Bomb = m_Upgrades.FindAction("Bomb", throwIfNotFound: true);
+        m_Upgrades_Factory = m_Upgrades.FindAction("Factory", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_Z = m_Debug.FindAction("Z", throwIfNotFound: true);
@@ -459,7 +512,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     ~@InputMap()
     {
         UnityEngine.Debug.Assert(!m_Player.enabled, "This will cause a leak and performance issues, InputMap.Player.Disable() has not been called.");
-        UnityEngine.Debug.Assert(!m_Purchases.enabled, "This will cause a leak and performance issues, InputMap.Purchases.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_Upgrades.enabled, "This will cause a leak and performance issues, InputMap.Upgrades.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_Debug.enabled, "This will cause a leak and performance issues, InputMap.Debug.Disable() has not been called.");
         UnityEngine.Debug.Assert(!m_Misc.enabled, "This will cause a leak and performance issues, InputMap.Misc.Disable() has not been called.");
@@ -642,119 +694,17 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     /// </summary>
     public PlayerActions @Player => new PlayerActions(this);
 
-    // Purchases
-    private readonly InputActionMap m_Purchases;
-    private List<IPurchasesActions> m_PurchasesActionsCallbackInterfaces = new List<IPurchasesActions>();
-    private readonly InputAction m_Purchases_Bomb;
-    private readonly InputAction m_Purchases_Factory;
-    /// <summary>
-    /// Provides access to input actions defined in input action map "Purchases".
-    /// </summary>
-    public struct PurchasesActions
-    {
-        private @InputMap m_Wrapper;
-
-        /// <summary>
-        /// Construct a new instance of the input action map wrapper class.
-        /// </summary>
-        public PurchasesActions(@InputMap wrapper) { m_Wrapper = wrapper; }
-        /// <summary>
-        /// Provides access to the underlying input action "Purchases/Bomb".
-        /// </summary>
-        public InputAction @Bomb => m_Wrapper.m_Purchases_Bomb;
-        /// <summary>
-        /// Provides access to the underlying input action "Purchases/Factory".
-        /// </summary>
-        public InputAction @Factory => m_Wrapper.m_Purchases_Factory;
-        /// <summary>
-        /// Provides access to the underlying input action map instance.
-        /// </summary>
-        public InputActionMap Get() { return m_Wrapper.m_Purchases; }
-        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
-        public void Enable() { Get().Enable(); }
-        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
-        public void Disable() { Get().Disable(); }
-        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
-        public bool enabled => Get().enabled;
-        /// <summary>
-        /// Implicitly converts an <see ref="PurchasesActions" /> to an <see ref="InputActionMap" /> instance.
-        /// </summary>
-        public static implicit operator InputActionMap(PurchasesActions set) { return set.Get(); }
-        /// <summary>
-        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
-        /// </summary>
-        /// <param name="instance">Callback instance.</param>
-        /// <remarks>
-        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
-        /// </remarks>
-        /// <seealso cref="PurchasesActions" />
-        public void AddCallbacks(IPurchasesActions instance)
-        {
-            if (instance == null || m_Wrapper.m_PurchasesActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_PurchasesActionsCallbackInterfaces.Add(instance);
-            @Bomb.started += instance.OnBomb;
-            @Bomb.performed += instance.OnBomb;
-            @Bomb.canceled += instance.OnBomb;
-            @Factory.started += instance.OnFactory;
-            @Factory.performed += instance.OnFactory;
-            @Factory.canceled += instance.OnFactory;
-        }
-
-        /// <summary>
-        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
-        /// </summary>
-        /// <remarks>
-        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
-        /// </remarks>
-        /// <seealso cref="PurchasesActions" />
-        private void UnregisterCallbacks(IPurchasesActions instance)
-        {
-            @Bomb.started -= instance.OnBomb;
-            @Bomb.performed -= instance.OnBomb;
-            @Bomb.canceled -= instance.OnBomb;
-            @Factory.started -= instance.OnFactory;
-            @Factory.performed -= instance.OnFactory;
-            @Factory.canceled -= instance.OnFactory;
-        }
-
-        /// <summary>
-        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="PurchasesActions.UnregisterCallbacks(IPurchasesActions)" />.
-        /// </summary>
-        /// <seealso cref="PurchasesActions.UnregisterCallbacks(IPurchasesActions)" />
-        public void RemoveCallbacks(IPurchasesActions instance)
-        {
-            if (m_Wrapper.m_PurchasesActionsCallbackInterfaces.Remove(instance))
-                UnregisterCallbacks(instance);
-        }
-
-        /// <summary>
-        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
-        /// </summary>
-        /// <remarks>
-        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
-        /// </remarks>
-        /// <seealso cref="PurchasesActions.AddCallbacks(IPurchasesActions)" />
-        /// <seealso cref="PurchasesActions.RemoveCallbacks(IPurchasesActions)" />
-        /// <seealso cref="PurchasesActions.UnregisterCallbacks(IPurchasesActions)" />
-        public void SetCallbacks(IPurchasesActions instance)
-        {
-            foreach (var item in m_Wrapper.m_PurchasesActionsCallbackInterfaces)
-                UnregisterCallbacks(item);
-            m_Wrapper.m_PurchasesActionsCallbackInterfaces.Clear();
-            AddCallbacks(instance);
-        }
-    }
-    /// <summary>
-    /// Provides a new <see cref="PurchasesActions" /> instance referencing this action map.
-    /// </summary>
-    public PurchasesActions @Purchases => new PurchasesActions(this);
-
     // Upgrades
     private readonly InputActionMap m_Upgrades;
     private List<IUpgradesActions> m_UpgradesActionsCallbackInterfaces = new List<IUpgradesActions>();
     private readonly InputAction m_Upgrades_Heal;
     private readonly InputAction m_Upgrades_AmmoCapacity;
     private readonly InputAction m_Upgrades_HealthUpgrade;
+    private readonly InputAction m_Upgrades_BombPower;
+    private readonly InputAction m_Upgrades_BombCountdown;
+    private readonly InputAction m_Upgrades_FactoryProduction;
+    private readonly InputAction m_Upgrades_Bomb;
+    private readonly InputAction m_Upgrades_Factory;
     /// <summary>
     /// Provides access to input actions defined in input action map "Upgrades".
     /// </summary>
@@ -778,6 +728,26 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Upgrades/HealthUpgrade".
         /// </summary>
         public InputAction @HealthUpgrade => m_Wrapper.m_Upgrades_HealthUpgrade;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/BombPower".
+        /// </summary>
+        public InputAction @BombPower => m_Wrapper.m_Upgrades_BombPower;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/BombCountdown".
+        /// </summary>
+        public InputAction @BombCountdown => m_Wrapper.m_Upgrades_BombCountdown;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/FactoryProduction".
+        /// </summary>
+        public InputAction @FactoryProduction => m_Wrapper.m_Upgrades_FactoryProduction;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/Bomb".
+        /// </summary>
+        public InputAction @Bomb => m_Wrapper.m_Upgrades_Bomb;
+        /// <summary>
+        /// Provides access to the underlying input action "Upgrades/Factory".
+        /// </summary>
+        public InputAction @Factory => m_Wrapper.m_Upgrades_Factory;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -813,6 +783,21 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @HealthUpgrade.started += instance.OnHealthUpgrade;
             @HealthUpgrade.performed += instance.OnHealthUpgrade;
             @HealthUpgrade.canceled += instance.OnHealthUpgrade;
+            @BombPower.started += instance.OnBombPower;
+            @BombPower.performed += instance.OnBombPower;
+            @BombPower.canceled += instance.OnBombPower;
+            @BombCountdown.started += instance.OnBombCountdown;
+            @BombCountdown.performed += instance.OnBombCountdown;
+            @BombCountdown.canceled += instance.OnBombCountdown;
+            @FactoryProduction.started += instance.OnFactoryProduction;
+            @FactoryProduction.performed += instance.OnFactoryProduction;
+            @FactoryProduction.canceled += instance.OnFactoryProduction;
+            @Bomb.started += instance.OnBomb;
+            @Bomb.performed += instance.OnBomb;
+            @Bomb.canceled += instance.OnBomb;
+            @Factory.started += instance.OnFactory;
+            @Factory.performed += instance.OnFactory;
+            @Factory.canceled += instance.OnFactory;
         }
 
         /// <summary>
@@ -833,6 +818,21 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @HealthUpgrade.started -= instance.OnHealthUpgrade;
             @HealthUpgrade.performed -= instance.OnHealthUpgrade;
             @HealthUpgrade.canceled -= instance.OnHealthUpgrade;
+            @BombPower.started -= instance.OnBombPower;
+            @BombPower.performed -= instance.OnBombPower;
+            @BombPower.canceled -= instance.OnBombPower;
+            @BombCountdown.started -= instance.OnBombCountdown;
+            @BombCountdown.performed -= instance.OnBombCountdown;
+            @BombCountdown.canceled -= instance.OnBombCountdown;
+            @FactoryProduction.started -= instance.OnFactoryProduction;
+            @FactoryProduction.performed -= instance.OnFactoryProduction;
+            @FactoryProduction.canceled -= instance.OnFactoryProduction;
+            @Bomb.started -= instance.OnBomb;
+            @Bomb.performed -= instance.OnBomb;
+            @Bomb.canceled -= instance.OnBomb;
+            @Factory.started -= instance.OnFactory;
+            @Factory.performed -= instance.OnFactory;
+            @Factory.canceled -= instance.OnFactory;
         }
 
         /// <summary>
@@ -1127,28 +1127,6 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         void OnShoot(InputAction.CallbackContext context);
     }
     /// <summary>
-    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Purchases" which allows adding and removing callbacks.
-    /// </summary>
-    /// <seealso cref="PurchasesActions.AddCallbacks(IPurchasesActions)" />
-    /// <seealso cref="PurchasesActions.RemoveCallbacks(IPurchasesActions)" />
-    public interface IPurchasesActions
-    {
-        /// <summary>
-        /// Method invoked when associated input action "Bomb" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnBomb(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Factory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnFactory(InputAction.CallbackContext context);
-    }
-    /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Upgrades" which allows adding and removing callbacks.
     /// </summary>
     /// <seealso cref="UpgradesActions.AddCallbacks(IUpgradesActions)" />
@@ -1176,6 +1154,41 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnHealthUpgrade(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "BombPower" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBombPower(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "BombCountdown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBombCountdown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "FactoryProduction" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFactoryProduction(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Bomb" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBomb(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Factory" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFactory(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Debug" which allows adding and removing callbacks.
