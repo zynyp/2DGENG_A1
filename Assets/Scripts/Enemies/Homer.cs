@@ -31,7 +31,6 @@ public class Homer : MonoBehaviour
     private Image ringCooldown;
 
     private Vector2 relVelDirection;
-    private float relVelMag;
 
     private Rigidbody2D body;
     private new SpriteRenderer renderer;
@@ -129,7 +128,7 @@ public class Homer : MonoBehaviour
             Destroy(this.gameObject);
 
             bool isResource = obj.TryGetComponent<Resource>(out Resource r);
-            if (isResource)
+            if (isResource && team == Team.PLAYER)
             {
                 uint amtTaken = r.TakeResource();
                 if (Counter.resources.TryGetValue(r.Type, out Counter.DataResource data))
