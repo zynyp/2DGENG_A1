@@ -151,6 +151,8 @@ public class FactoryHomer : MonoBehaviour
             Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f))
         );
 
+        homer.layer = gameObject.layer;
+
         if (homer.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) 
         {
             body.linearVelocity = direction * velMagProduceFromCenter;

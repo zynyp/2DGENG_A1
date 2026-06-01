@@ -216,6 +216,8 @@ public class Upgrades : MonoBehaviour
 
     [SerializeField] private LayerMask lFactoryTargets;
 
+    [SerializeField] private LayerMask lPlayer;
+
     [SerializeField] private ExtendedButton<Serializables> btnHeal;
     [SerializeField] private ExtendedButton<Serializables> btnAmmoCapacity;
     [SerializeField] private ExtendedButton<Serializables> btnHealthUpgrade;
@@ -361,6 +363,8 @@ public class Upgrades : MonoBehaviour
                 player.transform.position,
                 Quaternion.Euler(0.0f, 0.0f, Random.Range(-180.0f, 180.0f))
             );
+
+            factory.layer = (int)Mathf.Log(lPlayer.value, 2);
 
             if (factory.TryGetComponent<FactoryHomer>(out FactoryHomer f))
             {

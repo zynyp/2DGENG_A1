@@ -9683,6 +9683,9 @@ MonoBehaviour:
   gBoulder: {fileID: 889467351}
   gResource: {fileID: 121315635}
   gEnemy: {fileID: 1400111145}
+  lEnemy:
+    serializedVersion: 2
+    m_Bits: 128
   origin: {fileID: 1387423632}
   oWaveBounds: {fileID: 6153024663549608514}
   oWaveText: {fileID: 1236693631}
@@ -10601,6 +10604,9 @@ MonoBehaviour:
   lFactoryTargets:
     serializedVersion: 2
     m_Bits: 128
+  lPlayer:
+    serializedVersion: 2
+    m_Bits: 256
   btnHeal:
     s:
       tRoot: {fileID: 2120649723}

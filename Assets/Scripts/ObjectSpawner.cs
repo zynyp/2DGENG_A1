@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-
 using UnityEngine;
-
-using Random = UnityEngine.Random;
 
 public class ObjectSpawner : MonoBehaviour
 {
@@ -19,6 +14,8 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private Transform gResource;
 
     [SerializeField] private Transform gEnemy;
+
+    [SerializeField] private LayerMask lEnemy;
 
     [SerializeField] private Transform origin;
 
@@ -240,6 +237,8 @@ public class ObjectSpawner : MonoBehaviour
 
             float distFromPlayer = Random.Range(boulderSpawnRadiusMin, waveBounds.distMax);
             enemy.transform.position = origin.position + ComputeRandomDirection(distFromPlayer);
+
+            enemy.layer = (int)Mathf.Log(lEnemy.value, 2);
 
             if (enemy.TryGetComponent<Rigidbody2D>(out Rigidbody2D body))
             {
