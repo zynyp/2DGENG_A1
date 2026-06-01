@@ -449,6 +449,7 @@ MonoBehaviour:
   oBase: {fileID: 3568478855318986418}
   team: 0
   oParticlesDestroy: {fileID: 1618155604784867725, guid: 3013204e71945424c86690f2c69ff30c, type: 3}
+  clipExplosion: {fileID: 8300000, guid: 03c6df394e9fc634ab0c5a0bb529c985, type: 3}
   timeBetweenDamageSecs: 0.6
   speedReduce: 20
   distFade: 0.9

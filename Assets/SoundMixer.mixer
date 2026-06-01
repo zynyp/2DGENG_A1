@@ -67,6 +67,8 @@ AudioMixerController:
     name: VolumeBackground
   - guid: 9740ca663f3214145ad07918b0ec471e
     name: VolumeEffects
+  - guid: 7fc38d6966c7605488b2fa42122d23ba
+    name: Pitch
   m_AudioMixerGroupViews:
   - guids:
     - ecb35ec254ce7814c9901d8f6e00b14a

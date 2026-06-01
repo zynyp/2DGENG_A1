@@ -152,6 +152,8 @@ public class Homer : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
+
+                SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
             }
 
             if (obj.TryGetComponent<Resource>(out Resource _))
@@ -161,6 +163,8 @@ public class Homer : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
+
+                SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
             }
 
             if (obj.TryGetComponent<Player>(out Player _))
@@ -170,6 +174,8 @@ public class Homer : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
+
+                SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
             }
 
             if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
@@ -179,6 +185,8 @@ public class Homer : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
+
+                SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
             }
 
             if (obj.TryGetComponent<Homer>(out Homer h))
@@ -189,8 +197,6 @@ public class Homer : MonoBehaviour
 
                 particles.SetActive(true);
             }
-
-            SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
         }
     }
 }
