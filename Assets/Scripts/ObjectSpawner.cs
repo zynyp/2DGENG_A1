@@ -233,7 +233,7 @@ public class ObjectSpawner : MonoBehaviour
         waveText.nEnemies = nEnemies;
         waveText.Show();
 
-        SoundContainer.PlayFollow(clipWaveStarting, player.transform, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f);
+        SoundContainer.Play(clipWaveStarting, player.transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false);
 
         for (uint i = 0; i < nEnemies; i++)
         {

@@ -85,7 +85,7 @@ public class Upgrades : MonoBehaviour
 
                 costCurr += s.costIncrease;
 
-                SoundContainer.PlayFollow(u.clipButtonClick, u.tPlayer, SoundContainer.MixerGroup.BACKGROUND, 0.4f);
+                SoundContainer.Play(u.clipButtonClick, u.tPlayer.position, SoundContainer.MixerGroup.BACKGROUND, 0.4f, 0.0f, false);
                 cbClick();
             }
 
@@ -166,7 +166,7 @@ public class Upgrades : MonoBehaviour
 
         internal override void Setup(Upgrades upgrades, InputAction inputAction, Action cbClick, Func<string> toReadableQuantity)
         {
-            Action cbClickDouble = () =>
+            void cbClickDouble()
             {
                 if (!OverlayDebug.IsEnabled || !OverlayDebug.NoCosts)
                 {
@@ -180,7 +180,7 @@ public class Upgrades : MonoBehaviour
 
                 cost2Curr += s.cost2Increase;
                 cbClick();
-            };
+            }
 
             base.Setup(upgrades, inputAction, cbClickDouble, toReadableQuantity);
 

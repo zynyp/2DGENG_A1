@@ -3073,6 +3073,8 @@ MonoBehaviour:
     mixerGroup: {fileID: -344387920629256866, guid: b91cec2c2360ccd478b2065ce9352d31, type: 2}
   - soundGroup: 1
     mixerGroup: {fileID: 8830988302271989049, guid: b91cec2c2360ccd478b2065ce9352d31, type: 2}
+  distMinRolloff: 4
+  distMaxRolloff: 28
 --- !u!1 &488954566
 GameObject:
   m_ObjectHideFlags: 0
@@ -10882,9 +10884,9 @@ SceneRoots:
   - {fileID: 1387423632}
   - {fileID: 208014565}
   - {fileID: 2145090971}
-  - {fileID: 7982944672313466787}
   - {fileID: 1821703081}
   - {fileID: 660875063}
+  - {fileID: 7982944672313466787}
+  - {fileID: 485285958}
   - {fileID: 77135887}
   - {fileID: 329608928}
-  - {fileID: 485285958}
