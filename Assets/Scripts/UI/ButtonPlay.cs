@@ -9,17 +9,17 @@ using TMPro;
 [RequireComponent(typeof(EventTrigger))]
 public class ButtonPlay : MonoBehaviour
 {
-    [SerializeField] private float scaleTextOnHover = 1.12f;
-    [SerializeField] private float scaleOutlineOnHover = 1.2f;
+    [SerializeField] private float scaleTextOnHover ;
+    [SerializeField] private float scaleOutlineOnHover;
 
-    [SerializeField] private float paceScale = 8.0f;
+    [SerializeField] private float paceScale;
 
     private bool doFade;
 
     private float fadeCurrSecs;
-    [SerializeField] private float fadeStartSecs = 2.0f;
+    [SerializeField] private float fadeStartSecs;
 
-    [SerializeField] private string nameSceneOnClick = "ScenePlayScreen";
+    [SerializeField] private string nameSceneOnClick;
 
     [SerializeField] private AudioClip clipEnterScene;
 

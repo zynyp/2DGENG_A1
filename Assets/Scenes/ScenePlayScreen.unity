@@ -7847,6 +7847,7 @@ GameObject:
   - component: {fileID: 1224639162}
   - component: {fileID: 1224639164}
   - component: {fileID: 1224639163}
+  - component: {fileID: 1224639165}
   m_Layer: 0
   m_Name: Overlays
   m_TagString: Untagged
@@ -7922,6 +7923,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 20
   m_TargetDisplay: 0
+--- !u!114 &1224639165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224639161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1236693631
 GameObject:
   m_ObjectHideFlags: 0
@@ -8335,10 +8353,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b0b8388aeed35845903802bc11f9570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPlay
-  scaleTextOnHover: 1.12
-  scaleOutlineOnHover: 1.2
+  scaleTextOnHover: 1.06
+  scaleOutlineOnHover: 1.1
   paceScale: 8
-  fadeStartSecs: 2
+  fadeStartSecs: 1.6
   nameSceneOnClick: ScenePlayScreen
   clipEnterScene: {fileID: 8300000, guid: 4e9c9432f640ef749aefd85c2bfb5315, type: 3}
 --- !u!114 &1352232420
