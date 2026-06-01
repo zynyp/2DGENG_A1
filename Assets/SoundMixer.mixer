@@ -62,9 +62,7 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters:
-  - guid: 5a176c972f8c295469490f891bfa545c
-    name: volBGM
+  m_ExposedParameters: []
   m_AudioMixerGroupViews:
   - guids:
     - ecb35ec254ce7814c9901d8f6e00b14a
@@ -118,8 +116,17 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: aef8e77b74c330a4b8a3741721a3aba4
   m_FloatValues:
+    c0b65b2122bcb3a468d5814ea8d315eb: -4000
+    b2e926c13907e1a4e8f57ac22b2f50fd: 0.1
+    f0426b6231778604ba7a80df3aa20597: -1000
+    0ee16cd3b07d59d45bd2875aa1449ee9: 0.2
+    9740ca663f3214145ad07918b0ec471e: 12
+    b6669ae630a127940b9822a74b662a6f: -8000
     5a176c972f8c295469490f891bfa545c: 0
+    2b56d5481682aec47b4b32c2c755849a: 400
     5f76c6eca11c5bb47a55f9a6aad2d793: 1
+    e910f54eecbf1cc439b9dd96166967ec: -6000
+    46a1a56fa88c44247a777477bbe9daf9: 0
   m_TransitionOverrides: {}
 --- !u!244 &6989752883030922138
 AudioMixerEffectController:
