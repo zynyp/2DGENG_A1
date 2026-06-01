@@ -28,6 +28,8 @@ public class Homer : MonoBehaviour
     [SerializeField] private float distFade = 0.9f;
     [SerializeField] private float speedFade = 18.0f;
 
+    [SerializeField] private float damageEnemy = 2.4f;
+
     private Image ringCooldown;
 
     private Vector2 relVelDirection;
@@ -162,6 +164,26 @@ public class Homer : MonoBehaviour
             }
 
             if (obj.TryGetComponent<Player>(out Player _))
+            {
+                GameObject particles = Instantiate(oParticlesEnemy);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+            }
+
+            if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+            {
+                GameObject particles = Instantiate(oParticlesEnemy);
+                particles.transform.position = point;
+                particles.transform.up = -direction;
+
+                particles.SetActive(true);
+
+                f.health -= damageEnemy;
+            }
+
+            if (obj.TryGetComponent<Homer>(out Homer h))
             {
                 GameObject particles = Instantiate(oParticlesEnemy);
                 particles.transform.position = point;

@@ -1,6 +1,5 @@
 using System.Drawing;
 using UnityEngine;
-using static UnityEngine.ParticleSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Bullet : MonoBehaviour
@@ -29,6 +28,8 @@ public class Bullet : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         GameObject obj = collision.gameObject;
+
+        Debug.Log(obj);
 
         LayerMask layer = 1 << obj.layer;
 

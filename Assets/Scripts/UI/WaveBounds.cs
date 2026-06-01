@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 [RequireComponent(typeof(MeshRenderer))]
@@ -6,6 +9,8 @@ public class WaveBounds : MonoBehaviour
 {
     [SerializeField] private GameObject oPlayer;
     private Player player;
+
+    [SerializeField] private Transform gEnemies;
 
     public bool isEnabled;
 
@@ -17,7 +22,7 @@ public class WaveBounds : MonoBehaviour
 
     [SerializeField] private float intervalDamageSecs = 1.0f;
 
-    private bool hasInvokedDamage;
+    private HashSet<GameObject> objInvokedDamage;
 
     [SerializeField] private float thickness = 0.2f;
 
@@ -57,7 +62,7 @@ public class WaveBounds : MonoBehaviour
 
         block = new();
 
-        hasInvokedDamage = false;
+        objInvokedDamage = new();
 
         UpdateMaterial();
     }
@@ -66,13 +71,28 @@ public class WaveBounds : MonoBehaviour
     {
         if (isEnabled)
         {
-            if (!hasInvokedDamage)
+            if (!objInvokedDamage.Contains(oPlayer))
             {
-                float distToPlayer = Vector2.Distance((Vector2)player.transform.position, offset);
+                float distToPlayer = Vector2.Distance((Vector2)oPlayer.transform.position, offset);
                 if (distToPlayer > distMax + distPadding)
                 {
-                    hasInvokedDamage = true;
-                    Invoke(nameof(DamagePlayer), intervalDamageSecs);
+                    objInvokedDamage.Add(oPlayer);
+                    StartCoroutine(DamageObject(oPlayer, intervalDamageSecs));
+                }
+            }
+
+            foreach (Transform enemy in gEnemies)
+            {
+                GameObject oEnemy = enemy.gameObject;
+
+                if (!objInvokedDamage.Contains(oEnemy))
+                {
+                    float distToPlayer = Vector2.Distance((Vector2)enemy.position, offset);
+                    if (distToPlayer > distMax + distPadding)
+                    {
+                        objInvokedDamage.Add(oEnemy);
+                        StartCoroutine(DamageObject(oEnemy, intervalDamageSecs));
+                    }
                 }
             }
 
@@ -92,17 +112,27 @@ public class WaveBounds : MonoBehaviour
         UpdateMaterial();
     }
 
-    private void DamagePlayer()
+    private IEnumerator DamageObject(GameObject obj, float delaySecs)
     {
-        float distToPlayer = Vector2.Distance((Vector2)player.transform.position, offset);
-        if (distToPlayer > distMax + distPadding)
-        {
-            float amtDamage = player.MaxHealth * factorDamage;
-            player.Health -= amtDamage;
+        yield return new WaitForSeconds(delaySecs);
 
-            Invoke(nameof(DamagePlayer), intervalDamageSecs);
+        float distToObj = Vector2.Distance((Vector2)obj.transform.position, offset);
+        if (distToObj > distMax + distPadding)
+        {
+            if (obj == oPlayer)
+            {
+                float amtDamage = player.MaxHealth * factorDamage;
+                player.Health -= amtDamage;
+            }
+            else if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+            {
+                float amtDamage = f.maxHealth * factorDamage;
+                f.health -= amtDamage;
+            }
+
+            StartCoroutine(DamageObject(obj, intervalDamageSecs));
         }
-        else hasInvokedDamage = false;
+        else objInvokedDamage.Remove(obj);
     }
 
     private void UpdateMaterial()

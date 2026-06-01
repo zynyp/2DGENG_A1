@@ -116,6 +116,7 @@ public class Player : MonoBehaviour
             BulletCount--;
 
             GameObject bullet = Instantiate(oBullet, gBullet);
+            bullet.layer = gameObject.layer;
 
             Vector3 direction = transform.up;
 
