@@ -355,6 +355,15 @@
             "id": "bdeb6314-6aa8-428b-a308-08a02c2f1084",
             "actions": [
                 {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "a2ce88ea-bbdd-49ad-9fcc-451adbd7a649",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "ToggleDebug",
                     "type": "Button",
                     "id": "910e518c-bd95-4c8a-929a-83b07cd2340a",
@@ -373,6 +382,17 @@
                     "processors": "",
                     "groups": ";Keyboard And Mouse",
                     "action": "ToggleDebug",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f3a6bf27-4a78-48db-8d28-5f4cadc39aca",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard And Mouse",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

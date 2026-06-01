@@ -441,6 +441,15 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             ""id"": ""bdeb6314-6aa8-428b-a308-08a02c2f1084"",
             ""actions"": [
                 {
+                    ""name"": ""Pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""a2ce88ea-bbdd-49ad-9fcc-451adbd7a649"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""ToggleDebug"",
                     ""type"": ""Button"",
                     ""id"": ""910e518c-bd95-4c8a-929a-83b07cd2340a"",
@@ -459,6 +468,17 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard And Mouse"",
                     ""action"": ""ToggleDebug"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f3a6bf27-4a78-48db-8d28-5f4cadc39aca"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard And Mouse"",
+                    ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -506,6 +526,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Debug_V = m_Debug.FindAction("V", throwIfNotFound: true);
         // Misc
         m_Misc = asset.FindActionMap("Misc", throwIfNotFound: true);
+        m_Misc_Pause = m_Misc.FindAction("Pause", throwIfNotFound: true);
         m_Misc_ToggleDebug = m_Misc.FindAction("ToggleDebug", throwIfNotFound: true);
     }
 
@@ -999,6 +1020,7 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     // Misc
     private readonly InputActionMap m_Misc;
     private List<IMiscActions> m_MiscActionsCallbackInterfaces = new List<IMiscActions>();
+    private readonly InputAction m_Misc_Pause;
     private readonly InputAction m_Misc_ToggleDebug;
     /// <summary>
     /// Provides access to input actions defined in input action map "Misc".
@@ -1011,6 +1033,10 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// Construct a new instance of the input action map wrapper class.
         /// </summary>
         public MiscActions(@InputMap wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Misc/Pause".
+        /// </summary>
+        public InputAction @Pause => m_Wrapper.m_Misc_Pause;
         /// <summary>
         /// Provides access to the underlying input action "Misc/ToggleDebug".
         /// </summary>
@@ -1041,6 +1067,9 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_MiscActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_MiscActionsCallbackInterfaces.Add(instance);
+            @Pause.started += instance.OnPause;
+            @Pause.performed += instance.OnPause;
+            @Pause.canceled += instance.OnPause;
             @ToggleDebug.started += instance.OnToggleDebug;
             @ToggleDebug.performed += instance.OnToggleDebug;
             @ToggleDebug.canceled += instance.OnToggleDebug;
@@ -1055,6 +1084,9 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="MiscActions" />
         private void UnregisterCallbacks(IMiscActions instance)
         {
+            @Pause.started -= instance.OnPause;
+            @Pause.performed -= instance.OnPause;
+            @Pause.canceled -= instance.OnPause;
             @ToggleDebug.started -= instance.OnToggleDebug;
             @ToggleDebug.performed -= instance.OnToggleDebug;
             @ToggleDebug.canceled -= instance.OnToggleDebug;
@@ -1233,6 +1265,13 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     /// <seealso cref="MiscActions.RemoveCallbacks(IMiscActions)" />
     public interface IMiscActions
     {
+        /// <summary>
+        /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPause(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "ToggleDebug" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

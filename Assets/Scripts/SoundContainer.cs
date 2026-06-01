@@ -18,7 +18,7 @@ public class SoundContainer : MonoBehaviour
     private static SoundContainer instance;
 
     private static Dictionary<MixerGroup, AudioMixerGroup> groups;
-    private static Dictionary<MixerGroup, string> groupMixerKeys;
+    private static Dictionary<MixerGroup, string> groupKeysVolume;
 
     [SerializeField] private AudioMixer mixer;
 
@@ -32,19 +32,24 @@ public class SoundContainer : MonoBehaviour
     }
 
     [SerializeField] private List<GroupData> data;
-    
+
+    [SerializeField] private string keyPitchMaster = "Pitch";
+
     [SerializeField] private float distMinRolloff = 4.0f;
     [SerializeField] private float distMaxRolloff = 28.0f;
 
     private void Awake()
     {
         instance = this;
-    }
 
-    private void Start()
-    {
         groups = new();
-        foreach (GroupData pair in data) groups.Add(pair.soundGroup, pair.mixerGroup);
+        groupKeysVolume = new();
+
+        foreach (GroupData pair in data) 
+        {
+            groups.Add(pair.soundGroup, pair.mixerGroup);
+            groupKeysVolume.Add(pair.soundGroup, pair.keyVolume);
+        }
     }
 
     public static GameObject Play(AudioClip clip, Vector2 pos, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f, bool doAttenuation = true, bool doLoop = false)
@@ -83,7 +88,7 @@ public class SoundContainer : MonoBehaviour
 
     public static float GetVolume(MixerGroup group)
     {
-        if (groupMixerKeys.TryGetValue(group, out string key))
+        if (groupKeysVolume.TryGetValue(group, out string key))
         {
             instance.mixer.GetFloat(key, out float volume);
             return volume;
@@ -94,7 +99,18 @@ public class SoundContainer : MonoBehaviour
 
     public static void SetVolume(MixerGroup group, float volume)
     {
-        if (groupMixerKeys.TryGetValue(group, out string key)) instance.mixer.SetFloat(key, volume);
+        if (groupKeysVolume.TryGetValue(group, out string key)) instance.mixer.SetFloat(key, volume);
+    }
+    
+    public static float GetPitchGlobal()
+    {
+        instance.mixer.GetFloat(instance.keyPitchMaster, out float pitch);
+        return pitch;
+    }
+    
+    public static void SetPitchGlobal(float pitch)
+    {
+        instance.mixer.SetFloat(instance.keyPitchMaster, pitch);
     }
 
     private static IEnumerator DelayedDestroy(GameObject obj, float delaySecs)

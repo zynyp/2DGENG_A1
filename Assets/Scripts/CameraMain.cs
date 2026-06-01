@@ -12,6 +12,8 @@ public class CameraMain : MonoBehaviour
     [SerializeField] private float targetOffset = 0.3f;
 
     public static float rangeCurr;
+    public static float RangeStart { get; private set; }
+
     [SerializeField] private float rangeStart = 5.4f;
 
     [SerializeField] private float speedRangeGrow = 20.0f;
@@ -24,6 +26,8 @@ public class CameraMain : MonoBehaviour
     private void Awake()
     {
         rangeCurr = rangeStart;
+        RangeStart = rangeStart;
+
         Camera.main.orthographicSize = rangeCurr;
     }
 
@@ -40,6 +44,6 @@ public class CameraMain : MonoBehaviour
 
         if (followTarget) transform.position = Vector3.SmoothDamp(transform.position, posTarget, ref vel, durationFollowSecs);
 
-        Camera.main.orthographicSize = Mathf.SmoothDamp(Camera.main.orthographicSize, rangeCurr, ref velRangeGrow, speedRangeGrow * Time.deltaTime);
+        Camera.main.orthographicSize = Mathf.SmoothDamp(Camera.main.orthographicSize, rangeCurr, ref velRangeGrow, speedRangeGrow * Time.unscaledDeltaTime /* make it not be affected by time scale */, Mathf.Infinity, Time.unscaledDeltaTime);
     }
 }
