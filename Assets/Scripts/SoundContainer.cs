@@ -16,17 +16,23 @@ public class SoundContainer : MonoBehaviour
     }
 
     private static SoundContainer instance;
+
     private static Dictionary<MixerGroup, AudioMixerGroup> groups;
+    private static Dictionary<MixerGroup, string> groupMixerKeys;
+
+    [SerializeField] private AudioMixer mixer;
 
     [Serializable]
-    private class GroupPair
+    private class GroupData
     {
         [SerializeField] internal MixerGroup soundGroup;
         [SerializeField] internal AudioMixerGroup mixerGroup;
+
+        [SerializeField] internal string keyVolume;
     }
 
-    [SerializeField] private List<GroupPair> pairs;
-
+    [SerializeField] private List<GroupData> data;
+    
     [SerializeField] private float distMinRolloff = 4.0f;
     [SerializeField] private float distMaxRolloff = 28.0f;
 
@@ -38,7 +44,7 @@ public class SoundContainer : MonoBehaviour
     private void Start()
     {
         groups = new();
-        foreach (GroupPair pair in pairs) groups.Add(pair.soundGroup, pair.mixerGroup);
+        foreach (GroupData pair in data) groups.Add(pair.soundGroup, pair.mixerGroup);
     }
 
     public static GameObject Play(AudioClip clip, Vector2 pos, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f, bool doAttenuation = true, bool doLoop = false)
@@ -58,7 +64,7 @@ public class SoundContainer : MonoBehaviour
 
         source.loop = doLoop;
 
-        source.spatialBlend = 1.0f;
+        source.spatialBlend = doAttenuation ? 1.0f : 0.0f;
 
         if (doAttenuation)
         {
@@ -73,6 +79,22 @@ public class SoundContainer : MonoBehaviour
         instance.StartCoroutine(DelayedDestroy(obj, clip.length / pitch)); // adjust destroy time by pitch intensity.
 
         return obj;
+    }
+
+    public static float GetVolume(MixerGroup group)
+    {
+        if (groupMixerKeys.TryGetValue(group, out string key))
+        {
+            instance.mixer.GetFloat(key, out float volume);
+            return volume;
+        }
+
+        return 0.0f;
+    }
+
+    public static void SetVolume(MixerGroup group, float volume)
+    {
+        if (groupMixerKeys.TryGetValue(group, out string key)) instance.mixer.SetFloat(key, volume);
     }
 
     private static IEnumerator DelayedDestroy(GameObject obj, float delaySecs)

@@ -22,6 +22,8 @@ public class WaveBounds : MonoBehaviour
 
     [SerializeField] private float intervalDamageSecs = 1.0f;
 
+    [SerializeField] private AudioClip clipExplosion;
+
     private HashSet<GameObject> objInvokedDamage;
 
     [SerializeField] private float thickness = 0.2f;
@@ -130,6 +132,8 @@ public class WaveBounds : MonoBehaviour
                 {
                     float amtDamage = f.maxHealth * factorDamage;
                     f.health -= amtDamage;
+
+                    if (f.health < 0.0f) SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
                 }
 
                 StartCoroutine(DamageObject(obj, intervalDamageSecs));

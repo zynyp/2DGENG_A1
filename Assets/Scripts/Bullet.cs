@@ -13,8 +13,6 @@ public class Bullet : MonoBehaviour
 
     private Rigidbody2D body;
 
-    [SerializeField] private float damageEnemy = 2.4f;
-
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -91,8 +89,6 @@ public class Bullet : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
-
-                f.health -= damageEnemy;
             }
 
             SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);

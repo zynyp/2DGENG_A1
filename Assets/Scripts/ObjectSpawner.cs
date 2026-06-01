@@ -93,8 +93,8 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float cooldownBombMaxStartSecs = 30.0f;
     [SerializeField] private float cooldownBombFactor = 0.9f;
 
-    [SerializeField] private float enemyStartMinLinVelMag = 1.2f;
-    [SerializeField] private float enemyStartMaxLinVelMag = 4.8f;
+    [SerializeField] private float enemyStartMinLinVelMag = 0.2f;
+    [SerializeField] private float enemyStartMaxLinVelMag = 0.8f;
                                    
     [SerializeField] private float enemyStartMinAngVel = 4.8f;
     [SerializeField] private float enemyStartMaxAngVel = 6.4f;
@@ -263,6 +263,8 @@ public class ObjectSpawner : MonoBehaviour
                 f.nHomers = nEnemyHomers;
 
                 f.productionLoopSecs = enemyProductionCurr;
+
+                f.OnFactoryDestroy = () => EnemiesRemainingCount--;
             }
 
             enemy.SetActive(true);

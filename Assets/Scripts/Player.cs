@@ -105,8 +105,6 @@ public class Player : MonoBehaviour
 
         amtHealPerSecs = amtHealStart;
 
-        SoundContainer.Play(clipMusic, transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false, true);
-
         mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
         {
@@ -148,6 +146,11 @@ public class Player : MonoBehaviour
         };
 
         objectsCollided = new Dictionary<GameObject, float>();
+    }
+
+    private void Start()
+    {
+        SoundContainer.Play(clipMusic, transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false, true);
     }
 
     private void OnEnable()

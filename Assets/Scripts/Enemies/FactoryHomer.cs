@@ -1,7 +1,11 @@
+using System;
 using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class FactoryHomer : MonoBehaviour
@@ -47,12 +51,19 @@ public class FactoryHomer : MonoBehaviour
 
     private Canvas canvas;
 
+    [SerializeField] private GameObject oParticlesDestroy;
+
+    private Dictionary<GameObject, float> objectsCollided;
+    [SerializeField] private float timeBetweenDamageSecs = 0.6f;
+
     [SerializeField] private float speedReduce = 20.0f;
 
     [SerializeField] private float distFade = 0.9f;
     [SerializeField] private float speedFade = 28.0f;
 
     private Rigidbody2D body;
+
+    public Action OnFactoryDestroy { get; set; } = () => {};
 
     private void Awake()
     {
@@ -72,6 +83,8 @@ public class FactoryHomer : MonoBehaviour
 
         productionMaxSecs = productionStartSecs;
         productionCurrSecs = productionMaxSecs;
+        
+        objectsCollided = new Dictionary<GameObject, float>();
 
         body.includeLayers = lTargets | lObstacles;
         body.excludeLayers = Physics.AllLayers ^ body.includeLayers;
@@ -107,12 +120,40 @@ public class FactoryHomer : MonoBehaviour
 
         productionCurrSecs -= Time.deltaTime;
 
-        if (health <= 0.0f) Destroy(this.gameObject);
+        if (health <= 0.0f)
+        {
+            GameObject particles = Instantiate(oParticlesDestroy);
+            particles.transform.position = transform.position;
+
+            particles.SetActive(true);
+
+            Destroy(this.gameObject);
+        }
     }
 
     private void FixedUpdate()
     {
         body.angularVelocity = speedRotate;
+    }
+
+    private void OnDestroy()
+    {
+        OnFactoryDestroy();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (objectsCollided.TryGetValue(collision.gameObject, out float timeLastCollidedSecs))
+        {
+            objectsCollided[collision.gameObject] = Time.time;
+            if (Time.time - timeLastCollidedSecs < timeBetweenDamageSecs) return;
+        }
+        else objectsCollided.Add(collision.gameObject, Time.time);
+
+        float velMagSum = collision.rigidbody.linearVelocity.magnitude + collision.otherRigidbody.linearVelocity.magnitude;
+        Vector2 damageDir = collision.contacts[0].normal;
+
+        Hit(damageDir / 6.0f /* reduce the speed applied onto the factory */, velMagSum, 0.4f);
     }
 
     public void Hit(Vector2 direction, float magnitude, bool pushFactory = true, bool takeDamage = true)

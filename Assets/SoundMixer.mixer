@@ -62,7 +62,11 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 5a176c972f8c295469490f891bfa545c
+    name: VolumeBackground
+  - guid: 9740ca663f3214145ad07918b0ec471e
+    name: VolumeEffects
   m_AudioMixerGroupViews:
   - guids:
     - ecb35ec254ce7814c9901d8f6e00b14a
@@ -122,7 +126,7 @@ AudioMixerSnapshotController:
     0ee16cd3b07d59d45bd2875aa1449ee9: 0.2
     9740ca663f3214145ad07918b0ec471e: 0
     b6669ae630a127940b9822a74b662a6f: -8000
-    5a176c972f8c295469490f891bfa545c: 0
+    5a176c972f8c295469490f891bfa545c: -19.551434
     2b56d5481682aec47b4b32c2c755849a: 400
     5f76c6eca11c5bb47a55f9a6aad2d793: 1
     e910f54eecbf1cc439b9dd96166967ec: -6000

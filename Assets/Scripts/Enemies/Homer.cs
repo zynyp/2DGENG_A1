@@ -12,6 +12,8 @@ public class Homer : MonoBehaviour
     [SerializeField] private GameObject oParticlesBoulder;
     [SerializeField] private GameObject oParticlesEnemy;
 
+    [SerializeField] private AudioClip clipExplosion;
+
     [SerializeField] private float rangeForTargets = 60.0f;
 
     public float velMagToTarget;
@@ -27,8 +29,6 @@ public class Homer : MonoBehaviour
 
     [SerializeField] private float distFade = 0.9f;
     [SerializeField] private float speedFade = 18.0f;
-
-    [SerializeField] private float damageEnemy = 2.4f;
 
     private Image ringCooldown;
 
@@ -179,8 +179,6 @@ public class Homer : MonoBehaviour
                 particles.transform.up = -direction;
 
                 particles.SetActive(true);
-
-                f.health -= damageEnemy;
             }
 
             if (obj.TryGetComponent<Homer>(out Homer h))
@@ -191,6 +189,8 @@ public class Homer : MonoBehaviour
 
                 particles.SetActive(true);
             }
+
+            SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
         }
     }
 }
