@@ -18,6 +18,8 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioClip clipHurt;
     [SerializeField] private AudioClip clipShoot;
 
+    [SerializeField] private AudioClip clipMusic;
+
     private InputMap mapInput;
     private float inputThrust = 0.0f;
 
@@ -103,6 +105,8 @@ public class Player : MonoBehaviour
 
         amtHealPerSecs = amtHealStart;
 
+        SoundContainer.Play(clipMusic, transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false, true);
+
         mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
         {
@@ -134,7 +138,7 @@ public class Player : MonoBehaviour
             float shootRadiusRange = shootMaxRadius - shootMinRadius;
 
             Vector2 velocity = Mathf.Lerp(shootMinMag, shootMaxMag, Mathf.Clamp(distToPointer - shootMinRadius, 0.0f, shootRadiusRange) / shootRadiusRange) * direction;
-            if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D body)) body.linearVelocity = velocity;
+            if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D bBody)) bBody.linearVelocity = body.linearVelocity + velocity;
 
             if (bullet.TryGetComponent<Bullet>(out Bullet b)) b.lTargets = lTargets;
 

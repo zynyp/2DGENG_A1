@@ -7731,6 +7731,7 @@ MonoBehaviour:
   durationRotateSecs: 0.2
   clipHurt: {fileID: 8300000, guid: 3be01a51c6851da4db7b2798b697bc0b, type: 3}
   clipShoot: {fileID: 8300000, guid: 29f14d4add339ca48ab0723df08320cc, type: 3}
+  clipMusic: {fileID: 8300000, guid: 1b3de0b47fd72bc4ca88ed873e50b9f8, type: 3}
   delayReloadSecsStart: 1.6
   delayReloadSecsNext: 0.4
   shootRadiusStart: 0.7
