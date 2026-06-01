@@ -10805,6 +10805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveBounds
   oPlayer: {fileID: 1387423627}
+  gEnemies: {fileID: 1400111145}
   isEnabled: 0
   offset: {x: 0, y: 0}
   distMax: 48
