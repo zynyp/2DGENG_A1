@@ -421,10 +421,13 @@ MonoBehaviour:
   oSignal: {fileID: 8767006568786920510}
   oOutline: {fileID: 5791534517724389418}
   oParticles: {fileID: 1618155604784867725, guid: 3013204e71945424c86690f2c69ff30c, type: 3}
+  clipBeep: {fileID: 8300000, guid: 14ea249729f6af64fb81911dcc1f4704, type: 3}
+  clipExplosion: {fileID: 8300000, guid: 03c6df394e9fc634ab0c5a0bb529c985, type: 3}
   team: 0
   showRingRange: 0
-  damageVelMin: 0
-  damageVelMax: 0
+  damageMag: 0
+  damageVelStartMin: 0.4
+  damageVelStartMax: 8
   distRange: 0
   colorSignalOn: {r: 1, g: 0.92156863, b: 0.5254902, a: 1}
   colorSignalOff: {r: 0.17254902, g: 0.23137255, b: 0.38039216, a: 1}

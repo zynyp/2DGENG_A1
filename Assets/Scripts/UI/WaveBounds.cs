@@ -116,23 +116,26 @@ public class WaveBounds : MonoBehaviour
     {
         yield return new WaitForSeconds(delaySecs);
 
-        float distToObj = Vector2.Distance((Vector2)obj.transform.position, offset);
-        if (distToObj > distMax + distPadding)
+        if (obj != null)
         {
-            if (obj == oPlayer)
+            float distToObj = Vector2.Distance((Vector2)obj.transform.position, offset);
+            if (distToObj > distMax + distPadding)
             {
-                float amtDamage = player.MaxHealth * factorDamage;
-                player.Health -= amtDamage;
-            }
-            else if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
-            {
-                float amtDamage = f.maxHealth * factorDamage;
-                f.health -= amtDamage;
-            }
+                if (obj == oPlayer)
+                {
+                    float amtDamage = player.MaxHealth * factorDamage;
+                    player.Health -= amtDamage;
+                }
+                else if (obj.TryGetComponent<FactoryHomer>(out FactoryHomer f))
+                {
+                    float amtDamage = f.maxHealth * factorDamage;
+                    f.health -= amtDamage;
+                }
 
-            StartCoroutine(DamageObject(obj, intervalDamageSecs));
+                StartCoroutine(DamageObject(obj, intervalDamageSecs));
+            }
+            else objInvokedDamage.Remove(obj);
         }
-        else objInvokedDamage.Remove(obj);
     }
 
     private void UpdateMaterial()

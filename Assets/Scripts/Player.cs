@@ -15,6 +15,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float durationRotateSecs = 0.2f;
 
+    [SerializeField] private AudioClip clipHurt;
+    [SerializeField] private AudioClip clipShoot;
+
     private InputMap mapInput;
     private float inputThrust = 0.0f;
 
@@ -136,6 +139,8 @@ public class Player : MonoBehaviour
             if (bullet.TryGetComponent<Bullet>(out Bullet b)) b.lTargets = lTargets;
 
             bullet.SetActive(true);
+
+            SoundContainer.Play(clipShoot, transform.position, SoundContainer.MixerGroup.EFFECTS, 0.8f);
         };
 
         objectsCollided = new Dictionary<GameObject, float>();
@@ -217,6 +222,7 @@ public class Player : MonoBehaviour
         if (!takeDamage) return;
 
         nHealth -= magnitude * intensity;
+        SoundContainer.Play(clipHurt, transform.position, SoundContainer.MixerGroup.EFFECTS, 3.2f);
 
         GameObject indicator = new("Indicator", typeof(RectTransform));
         indicator.transform.SetParent(gIndicators);

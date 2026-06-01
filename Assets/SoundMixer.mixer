@@ -34,7 +34,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BGM
+  m_Name: Background
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 31f5b29a77b35b344818631aa83cbc44
   m_Children: []
@@ -118,15 +118,58 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: aef8e77b74c330a4b8a3741721a3aba4
   m_FloatValues:
-    5a176c972f8c295469490f891bfa545c: 0.05
+    5a176c972f8c295469490f891bfa545c: 0
+    5f76c6eca11c5bb47a55f9a6aad2d793: 1
   m_TransitionOverrides: {}
+--- !u!244 &6989752883030922138
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 06504b3c451235342a239de0f400610a
+  m_EffectName: SFX Reverb
+  m_MixLevel: 2dccb013f15f5684bbc604179e8ae1b7
+  m_Parameters:
+  - m_ParameterName: Dry Level
+    m_GUID: f0426b6231778604ba7a80df3aa20597
+  - m_ParameterName: Room
+    m_GUID: c0b65b2122bcb3a468d5814ea8d315eb
+  - m_ParameterName: Room HF
+    m_GUID: 46a1a56fa88c44247a777477bbe9daf9
+  - m_ParameterName: Decay Time
+    m_GUID: 28c3d371942fb3c46b695f2e01ac8ed1
+  - m_ParameterName: Decay HF Ratio
+    m_GUID: 7ddd09fe8688f734e9a07612c4afeb45
+  - m_ParameterName: Reflections
+    m_GUID: e910f54eecbf1cc439b9dd96166967ec
+  - m_ParameterName: Reflect Delay
+    m_GUID: 0ee16cd3b07d59d45bd2875aa1449ee9
+  - m_ParameterName: Reverb
+    m_GUID: 2b56d5481682aec47b4b32c2c755849a
+  - m_ParameterName: Reverb Delay
+    m_GUID: b2e926c13907e1a4e8f57ac22b2f50fd
+  - m_ParameterName: Diffusion
+    m_GUID: 5bddf4f1dc83cfc4d83c34950e0842f9
+  - m_ParameterName: Density
+    m_GUID: 018bf3cca0d8cbb4fa142f12b4db462d
+  - m_ParameterName: HF Reference
+    m_GUID: 4356ec6179dee6647b07e44b94d77863
+  - m_ParameterName: Room LF
+    m_GUID: b6669ae630a127940b9822a74b662a6f
+  - m_ParameterName: LF Reference
+    m_GUID: 49fbe41dc15c18f45b123d35ce024d94
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &8830988302271989049
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SFX
+  m_Name: Effects
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 7d24501a007e53b47b15840372078219
   m_Children: []
@@ -135,6 +178,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -8310427218471917303}
+  - {fileID: 6989752883030922138}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

@@ -26,7 +26,11 @@ public class Bomb : MonoBehaviour
 
     [SerializeField] private GameObject oParticles;
 
+    [SerializeField] private AudioClip clipBeep;
+    [SerializeField] private AudioClip clipExplosion;
+
     private bool hasExploded;
+    private GameObject soundPlaying;
 
     public Team team;
 
@@ -71,7 +75,9 @@ public class Bomb : MonoBehaviour
     private void Start()
     {
         countdownCurrSecs = countdownStartSecs;
+
         hasExploded = false;
+        soundPlaying = null;
     }
 
     private void Update()
@@ -108,7 +114,7 @@ public class Bomb : MonoBehaviour
 
         ringRange.color.a = Mathf.SmoothStep(ringRange.color.a, alphaRangeTarget, speedFade * Time.deltaTime);
 
-        Color colorSignalTarget;
+        bool showLight;
         if (countdownCurrSecs < 1.6f)
         {
             float intervalSecs = countdownCurrSecs switch
@@ -118,16 +124,28 @@ public class Bomb : MonoBehaviour
                 _ => 0.2f
             };
 
-            colorSignalTarget = (countdownCurrSecs % (intervalSecs * 2.0f)) < intervalSecs ? colorSignalOn : colorSignalOff;
+            showLight = (countdownCurrSecs % (intervalSecs * 2.0f)) < intervalSecs;
         }
         else
         {
             float diffCountdown = countdownStartSecs - countdownCurrSecs;
-            colorSignalTarget = (diffCountdown % 2.0f) < 1.0f ? colorSignalOn : colorSignalOff;
+            showLight = (diffCountdown % 2.0f) < 1.0f;
         }
 
-        rendererSignal.color = (Color)VectorUtils.SmoothDamp((Vector4)rendererSignal.color, (Vector4)colorSignalTarget, ref velColorFlash, speedFlash * Time.deltaTime);
+        if (showLight)
+        {
+            if (soundPlaying == null) soundPlaying = SoundContainer.Play(clipBeep, transform.position, SoundContainer.MixerGroup.EFFECTS, 1.0f, 0.0f);
+        }
+        else
+        {
+            if (soundPlaying != null) 
+            {
+                Destroy(soundPlaying);
+                soundPlaying = null;
+            }
+        }
 
+        rendererSignal.color = (Color)VectorUtils.SmoothDamp((Vector4)rendererSignal.color, (Vector4)(showLight ? colorSignalOn : colorSignalOff), ref velColorFlash, speedFlash * Time.deltaTime);
         rendererOutline.color = team == Team.PLAYER ? StoreColor.teamPlayer : StoreColor.teamEnemy;
 
         countdownCurrSecs -= Time.deltaTime;
@@ -178,6 +196,8 @@ public class Bomb : MonoBehaviour
         GameObject particles = Instantiate(oParticles);
         particles.transform.position = transform.position;
         particles.SetActive(true);
+
+        SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
 
         Destroy(this.gameObject);
     }

@@ -121,6 +121,8 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float enemyProductionStartSecs = 30.0f;
     [SerializeField] private float enemyProductionFactor = 0.9f;
 
+    [SerializeField] private AudioClip clipWaveStarting;
+
     private void Awake()
     {
         player = oPlayer.GetComponent<Player>();
@@ -230,6 +232,8 @@ public class ObjectSpawner : MonoBehaviour
 
         waveText.nEnemies = nEnemies;
         waveText.Show();
+
+        SoundContainer.PlayFollow(clipWaveStarting, player.transform, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f);
 
         for (uint i = 0; i < nEnemies; i++)
         {

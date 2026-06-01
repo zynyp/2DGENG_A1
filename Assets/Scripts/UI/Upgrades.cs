@@ -84,6 +84,8 @@ public class Upgrades : MonoBehaviour
                 }
 
                 costCurr += s.costIncrease;
+
+                SoundContainer.PlayFollow(u.clipButtonClick, u.tPlayer, SoundContainer.MixerGroup.BACKGROUND, 0.4f);
                 cbClick();
             }
 
@@ -275,6 +277,8 @@ public class Upgrades : MonoBehaviour
 
     [SerializeField] private float alphaInteractable = 0.9f;
     [SerializeField] private float alphaDisabled = 0.4f;
+
+    [SerializeField] private AudioClip clipButtonClick;
 
     private InputMap inputMap;
 

@@ -1,4 +1,3 @@
-using System.Drawing;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -9,6 +8,8 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private GameObject oParticlesBoulder;
     [SerializeField] private GameObject oParticlesEnemy;
+
+    [SerializeField] private AudioClip clipExplosion;
 
     private Rigidbody2D body;
 
@@ -28,8 +29,6 @@ public class Bullet : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         GameObject obj = collision.gameObject;
-
-        Debug.Log(obj);
 
         LayerMask layer = 1 << obj.layer;
 
@@ -95,6 +94,8 @@ public class Bullet : MonoBehaviour
 
                 f.health -= damageEnemy;
             }
+
+            SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
         }
     }
 }

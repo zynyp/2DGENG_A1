@@ -177,4 +177,5 @@ MonoBehaviour:
     m_Bits: 0
   oParticlesBoulder: {fileID: 2704566626239320383, guid: 087f4197f1982044ca067a270fff0600, type: 3}
   oParticlesEnemy: {fileID: 2704566626239320383, guid: 4bee1b46ca8efc54080686dc58de2af0, type: 3}
+  clipExplosion: {fileID: 8300000, guid: 03c6df394e9fc634ab0c5a0bb529c985, type: 3}
   damageEnemy: 2.4
