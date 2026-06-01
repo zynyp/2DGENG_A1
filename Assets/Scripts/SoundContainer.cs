@@ -28,6 +28,9 @@ public class SoundContainer : MonoBehaviour
     [SerializeField] private List<GroupPair> pairs;
     private List<Tuple<GameObject, Transform>> sourcesFollowing;
 
+    [SerializeField] private float distMinRolloff = 4.0f;
+    [SerializeField] private float distMaxRolloff = 28.0f;
+
     private void Awake()
     {
         instance = this;
@@ -58,22 +61,23 @@ public class SoundContainer : MonoBehaviour
         foreach (var pair in sourcesToRemove) sourcesFollowing.Remove(pair);
     }
 
-    public static GameObject Play(AudioClip clip, Vector2 pos, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f)
+    public static GameObject Play(AudioClip clip, Vector2 pos, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f, bool doLoop = false)
     {
-        GameObject source = SetupSource(clip, group, volume, pitchVariance);
+        GameObject source = SetupSource(clip, group, volume, pitchVariance, doLoop);
         source.transform.position = pos;
 
         return source;
     }
 
-    public static GameObject PlayFollow(AudioClip clip, Transform target, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f)
+    public static GameObject PlayFollow(AudioClip clip, Transform target, MixerGroup group, float volume = 1.0f, float pitchVariance = 0.12f, bool doLoop = false)
     {
-        GameObject source = SetupSource(clip, group, volume, pitchVariance);
+        GameObject source = SetupSource(clip, group, volume, pitchVariance, doLoop);
         instance.sourcesFollowing.Add(new Tuple<GameObject, Transform>(source, target));
 
         return source;
     }
-    private static GameObject SetupSource(AudioClip clip, MixerGroup group, float volume, float pitchVariance)
+
+    private static GameObject SetupSource(AudioClip clip, MixerGroup group, float volume, float pitchVariance, bool doLoop)
     {
         GameObject obj = new(clip.name);
         obj.transform.SetParent(instance.transform);
@@ -87,7 +91,13 @@ public class SoundContainer : MonoBehaviour
         source.volume = volume;
         source.pitch = pitch;
 
+        source.loop = doLoop;
+
         source.spatialBlend = 1.0f;
+
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = instance.distMinRolloff;
+        source.maxDistance = instance.distMaxRolloff;
 
         source.Play();
 
