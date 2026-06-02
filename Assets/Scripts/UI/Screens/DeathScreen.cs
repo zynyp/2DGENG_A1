@@ -59,6 +59,9 @@ public class DeathScreen : MonoBehaviour
 
     private void Update()
     {
+        group.interactable = isEnabled;
+        group.blocksRaycasts = isEnabled;
+
         btnRestart.interactable = isEnabled;
 
         if (!isEnabled) timeCurrSecs = Time.time;
