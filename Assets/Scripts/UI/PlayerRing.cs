@@ -7,10 +7,13 @@ using UnityEngine.UI;
 using TMPro;
 
 [RequireComponent(typeof(RectTransform))]
+[RequireComponent(typeof(CanvasGroup))]
 public class PlayerRing : MonoBehaviour
 {
     private RectTransform element;
+
     private Canvas canvas;
+    private CanvasGroup group;
 
     [SerializeField] private GameObject oRingHealth;
     private Image ringHealth;
@@ -40,7 +43,9 @@ public class PlayerRing : MonoBehaviour
     private void Awake()
     {
         element = GetComponent<RectTransform>();
+
         canvas = GetComponentInParent<Canvas>();
+        group = GetComponent<CanvasGroup>();
 
         ringHealth = oRingHealth.GetComponent<Image>();
         ringAmmo = oRingAmmo.GetComponent<Image>();
@@ -55,6 +60,8 @@ public class PlayerRing : MonoBehaviour
 
     private void LateUpdate()
     {
+        group.alpha = player.IsDead ? 0.0f : 1.0f;
+
         Vector3 posWorld = player.transform.position;
         Vector3 posScreen = Camera.main.WorldToScreenPoint(posWorld);
 

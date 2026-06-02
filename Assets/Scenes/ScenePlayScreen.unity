@@ -4173,6 +4173,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c695d8f2ffd2a742b058e1dae06d33d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathScreen
+  fadeDurationSecs: 0.5
+  sizeCamera: 3.6
+  oStats: {fileID: 136193063}
 --- !u!1 &650247877
 GameObject:
   m_ObjectHideFlags: 0
@@ -8359,6 +8362,7 @@ MonoBehaviour:
   fadeStartSecs: 1.6
   nameSceneOnClick: ScenePlayScreen
   clipEnterScene: {fileID: 8300000, guid: 4e9c9432f640ef749aefd85c2bfb5315, type: 3}
+  volumeClip: 1
 --- !u!114 &1352232420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8611,6 +8615,8 @@ MonoBehaviour:
   textureIndicator: {fileID: 2800000, guid: 7562da078e87473408986fb1af62f012, type: 3}
   gIndicators: {fileID: 1441901781}
   gUI: {fileID: 2145090971}
+  oParticlesDestroy: {fileID: 1618155604784867725, guid: 3013204e71945424c86690f2c69ff30c, type: 3}
+  clipExplosion: {fileID: 8300000, guid: 03c6df394e9fc634ab0c5a0bb529c985, type: 3}
   sizeIndicator: 0.6
   distIndicator: 28
   timeBetweenDamageSecs: 0.6
@@ -9371,6 +9377,7 @@ GameObject:
   - component: {fileID: 1512872448}
   - component: {fileID: 1512872450}
   - component: {fileID: 1512872451}
+  - component: {fileID: 1512872452}
   m_Layer: 0
   m_Name: PlayerRing
   m_TagString: Untagged
@@ -9433,6 +9440,18 @@ MonoBehaviour:
   speedReduce: 20
   distFade: 0.9
   speedFade: 28
+--- !u!225 &1512872452
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512872447}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1584768983
 GameObject:
   m_ObjectHideFlags: 0

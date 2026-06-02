@@ -707,11 +707,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf76c26d944124192980544f0b66e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundContainer
-  pairs:
-  - soundGroup: 0
-    mixerGroup: {fileID: -344387920629256866, guid: b91cec2c2360ccd478b2065ce9352d31, type: 2}
-  - soundGroup: 1
-    mixerGroup: {fileID: 8830988302271989049, guid: b91cec2c2360ccd478b2065ce9352d31, type: 2}
+  mixer: {fileID: 0}
+  data: []
+  keyPitchMaster: Pitch
   distMinRolloff: 4
   distMaxRolloff: 28
 --- !u!4 &1070604040
@@ -788,6 +786,7 @@ MonoBehaviour:
   fadeStartSecs: 2
   nameSceneOnClick: ScenePlayScreen
   clipEnterScene: {fileID: 8300000, guid: 521a6ea4b68a886439503b8632c8ac40, type: 3}
+  volumeClip: 0.6
 --- !u!114 &1547715113
 MonoBehaviour:
   m_ObjectHideFlags: 0

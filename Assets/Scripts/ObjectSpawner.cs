@@ -78,12 +78,14 @@ public class ObjectSpawner : MonoBehaviour
 
     private bool isWaveOngoing;
 
-    public uint WavesPassedCount { get; private set; }
+    public static uint WavesPassedCount { get; private set; }
 
     private uint nEnemies;
 
     [SerializeField] private uint nEnemiesWaveIncrease = 2;
     [SerializeField] private uint nEnemiesWaveStart = 4;
+
+    public static uint EnemiesKilledCount { get; private set; }
 
     public uint EnemiesRemainingCount { get; private set; }
 
@@ -164,6 +166,7 @@ public class ObjectSpawner : MonoBehaviour
         cooldownBombMaxSecs = cooldownBombMaxStartSecs;
         cooldownBombCurrSecs = cooldownBombMaxSecs;
 
+        EnemiesKilledCount = 0;
         EnemiesRemainingCount = 0;
 
         enemyHealthCurr = enemyHealthStart;
@@ -264,7 +267,11 @@ public class ObjectSpawner : MonoBehaviour
 
                 f.productionLoopSecs = enemyProductionCurr;
 
-                f.OnFactoryDestroy = () => EnemiesRemainingCount--;
+                f.OnFactoryDestroy = () =>
+                {
+                    EnemiesKilledCount++;
+                    EnemiesRemainingCount--;
+                };
             }
 
             enemy.SetActive(true);

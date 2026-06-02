@@ -3,7 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(CanvasGroup))]
 public class PauseScreen : MonoBehaviour
 {
-    private bool isPaused;
+    public static bool IsPaused { get; private set; }
+    public static float PercentFade { get; private set; }
 
     private float fadeCurrSecs;
     [SerializeField] private float fadeDurationSecs = 0.7f;
@@ -25,28 +26,35 @@ public class PauseScreen : MonoBehaviour
 
     private void Start()
     {
-        isPaused = false;
+        IsPaused = false;
+        PercentFade = 0.0f;
 
         volumeStartBackground = SoundContainer.GetVolume(SoundContainer.MixerGroup.BACKGROUND);
         pitchStartGlobal = SoundContainer.GetPitchGlobal();
 
         input.Misc.Pause.performed += (ctx) =>
         {
-            isPaused = !isPaused;
-            fadeCurrSecs = isPaused ? 0.0f : fadeDurationSecs;
+            if (DeathScreen.IsEnabled) return;
+
+            IsPaused = !IsPaused;
+            fadeCurrSecs = IsPaused ? 0.0f : fadeDurationSecs;
         };
     }
 
     private void Update()
     {
-        fadeCurrSecs += Time.unscaledDeltaTime * (isPaused ? 1.0f : -1.0f);
+        fadeCurrSecs += Time.unscaledDeltaTime * (IsPaused ? 1.0f : -1.0f);
 
         float t = Mathf.Clamp01(fadeCurrSecs / fadeDurationSecs);
+        PercentFade = t;
 
         group.alpha = t;
 
-        Time.timeScale = 1.0f - t;
-        CameraMain.rangeCurr = isPaused ? sizeCamera : CameraMain.RangeStart;
+        if (!DeathScreen.IsEnabled) 
+        {
+            Time.timeScale = 1.0f - t;
+            CameraMain.rangeCurr = IsPaused ? sizeCamera : CameraMain.RangeStart;
+        }
 
         SoundContainer.SetVolume(SoundContainer.MixerGroup.BACKGROUND, Mathf.Lerp(volumeStartBackground, -80.0f, t));
         SoundContainer.SetPitchGlobal(fadeCurrSecs > fadeDurationSecs ? 0.0f : pitchStartGlobal);

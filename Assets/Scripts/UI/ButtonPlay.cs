@@ -22,6 +22,7 @@ public class ButtonPlay : MonoBehaviour
     [SerializeField] private string nameSceneOnClick;
 
     [SerializeField] private AudioClip clipEnterScene;
+    [SerializeField] private float volumeClip;
 
     private Button btn;
 
@@ -60,7 +61,9 @@ public class ButtonPlay : MonoBehaviour
         {
             doFade = true;
 
-            SoundContainer.Play(clipEnterScene, Vector2.zero, SoundContainer.MixerGroup.BACKGROUND, 3.2f, 0.0f, false);
+            if (DeathScreen.IsEnabled) DeathScreen.IsEnabled = false;
+
+            SoundContainer.Play(clipEnterScene, Vector2.zero, SoundContainer.MixerGroup.BACKGROUND, volumeClip, 0.0f, false);
             Invoke(nameof(GoToScene), fadeStartSecs);
         });
 
@@ -86,12 +89,12 @@ public class ButtonPlay : MonoBehaviour
     {
         if (doFade)
         {
-            fadeCurrSecs -= Time.deltaTime;
+            fadeCurrSecs -= Time.unscaledDeltaTime;
             group.alpha = fadeCurrSecs / fadeStartSecs;
         }
 
-        float scaleText = Mathf.SmoothDamp(text.transform.localScale.x, isOnHover ? scaleTextOnHover : 1.0f, ref velScaleText, paceScale * Time.deltaTime);
-        float scaleOutline = Mathf.SmoothDamp(outline.transform.localScale.x, isOnHover ? scaleOutlineOnHover : 1.0f, ref velScaleOutline, paceScale * Time.deltaTime);
+        float scaleText = Mathf.SmoothDamp(text.transform.localScale.x, isOnHover ? scaleTextOnHover : 1.0f, ref velScaleText, paceScale * Time.unscaledDeltaTime);
+        float scaleOutline = Mathf.SmoothDamp(outline.transform.localScale.x, isOnHover ? scaleOutlineOnHover : 1.0f, ref velScaleOutline, paceScale * Time.unscaledDeltaTime);
 
         text.transform.localScale = Vector2.one * scaleText;
         outline.transform.localScale = Vector2.one * scaleOutline;

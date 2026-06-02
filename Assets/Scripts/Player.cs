@@ -4,11 +4,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEngine.ParticleSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player : MonoBehaviour
 {
     private Rigidbody2D body;
+    private TrailRenderer trail;
 
     [SerializeField] private float forceThrust = 10.0f;
     [SerializeField] private float maxMagVel = 6.0f;
@@ -19,6 +21,8 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioClip clipShoot;
 
     [SerializeField] private AudioClip clipMusic;
+
+    public bool IsDead { get; private set; }
 
     private InputMap mapInput;
     private float inputThrust = 0.0f;
@@ -85,6 +89,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private Transform gUI;
 
+    [SerializeField] private GameObject oParticlesDestroy;
+    [SerializeField] private AudioClip clipExplosion;
+
     [SerializeField] private float sizeIndicator = 0.6f;
     [SerializeField] private float distIndicator = 28.0f;
 
@@ -96,6 +103,7 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        trail = GetComponentInChildren<TrailRenderer>();
 
         nHealth = MaxHealth;
         nBullets = MaxBullets;
@@ -108,6 +116,8 @@ public class Player : MonoBehaviour
         mapInput = new InputMap();
         mapInput.Player.Move.performed += (ctx) =>
         {
+            if (IsDead) return;
+            
             Vector2 input = ctx.ReadValue<Vector2>();
             inputThrust = Mathf.Max(input.y, 0.0f);
         };
@@ -115,6 +125,8 @@ public class Player : MonoBehaviour
         mapInput.Player.Move.canceled += (ctx) => inputThrust = 0.0f;
         mapInput.Player.Shoot.started += (ctx) =>
         {
+            if (IsDead || PauseScreen.PercentFade > 0.9f) return;
+
             if (EventSystem.current.currentSelectedGameObject != null && EventSystem.current.currentSelectedGameObject.transform.IsChildOf(gUI)) return; // exit if UI is clicked
                
             if (BulletCount == 0) return;
@@ -150,6 +162,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
+        IsDead = false;
         SoundContainer.Play(clipMusic, transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false, true);
     }
 
@@ -166,6 +179,27 @@ public class Player : MonoBehaviour
     private void Update()
     {
         if (nHealth < MaxHealth) nHealth += amtHealPerSecs * Time.deltaTime;
+        if (nHealth <= 0.0f)
+        {
+            if (!IsDead)
+            {
+                IsDead = true;
+
+                transform.localScale = Vector2.zero;
+                trail.transform.localScale = Vector2.zero;
+
+                body.linearVelocity = Vector2.zero;
+
+                DeathScreen.IsEnabled = true;
+
+                GameObject particles = Instantiate(oParticlesDestroy);
+                particles.transform.position = transform.position;
+
+                particles.SetActive(true);
+
+                SoundContainer.Play(clipExplosion, transform.position, SoundContainer.MixerGroup.EFFECTS);
+            }
+        }
     }
 
     private void FixedUpdate()
