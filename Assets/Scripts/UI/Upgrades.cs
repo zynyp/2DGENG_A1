@@ -184,14 +184,12 @@ public class Upgrades : MonoBehaviour
 
             base.Setup(upgrades, inputAction, cbClickDouble, toReadableQuantity);
 
-            textCost2 = s.tCost.GetComponentInChildren<TextMeshProUGUI>();
+            textCost2 = s.tCost2.GetComponentInChildren<TextMeshProUGUI>();
             cost2Curr = s.cost2Start;
         }
 
         internal override void Update()
         {
-            base.Update();
-
             if (
                 Counter.resources.TryGetValue(s.typeResource , out Counter.DataResource data ) &&
                 Counter.resources.TryGetValue(s.typeResource2, out Counter.DataResource data2)
@@ -200,8 +198,15 @@ public class Upgrades : MonoBehaviour
                 
                 data.Count >= costCurr &&
                 data2.Count >= cost2Curr;
+            
+            group.alpha = Mathf.SmoothDamp(group.alpha, btn.interactable ? u.alphaInteractable : u.alphaDisabled, ref dampVelFade, u.speedFade * Time.deltaTime);
 
+            textQuantity.text = toReadableQuantity();
+
+            textCost.text = costCurr.ToString();
             textCost2.text = cost2Curr.ToString();
+
+            s.tRoot.localPosition = Vector2.SmoothDamp(s.tRoot.localPosition, posStart + new Vector2(0.0f, offsetYTarget), ref dampVelPos, u.speedOffset * Time.deltaTime);
         }
     }
 
