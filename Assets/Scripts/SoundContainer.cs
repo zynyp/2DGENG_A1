@@ -81,7 +81,7 @@ public class SoundContainer : MonoBehaviour
 
         source.Play();
 
-        instance.StartCoroutine(DelayedDestroy(obj, clip.length / pitch)); // adjust destroy time by pitch intensity.
+        if (!doLoop) instance.StartCoroutine(DelayedDestroy(obj, clip.length / pitch)); // adjust destroy time by pitch intensity.
 
         return obj;
     }
