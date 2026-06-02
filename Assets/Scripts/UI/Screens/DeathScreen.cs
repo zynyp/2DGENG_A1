@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+
 using TMPro;
 
 [RequireComponent(typeof(CanvasGroup))]
@@ -28,6 +30,8 @@ public class DeathScreen : MonoBehaviour
 
     private CanvasGroup group;
 
+    private Button btnRestart;
+
     [SerializeField] private Transform oStats;
     private TextMeshProUGUI stats;
 
@@ -37,6 +41,8 @@ public class DeathScreen : MonoBehaviour
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
+
+        btnRestart = GetComponentInChildren<Button>();
         stats = oStats.GetComponent<TextMeshProUGUI>();
     }
 
@@ -53,6 +59,8 @@ public class DeathScreen : MonoBehaviour
 
     private void Update()
     {
+        btnRestart.interactable = isEnabled;
+
         if (!isEnabled) timeCurrSecs = Time.time;
 
         fadeCurrSecs += Time.unscaledDeltaTime * (isEnabled ? 1.0f : -1.0f);
