@@ -134,7 +134,7 @@ public class Bomb : MonoBehaviour
 
         if (showLight)
         {
-            if (soundPlaying == null) soundPlaying = SoundContainer.Play(clipBeep, transform.position, SoundContainer.MixerGroup.EFFECTS, 1.0f, 0.0f);
+            if (soundPlaying == null) soundPlaying = SoundContainer.Play(clipBeep, transform.position, SoundContainer.MixerGroup.EFFECTS, 0.3f, 0.0f);
         }
         else
         {
