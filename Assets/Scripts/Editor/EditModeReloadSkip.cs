@@ -1,3 +1,5 @@
+#if UNITY_EDITOR
+
 using UnityEditor;
 using UnityEditor.Compilation;
 
@@ -31,3 +33,5 @@ public static class EditModeReloadSkip
         AssetDatabase.Refresh();
     }
 }
+
+#endif
