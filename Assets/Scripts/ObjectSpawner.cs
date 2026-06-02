@@ -87,7 +87,7 @@ public class ObjectSpawner : MonoBehaviour
 
     public static uint EnemiesKilledCount { get; private set; }
 
-    public uint EnemiesRemainingCount { get; private set; }
+    public static uint EnemiesRemainingCount { get; private set; }
 
     private float cooldownBombCurrSecs;
     private float cooldownBombMaxSecs;
@@ -232,8 +232,7 @@ public class ObjectSpawner : MonoBehaviour
 
         waveBounds.offset = origin.position;
         waveBounds.distMax = 48.0f;
-
-        waveText.nEnemies = nEnemies;
+        
         waveText.Show();
 
         SoundContainer.Play(clipWaveStarting, player.transform.position, SoundContainer.MixerGroup.BACKGROUND, 1.0f, 0.0f, false);

@@ -24,8 +24,6 @@ public class WaveText : MonoBehaviour
     private float velUnfocusOffsetY;
     private float velUnfocusSize;
 
-    public uint nEnemies;
-
     private TextMeshProUGUI text;
 
     private void Awake()
@@ -44,10 +42,14 @@ public class WaveText : MonoBehaviour
 
         if (timeElapsedSecs > timeUnfocusSecs + hideAfterUnfocusSecs)
         {
-            Color color = text.color;
-            color.a = 0.0f;
+            if (ObjectSpawner.EnemiesRemainingCount > 0) text.text = $"{ObjectSpawner.EnemiesRemainingCount} enemies left";
+            else
+            {
+                Color color = text.color;
+                color.a = 0.0f;
 
-            text.color = color;
+                text.color = color;
+            }
         }
         else if (timeElapsedSecs > timeUnfocusSecs)
         {
@@ -60,9 +62,9 @@ public class WaveText : MonoBehaviour
             color.a = timeElapsedSecs > timeLastFlashSecs || (timeElapsedSecs % intervalFlashSecs) < intervalFlashSecs / 2.0f ? 1.0f : 0.0f;
 
             text.color = color;
-        }
 
-        text.text = $"{nEnemies} enemies incoming";
+            text.text = $"{ObjectSpawner.EnemiesRemainingCount} enemies incoming";
+        }
 
         timeElapsedSecs += Time.deltaTime;
     }
